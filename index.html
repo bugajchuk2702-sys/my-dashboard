@@ -747,7 +747,7 @@ const START_KEY=HAB_START+'-01';
 const mondayOf=k=>iso(addDays(kdate(k),-wdMon(kdate(k))));
 const weekDays=mon=>[...Array(7)].map((_,i)=>iso(addDays(kdate(mon),i)));
 let W=mondayOf(today()),tDay='',delArm=null,editTrk=null,trkArm=null,newTrkUnit='стр.';
-const UNITS=['стр.','глав.','%','мин.','ч','км','шт.','уроков'];
+const UNITS=['стр.','глав.','%','мин.','ч','км','шт.','уроков','$','грн'];
 const tpct=t=>t.total?Math.min(100,t.cur/t.total*100):0;
 const dayKey=()=>{const t=today();return tDay&&tDay<=t&&tDay>=START_KEY?tDay:t};
 function weekLabel(mon){
