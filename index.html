@@ -733,7 +733,7 @@ const HICONS={
   bun:`<path d="M3.800 14.500a8.200 6.300 0 0 1 16.400 0v1.200a2.600 2.600 0 0 1-2.600 2.600H6.400a2.600 2.600 0 0 1-2.600-2.600z"${FL}/><path d="M8.800 8.800l-1 4M12.200 7.800l-.4 4.600M15.600 8.800l1 4"/>`,
   target:`<circle cx="12" cy="12" r="8.800"/><circle cx="12" cy="12" r="4.600"${FL}/><path d="M12 12h.01"/>`
 };
-const PICK=['#0a84ff','#23a04b','#ff9f0a','#bf5af2','#ff375f','#30b0c7','#e5484d','#7c6cf0'];
+const PICK=['#0a84ff','#23a04b','#ff9f0a','#bf5af2','#ff375f','#30b0c7','#e5484d','#7c6cf0','#5ac8fa','#34c759','#ffd60a','#ff6b00','#a2845e','#8e8e93','#d946ef','#f472b6','#14b8a6','#84cc16','#6366f1','#1e3a8a','#0f766e','#b45309','#9f1239','#64748b'];
 const hsvg=(k,sz=20)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${HICONS[k]||HICONS.check}</svg>`;
 const hcol=h=>h.color||PICK[Math.max(0,S.habits.indexOf(h))%PICK.length];
 const hico=h=>h.icon&&HICONS[h.icon]?h.icon:'check';
