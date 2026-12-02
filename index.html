@@ -507,6 +507,7 @@ body.swap{animation:hflash .6s both}
 }
 .persw{max-width:300px;margin:0 0 14px}
 .ttsw{max-width:360px}
+.finsw{max-width:200px;margin:0 0 12px}.finnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.finnav b{font-size:17px}.finrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}.finrow label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--tx2)}.finv{padding:12px 0;border-top:1px solid var(--bd,rgba(128,128,128,.2))}.finv:first-of-type{border-top:0}.finvh{display:flex;justify-content:space-between;margin-bottom:8px}.finvr{display:flex;gap:8px;margin-bottom:8px}.finvr input{flex:1 1 auto;min-width:0}
 .ttk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:6px 0 14px}
 .ttk>div{background:var(--fill);border-radius:16px;padding:14px 16px}
 .ttk small{display:block;font-size:13px;color:var(--tx2)}.ttk b{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em;margin:2px 0;font-variant-numeric:tabular-nums}
@@ -671,8 +672,8 @@ function seed(){
       {id:uid(),name:'Бег',icon:'run',color:'#ff375f',freq:'alt',days:{[ago(1)]:1,[ago(3)]:1,[ago(5)]:1}}]
   };
 }
-const KEEP=['ttm','per','tab','theme','style','name','goalPct','reward','habits','trk','_t'];
-const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','tt'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{}}));return r};
+const KEEP=['fin','ttm','per','tab','theme','style','name','goalPct','reward','habits','trk','_t'];
+const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','tt','fin'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{}}));return r};
 const mk=o=>Object.assign(seed(),norm(o));
 let S;
 try{const r=localStorage.getItem(KEY);S=r?mk(JSON.parse(r)):seed()}catch(e){S=seed()}
@@ -759,6 +760,7 @@ const TABS=[
   {id:'today',name:'Привычки',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.5 2.5 4.5-5"/>'},
   {id:'period',name:'Период',ic:'<rect x="3.5" y="5" width="17" height="15" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01"/>'},
   {id:'tt',name:'TickTick',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/>'},
+  {id:'fin',name:'Финансы',ic:'<path d="M4 7.5A2.5 2.5 0 016.5 5H18v3"/><rect x="4" y="8" width="16" height="11.5" rx="3"/><path d="M16 13.75h.01"/>'},
   {id:'stats',name:'Статистика',ic:'<path d="M5 20V11M12 20V5M19 20v-7"/>'}
 ];
 const FL=' fill="currentColor" fill-opacity=".22"';
@@ -991,6 +993,10 @@ function render(){
 const A={
   per:d=>{S.per=d.v==='month'?'month':'week';anim=true},
   ttm:d=>{S.ttm=d.v;anim=true},
+  fcur:d=>{finO().cur=d.v==='$'?'$':'грн'},
+  fprev:()=>{finM=finShift(finM,-1);return 'skip-save'},
+  fnext:()=>{finM=finShift(finM,1);return 'skip-save'},
+  finvdel:d=>{if(finArm!==d.id){finArm=d.id;return 'skip-save'}finO().inv=finO().inv.filter(x=>x.id!==d.id);finArm=null},
   tab:d=>{S.tab=d.v;anim=true;window.scrollTo({top:0,behavior:'smooth'});return 'skip-save'},
   hmonth:d=>{habMonth=d.v;return 'skip-save'},
   nfreq:d=>{newFreq=d.v;return 'skip-save'},
@@ -1051,6 +1057,7 @@ document.addEventListener('click',e=>{
 });
 
 const F={
+  addInv:fd=>{finO().inv.push({id:uid(),name:fd.name.trim(),amt:Math.max(0,num(fd.amt))})},
   addTrk:fd=>{const total=Math.max(1,Math.round(num(fd.total)));S.trk=S.trk||[];const id=uid();S.trk.push({id,name:fd.name.trim(),total,cur:0,unit:fd.unit||'стр.',icon:'book',color:PICK[S.trk.length%PICK.length]});editTrk=id;newTrkUnit=fd.unit||'стр.'},
   setTrk:(fd,d)=>{const t=S.trk.find(x=>x.id===d.id);if(t)t.cur=clamp(t.cur+Math.round(num(fd.v)),0,t.total)},
   addHabit:fd=>{
@@ -1079,6 +1086,8 @@ document.addEventListener('change',e=>{
   const el=e.target;
   if(el.dataset.hname){const h=S.habits.find(x=>x.id===el.dataset.hname);if(h&&el.value.trim()){h.name=el.value.trim().slice(0,40);save();render()}return}
   if(el.dataset.tf){const t=S.trk.find(x=>x.id===el.dataset.id);if(t){const f=el.dataset.tf;if(f==='name'){if(el.value.trim())t.name=el.value.trim().slice(0,50)}else if(f==='total'){t.total=Math.max(1,Math.round(num(el.value))||1);t.cur=Math.min(t.cur,t.total)}else t.unit=el.value;save();render()}return}
+  if(el.dataset.fin){const f=finO(),v=Math.max(0,num(el.value)),k=el.dataset.fin;if(k==='inc')f.inc[finM]=v;else if(k==='exp')f.exp[finM]=v;else if(k==='cush')f.cush.cur=v;else f.cush.months=clamp(Math.round(v)||6,1,36);save();setTimeout(render,0);return}
+  if(el.dataset.finv){const x=finO().inv.find(i=>i.id===el.dataset.finv);if(x){x.amt=Math.max(0,num(el.value));save();setTimeout(render,0)}return}
   if(el.dataset.set){S[el.dataset.set]=clamp(Math.round(num(el.value))||1,1,100);save();render()}
   else if(el.dataset.bind==='name'){save();render()}
   else if(el.id==='imp'&&el.files[0]){
@@ -1089,6 +1098,31 @@ document.addEventListener('change',e=>{
 });
 
 
+/* ---------- Финансы ---------- */
+let finM=today().slice(0,7),finArm=null;
+const finO=()=>{const f=S.fin=S.fin||{};f.cur=f.cur==='$'?'$':'грн';f.inc=f.inc||{};f.exp=f.exp||{};f.cush=f.cush||{cur:0,months:6};f.inv=f.inv||[];return f};
+const finMoney=n=>Math.round(n).toLocaleString('ru-RU').replace(/ /g,' ')+' '+finO().cur;
+const finMN=k=>{const [y,m]=k.split('-');return ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'][+m-1]+' '+y};
+const finShift=(k,d)=>{const [y,m]=k.split('-').map(Number),x=new Date(y,m-1+d,1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')};
+views.fin=function(){
+  const f=finO(),inc=f.inc[finM]||0,exp=f.exp[finM]||0,bal=inc-exp;
+  const ks=Object.keys(f.exp).filter(k=>f.exp[k]>0).sort(),base=exp>0?exp:(f.exp[ks[ks.length-1]]||0);
+  const goal=base*(f.cush.months||6),cp=goal>0?clamp(f.cush.cur/goal*100,0,100):0,left=base>0?f.cush.cur/base:0;
+  const invT=f.inv.reduce((s,x)=>s+x.amt,0),mx=Math.max(1,...f.inv.map(x=>x.amt));
+  const sr=inc>0?Math.round(bal/inc*100):null;
+  return `<div class="grid">
+  <section class="card c12"><div class="seg finsw"><button class="${f.cur==='грн'?'on':''}" data-a="fcur" data-v="грн">грн</button><button class="${f.cur==='$'?'on':''}" data-a="fcur" data-v="$">$</button></div>
+    <div class="finnav"><button class="btn ghost sm" data-a="fprev" aria-label="Назад">‹</button><b>${finMN(finM)}</b><button class="btn ghost sm" data-a="fnext" aria-label="Вперёд">›</button></div>
+    <div class="ttk"><div><small>Доход</small><b>${finMoney(inc)}</b><em>за месяц</em></div><div><small>Расходы</small><b>${finMoney(exp)}</b><em>за месяц</em></div><div><small>Осталось</small><b style="color:${bal<0?'#e5484d':'inherit'}">${finMoney(bal)}</b><em>${sr===null?'доход не указан':`откладываю ${sr}%`}</em></div></div>
+    <div class="finrow"><label>Доход<input type="number" inputmode="decimal" min="0" data-fin="inc" value="${inc||''}" placeholder="0"></label><label>Расходы<input type="number" inputmode="decimal" min="0" data-fin="exp" value="${exp||''}" placeholder="0"></label></div></section>
+  <section class="card c12"><h3>Подушка безопасности<small>${f.cush.months||6} мес. расходов</small></h3>
+    <div class="ttk"><div><small>Сейчас</small><b>${finMoney(f.cush.cur)}</b><em>${base>0?`хватит на ${left.toFixed(1).replace('.',',')} мес.`:'укажи расходы'}</em></div><div><small>Цель</small><b>${finMoney(goal)}</b><em>${base>0?`по ${finMoney(base)} в месяц`:'—'}</em></div></div>
+    <div data-bar>${bar(cp,'#23a04b')}</div><div class="ttsplab"><span>${Math.round(cp)}%</span><span>${goal>cp*goal/100?`не хватает ${finMoney(Math.max(0,goal-f.cush.cur))}`:''}</span></div>
+    <div class="finrow"><label>Накоплено<input type="number" inputmode="decimal" min="0" data-fin="cush" value="${f.cush.cur||''}" placeholder="0"></label><label>На сколько месяцев<input type="number" inputmode="numeric" min="1" max="36" data-fin="months" value="${f.cush.months||6}"></label></div></section>
+  <section class="card c12"><h3>Инвестиции<small>${invT?finMoney(invT):''}</small></h3>
+    ${f.inv.length?f.inv.map(x=>`<div class="finv"><div class="finvh"><b>${esc(x.name)}</b><span>${invT?Math.round(x.amt/invT*100):0}%</span></div><div class="finvr"><input type="number" inputmode="decimal" min="0" data-finv="${x.id}" value="${x.amt}"><button class="btn ghost sm" data-a="finvdel" data-id="${x.id}">${finArm===x.id?'Точно?':'Удалить'}</button></div><div data-bar>${bar(x.amt/mx*100,'#7c6cf0')}</div></div>`).join(''):'<p class="empty">Добавь, куда вложены деньги: акции, крипта, депозит.</p>'}
+    <form class="hadd" data-f="addInv"><input name="name" placeholder="Например: Акции" autocomplete="off" maxlength="40" required><div class="row2"><input type="number" name="amt" min="0" step="any" inputmode="decimal" placeholder="Сумма" required style="flex:1 1 auto;min-width:0"></div><button class="btn">Добавить</button></form></section>
+  </div>`};
 /* ---------- TickTick: статистика времени (снимок данных) ---------- */
 const TTM={"2026-09":{"label":"Сентябрь 2026","days":30,"doing":[["Финский язык","Инпут - финский язык 12 ч 45 · Методы изучения языка 11 ч 30 · Пассив инпут - финский язык 8 ч 15 · Анки - финский язык 8 ч 15 · Актив инпут - финский язык 7 ч 30",4905,30],["Бизнес, блог, цели, планы","Пошаговый план по построению успешной и счастливой жизни 2 ч 45 · Summer PA 2 ч 15 · Разобрать Summer PA 2 ч · Фінська - Закріплення 2 ч · Настройка реактора 1 ч 45",1320,18],["Трейдинг: обучение и бэктесты","Бектест ТС 7 ч · Изучаю курс по крипте 3 ч 15 · Курс про крипту 2 ч 45 · Изучить курс по крипте 2 ч · Бектест H4 FVG - 6 месяцев 1 ч",1170,9],["Трейдинг: анализ, планы, журнал","Заполнение планов 5 ч 15 · Анализ чартов 5 ч · WPA 2 ч 30 · Заполнение журнала 1 ч 30 · Думаю про формирование своей ТС 1 ч",1065,23],["Видео заказчику","Смонтировать видео заказчику 6 ч 45 · Выгрузить 10-20 видео-субтитров Копія 2 ч · Разместить первое видео в Тик Ток 2 ч · Выгрузить 10-20 видео-субтитров 1 ч 30 · Смонтировать видео 30 мин",900,11],["Чтение","Чтение 5 ч · Читаю 45 мин",345,5]],"waste":[["Игры","Играю 62 ч · Синематик Диабло 4 45 мин · Играю в фифа 30 мин",3795,25],["Футбол, аниме, турниры","Смотрю футбол 10 ч 45 · Смотрю твич 3 ч 45 · Смотрю Аниме 2 ч 45 · Смотрю турнир по лиге 1 ч · Турнир по лол 45 мин",1185,14],["Сериалы, фильмы, киберпанк","Смотрю сериал 6 ч 45 · Смотрю фильм 1 ч 15 · Смотрю фильм - Авдеевка 1 ч",540,5],["Втыкаю (бесцельный скролл)","Втыкаю 5 ч 15",315,7],["Ютуб, политика, шахматы","Дивлюсь Ютуб 30 мин · Смотрю Ютубчик 30 мин · Смотрел ютубчик 15 мин",75,3]],"d0":30,"d1":30,"d2":29,"w0":29,"w2":21,"nowaste":[1],"nodata":[]},"2026-10":{"label":"Октябрь 2026","days":31,"doing":[["Трейдинг: обучение и бэктесты","Бектест ТС 8 ч · Смотрю бектест 5 ч 30 · Пробектестить GBP 2025 (Январь - Апрель = вход только H4 TF 3 ч 15 · Бектест М30 (JP225) 2 ч 30 · Провести бектест - квартал 2 ч 30",1845,15],["Трейдинг: анализ, планы, журнал","Анализ чартов 8 ч · WPA 2 ч 30 · Своя ТС - с клодом! 2 ч 15 · Анализирую чарты 1 ч 45 · Трейдинг контент 1 ч",1140,16],["Бизнес, блог, цели, планы","Pre - Session 3 ч 15 · Формирование TS [A to B] 3 ч 15 · Кирпис 2 ч 15 · Как понять на слух? 1 ч 30 · Смотрю как делать контент 1 ч 15",900,11],["Финский язык","Анки повторение - финский язык 4 ч 15 · Методы изучения языка 1 ч 45 · Финский язык 1 ч 30 · Пассив инпут - финский язык 1 ч 30 · Актив инпут - финский язык 1 ч 15",885,14],["Видео заказчику","Смонтировать видео заказчику 5 ч 15 · Учусь трейдингу по видео! 4 ч 30 · Сделать 2 видео заказчику 1 ч 45 · Сделать видео заказчику 1 ч 15",765,6],["Вайб-кодинг и инструменты","Формирую трекеры в Клоде 45 мин · Записать цели Октября в Тик тик 30 мин",75,2]],"waste":[["Игры","Играю 27 ч 45 · Задротю 7 ч 45",2130,13],["Сериалы, фильмы, киберпанк","Cмотрю сериал 18 ч 45 · Смотрю фильм 1 ч 30 · Смотрим сериал 1 ч 15",1290,11],["Футбол, аниме, турниры","Смотрю футбол 11 ч · Смотрю аниме 10 ч 30",1290,9],["Втыкаю (бесцельный скролл)","Втыкаю 18 ч 30 · Втыкаю Ютубчик 45 мин",1155,10],["Ютуб, политика, шахматы","Смотрю Ютуб 3 ч 45 · Смотрю телик 1 ч · Рилсы смотрю 45 мин",330,4]],"d0":27,"d1":22,"d2":20,"w0":25,"w2":23,"nowaste":[8,12,13,14,15,16],"nodata":[14,15,16]},"2026-11":{"label":"Ноябрь 2026","days":30,"doing":[["Трейдинг: анализ, планы, журнал","WPA 10 ч 15 · Pre Weekly Session 4 ч · Анализ чартов 3 ч 45 · Формирование сетоп для ТС 3 ч 15 · Заполнение журнала 2 ч 30",2115,26],["Видео заказчику","Сделать видео заказчику 11 ч 30 · Первое видео заказчику 2 ч 15 · Продолжаю делать монтаж 2 ч · Закончить 3 видос 2 ч · Общаюсь с ИИ - Видеограф 1 ч 15",1350,8],["Финский язык","Анки 8 ч · Инпут 4 ч 45 · Прослушать лекцию про говорение 1 ч 15 · Сумен местари 2 1 ч 15 · Инпут 1 час 1 ч 15",1305,15],["Трейдинг: обучение и бэктесты","Смотрю бектест Vlad-FX 2 ч 30 · Смотрю бектест практиканта 2 ч · Смотрю бектест Vlad_FX 1 ч 45 · Смотрю бектест DOC 1 ч 45 · Разбор статистики by Vlad_FX & Doc 1 ч 45",990,9],["Бизнес, блог, цели, планы","Читал про блог 2 ч 45 · Сделать цели по системе Маргулана! 1 ч 15 · Смотрю как создать бренд 1 ч 15 · Раставить задачи которые буду подвить к месячным целям! 1 ч 15 · Перенести всю информацию с тг в библиотеку 45 мин",675,10],["Вайб-кодинг и инструменты","Вайб-кодинг 8 ч · Формирую Тик Тик 2 ч · Ре-дизайн дашборда 45 мин · Обновляю трекер привычек 15 мин",660,7],["Чтение","Чтение 4 ч 15 · Читаю 3 ч 45",480,6]],"waste":[["Втыкаю (бесцельный скролл)","Втыкаю 26 ч 15 · Втыкаю ютуб 1 ч 30 · Втыкаю фильм 1 ч 15 · Виык 30 мин · Втыкаю инсту 30 мин",1800,20],["Сериалы, фильмы, киберпанк","Смотрю сериал 18 ч 30 · Смотрю фильм 4 ч · Смотрю киберпанк 3 ч",1530,12],["Футбол, аниме, турниры","Смотрю футбол 10 ч · Смотрю аниме 8 ч 30 · Смотрю футбол \\ аниме 2 ч 15",1245,13],["Игры","Играю 4 ч",240,3],["Ютуб, политика, шахматы","Слушаю политику 1 ч 30 · Смотрю ютуб 30 мин · Шахматы 15 мин · Ютуб 15 мин",150,4]],"d0":30,"d1":27,"d2":25,"w0":28,"w2":19,"nowaste":[11,23],"nodata":[]}};
 const TTK=Object.keys(TTM).sort();
