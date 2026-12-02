@@ -468,6 +468,42 @@ body.swap{animation:hflash .6s both}
 :root[data-theme=dark] select,:root[data-style=hero] select{color-scheme:dark}
 :root[data-theme=dark] option{background:#26272a;color:#f5f5f7}
 :root[data-style=hero] option{background:#141f33;color:#eef3fb}
+/* ---------- Стиль Pro (как в торговом журнале): чёрный фон, рамочные карточки, меню слева ---------- */
+:root[data-style=pro]{
+  --bg1:#000;--bg2:#000;--glass:#0b0b0d;--glass-hi:#141418;--stroke:rgba(255,255,255,.1);
+  --tx:#f4f4f5;--tx2:#a0a0a8;--fill:rgba(255,255,255,.065);--sep:rgba(255,255,255,.1);--segon:#1c1c21;
+  --sh:none;--blue:#6aa8ff;--green:#19d08a;--red:#ff4d6a;--orange:#f5a524;--accent:#7b6cff;color-scheme:dark;
+}
+:root[data-style=pro] body,:root[data-style=pro] body[data-tab]{--accent:#7b6cff;background:#000}
+:root[data-style=pro] .bg{display:none}
+:root[data-style=pro] .card,:root[data-style=pro] .hcard,:root[data-style=pro] .trk,:root[data-style=pro] .reward,:root[data-style=pro] .hedit,:root[data-style=pro] .bdg{
+  background:#0b0b0d;border:1px solid rgba(255,255,255,.1);border-radius:14px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-style=pro] .hcard.done,:root[data-style=pro] .trk.fin{background:color-mix(in srgb,var(--hc,#7b6cff) 14%,#0b0b0d)}
+:root[data-style=pro] .glass{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(255,255,255,.1)}
+:root[data-style=pro] .icon-btn,:root[data-style=pro] .pill{border-radius:8px}
+:root[data-style=pro] .icon-btn:hover{background:rgba(255,255,255,.065)}
+:root[data-style=pro] .btn{border-radius:8px;color:#fff}
+:root[data-style=pro] .btn.ghost{background:rgba(255,255,255,.065);color:var(--tx)}
+:root[data-style=pro] .btn.danger{background:rgba(255,77,106,.16);color:var(--red)}
+:root[data-style=pro] input:not([type=range]),:root[data-style=pro] select,:root[data-style=pro] textarea{border-radius:8px;background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+:root[data-style=pro] input:focus,:root[data-style=pro] select:focus,:root[data-style=pro] textarea:focus{box-shadow:inset 0 0 0 1px #7b6cff,0 0 0 3px rgba(123,108,255,.22)}
+:root[data-style=pro] .seg{border-radius:8px;background:rgba(255,255,255,.065)}
+:root[data-style=pro] .seg button{border-radius:6px}
+:root[data-style=pro] .seg .on{background:#1c1c21;color:#fff;box-shadow:none}
+:root[data-style=pro] .hico{border-radius:10px}
+:root[data-style=pro] .sheet{border-radius:14px;background:#0b0b0d;border:1px solid rgba(255,255,255,.16);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-style=pro] .sheet-bg{background:rgba(0,0,0,.72)}
+:root[data-style=pro] .colpick button.on{box-shadow:0 0 0 3px #0b0b0d,0 0 0 5px #fff}
+:root[data-style=pro] #tabs{background:#050506;border:1px solid rgba(255,255,255,.1);border-radius:12px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-style=pro] #tabs button{border-radius:8px}
+:root[data-style=pro] #tabs button.on{background:#1c1c21;color:var(--tx)}
+@media (min-width:901px){
+  :root[data-style=pro] body{padding-left:220px}
+  :root[data-style=pro] #tabs{left:0;top:0;transform:none;width:220px;height:100vh;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:3px;padding:20px 12px;border:0;border-right:1px solid rgba(255,255,255,.1);border-radius:0}
+  :root[data-style=pro] #tabs button{flex-direction:row;justify-content:flex-start;gap:12px;padding:11px 12px;font-size:14.5px}
+  :root[data-style=pro] #tabs button svg{width:20px;height:20px}
+  :root[data-style=pro] .wrap{padding-top:calc(max(14px,env(safe-area-inset-top)) + 22px)}
+}
 </style>
 </head>
 <body data-tab="personal">
@@ -857,7 +893,7 @@ trk(){
     const p=tpct(t),col=t.color||PICK[0],fin=t.cur>=t.total,ed=editTrk===t.id;
     return `<div class="trk ${fin?'fin':''}" style="--hc:${col}"><div class="trkh"><span class="hico">${hsvg(t.icon||'book')}</span><div class="grow"><b>${esc(t.name)}</b><small class="lbl" style="display:block" data-lbl>${t.cur} из ${t.total} ${esc(t.unit||'')}${fin?' · завершено':''}</small></div><div class="trkp" data-pct>${Math.round(p)}%</div></div>
       <div data-bar>${bar(p,col)}</div>
-      <form class="add trkf" data-f="setTrk" data-id="${t.id}"><input type="number" name="v" step="1" inputmode="numeric" placeholder="Добавить: ${esc(t.unit||'')}" required style="flex:1 1 90px;min-width:0"><button class="btn sm">Добавить</button><button type="button" class="btn ghost sm" data-a="tdone" data-id="${t.id}">${fin?'Сначала':'Готово'}</button><button type="button" class="btn ghost sm" data-a="tedit" data-id="${t.id}">${ed?'Свернуть':'Изменить'}</button></form>
+      <form class="add trkf" data-f="setTrk" data-id="${t.id}"><input type="number" name="v" step="1" inputmode="numeric" placeholder="+ ${esc(t.unit||'')}" required style="flex:1 1 90px;min-width:0"><button class="btn sm">Добавить</button><button type="button" class="btn ghost sm" data-a="tdone" data-id="${t.id}">${fin?'Сначала':'Готово'}</button><button type="button" class="btn ghost sm" data-a="tedit" data-id="${t.id}">${ed?'Свернуть':'Изменить'}</button></form>
       ${ed?`<div class="hedit"><div class="lbl" style="margin-bottom:6px">Название</div><input data-tf="name" data-id="${t.id}" value="${esc(t.name)}" maxlength="50" style="width:100%">
       <div class="lbl" style="margin:12px 0 6px">Всего и единица</div><div class="row2"><input type="number" min="1" data-tf="total" data-id="${t.id}" value="${t.total}" style="flex:1 1 90px;min-width:0"><select data-tf="unit" data-id="${t.id}">${UNITS.map(u=>`<option ${u===t.unit?'selected':''}>${u}</option>`).join('')}</select></div>
       <div class="lbl" style="margin:12px 0 6px">Иконка</div><div class="icopick">${Object.keys(HICONS).map(k=>`<button class="${(t.icon||'book')===k?'on':''}" style="--hc:${col}" data-a="ticon" data-id="${t.id}" data-v="${k}" aria-label="${k}">${hsvg(k,20)}</button>`).join('')}</div>
@@ -890,8 +926,8 @@ function sheetHtml(){
   if(!sheet)return '';
   return `<div class="sheet-bg" data-a="closebg"><div class="sheet" role="dialog" aria-label="Настройки"><h2>Настройки <button class="icon-btn" data-a="close" aria-label="Закрыть">✕</button></h2>
   <div class="set"><span>Ваше имя</span><input data-bind="name" value="${esc(S.name)}" placeholder="Необязательно" style="width:190px"></div>
-  <div class="set"><span>Стиль</span><div class="seg">${[['apple','Apple'],['hero','Hero']].map(([k,n])=>`<button class="${(S.style||'apple')===k?'on':''}" data-a="style" data-v="${k}">${n}</button>`).join('')}</div></div>
-  ${S.style==='hero'?'':`<div class="set"><span>Тема</span><div class="seg">${[['light','Светлая'],['dark','Тёмная']].map(([k,n])=>`<button class="${S.theme===k?'on':''}" data-a="theme" data-v="${k}">${n}</button>`).join('')}</div></div>`}
+  <div class="set"><span>Стиль</span><div class="seg">${[['apple','Apple'],['hero','Hero'],['pro','Pro']].map(([k,n])=>`<button class="${(S.style||'apple')===k?'on':''}" data-a="style" data-v="${k}">${n}</button>`).join('')}</div></div>
+  ${S.style==='hero'||S.style==='pro'?'':`<div class="set"><span>Тема</span><div class="seg">${[['light','Светлая'],['dark','Тёмная']].map(([k,n])=>`<button class="${S.theme===k?'on':''}" data-a="theme" data-v="${k}">${n}</button>`).join('')}</div></div>`}
   ${cloudBlock()}
   <h3 style="margin:16px 0 8px;font-size:15px">Резервная копия</h3>
   <textarea id="bk" style="min-height:90px;font-size:12px;font-family:ui-monospace,Menlo,monospace" placeholder="Здесь появится копия данных. Чтобы восстановить — вставьте сюда ранее сохранённый текст.">${bkText?esc(bkText):''}</textarea>
@@ -908,9 +944,9 @@ function head(){
 function render(){
   if(!views[S.tab])S.tab='today';
   document.body.dataset.tab=S.tab;
-  const hero=S.style==='hero';
-  document.documentElement.dataset.theme=hero?'dark':S.theme;document.documentElement.dataset.style=hero?'hero':'apple';
-  const tc=document.getElementById('tc');if(tc)tc.setAttribute('content',hero?'#0b1220':S.theme==='dark'?'#141517':'#eef2fb');
+  const st=S.style==='hero'||S.style==='pro'?S.style:'apple',hero=st==='hero',dk=st!=='apple';
+  document.documentElement.dataset.theme=dk?'dark':S.theme;document.documentElement.dataset.style=st;
+  const tc=document.getElementById('tc');if(tc)tc.setAttribute('content',hero?'#0b1220':st==='pro'?'#000000':S.theme==='dark'?'#141517':'#eef2fb');
   const oldS=document.querySelector('.hscroll'),keepS=oldS&&renderedMonth===habMonth?oldS.scrollLeft:null;
   const v=$('#view');
   v.innerHTML=views[S.tab]();
@@ -953,7 +989,7 @@ const A={
   close:()=>{sheet=false;return 'skip-save'},
   closebg:(d,el,e)=>{if(e.target!==el)return 'skip';sheet=false;return 'skip-save'},
   theme:d=>{S.theme=d.v;return 'skip-save'},
-  style:d=>{S.style=d.v==='hero'?'hero':'apple';document.body.classList.add('swap');setTimeout(()=>document.body.classList.remove('swap'),700)},
+  style:d=>{S.style=d.v==='hero'||d.v==='pro'?d.v:'apple';document.body.classList.add('swap');setTimeout(()=>document.body.classList.remove('swap'),700)},
   bkmake:()=>{bkText=JSON.stringify(S);sheetMsg='Копия создана. Скопируйте её или скачайте файл.';return 'skip-save'},
   bkcopy:()=>{
     const t=$('#bk');if(!t.value){bkText=JSON.stringify(S);sheetMsg='Копия создана — нажмите «Копировать» ещё раз.';return 'skip-save'}
