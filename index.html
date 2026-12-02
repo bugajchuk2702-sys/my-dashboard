@@ -1100,7 +1100,7 @@ function ttView(){
   const nd=T.days-T.nodata.length,pdD=Math.round(D/nd),pdW=Math.round(W/nd);
   const rows=(a,col,tot,ndays,label)=>{const mx=Math.max(...a.map(x=>x[2]));
     return `<div class="ttr h"><span>Группа</span><span style="text-align:right">Время</span><span style="text-align:right">Доля</span><span style="text-align:right">Дней</span></div>`+
-    a.map(x=>`<div class="ttr" style="--ttc:${col}"><div><div class="n">${x[0]}</div><div class="s">${x[1]}</div></div><div class="v">${fmM(x[2])}</div><div class="p">${Math.round(x[2]/A*100)}%</div><div class="p">${x[3]}</div><div class="bar"><i style="width:${x[2]/mx*100}%"></i></div></div>`).join('')+
+    a.map(x=>`<div class="ttr" style="--ttc:${col}"><div class="n">${x[0]}</div><div class="v">${fmM(x[2])}</div><div class="p">${Math.round(x[2]/A*100)}%</div><div class="p">${x[3]}</div><div class="bar"><i style="width:${x[2]/mx*100}%"></i></div></div>`).join('')+
     `<div class="ttr tot"><div class="n">${label}</div><div class="v">${fmM(tot)}</div><div class="p">${Math.round(tot/A*100)}%</div><div class="p">${ndays}</div></div>`};
   const sw=`<div class="seg ttsw">${TTK.map(k=>`<button class="${k===key?'on':''}" data-a="ttm" data-v="${k}">${TTM[k].label.split(' ')[0]}</button>`).join('')}</div>`;
   const nwd=T.nowaste.filter(x=>!T.nodata.includes(x)),nw=nwd.length?`без этого: ${nwd.join(', ')}`:'без этого: таких дней нет';
