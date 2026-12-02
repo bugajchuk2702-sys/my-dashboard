@@ -532,6 +532,7 @@ body.swap{animation:hflash .6s both}
 :root[data-style=pro] .ttk>div,:root[data-style=pro] .ttd>div{border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
 .seg button.on,:root[data-theme=dark] .seg button.on,:root[data-style=hero] .seg button.on,:root[data-style=pro] .seg button.on{background:var(--accent,#0a84ff);color:#fff;font-weight:700;box-shadow:none}
 .fintype button.on[data-v=exp]{background:#f47230}
+body[data-tab=fin] .wrap{max-width:1560px}
 </style>
 </head>
 <body data-tab="personal">
@@ -1131,23 +1132,23 @@ views.fin=function(){
   const leg=(arr,sum)=>arr.map(([k,v,c])=>`<div><i style="background:${c}"></i>${esc(k)}<b>${finMoney(v)} · ${Math.round(v/sum*100)}%</b></div>`).join('');
   const op=mt.slice().sort((p,q)=>q.date.localeCompare(p.date)||0).map(x=>`<div class="ftx"><i style="background:${finCol(x)}"></i><div class="grow"><b>${esc(finLab(x))}</b><small>${finDay(x.date)}${x.note&&finLab(x)!==x.note?' · '+esc(x.note):''}</small></div><span class="${x.type}">${x.type==='inc'?'+':'−'}${finMoney(x.amt).replace('−','')}</span><button class="btn ghost sm" data-a="txdel" data-id="${x.id}">${finArm===x.id?'Точно?':'✕'}</button></div>`).join('');
   return `<div class="grid">
-  <section class="card c12"><div class="finnav"><button class="btn ghost sm" data-a="fprev" aria-label="Назад" ${finM<=FMIN?'disabled style="opacity:.3"':''}>‹</button><b>${finMN(finM)}</b><button class="btn ghost sm" data-a="fnext" aria-label="Вперёд">›</button></div>
+  <section class="card c6"><div class="finnav"><button class="btn ghost sm" data-a="fprev" aria-label="Назад" ${finM<=FMIN?'disabled style="opacity:.3"':''}>‹</button><b>${finMN(finM)}</b><button class="btn ghost sm" data-a="fnext" aria-label="Вперёд">›</button></div>
     <div class="ttk"><div><small>Доход</small><b>${finMoney(inc)}</b><em>${I.length} ${rus(I.length,'поступление','поступления','поступлений')}</em></div><div><small>Расходы</small><b>${finMoney(exp)}</b><em>${E.length} ${rus(E.length,'трата','траты','трат')}</em></div><div><small>Осталось</small><b style="color:${bal<0?'#e5484d':'inherit'}">${finMoney(bal)}</b><em>${sr===null?'доход не указан':`откладываю ${sr}%`}</em></div></div>
     ${inc>0||exp>0?`<div class="finch">${donut([{v:Math.min(exp,inc||exp),c:'#f47230'},{v:Math.max(0,bal),c:'#23a04b'}],150,sr===null?'—':Math.max(0,sr)+'%','откладываю')}<div class="finleg"><div><i style="background:#f47230"></i>Расходы<b>${finMoney(exp)}</b></div><div><i style="background:#23a04b"></i>Осталось<b>${finMoney(Math.max(0,bal))}</b></div>${bal<0?`<div style="color:#e5484d">Перерасход<b>${finMoney(-bal)}</b></div>`:''}</div></div>`:''}</section>
-  <section class="card c12"><h3>Новая операция</h3>
+  <section class="card c6"><h3>Новая операция</h3>
     <div class="seg fintype"><button class="${finType==='inc'?'on':''}" data-a="ftype" data-v="inc">Доход</button><button class="${finType==='exp'?'on':''}" data-a="ftype" data-v="exp">Расход</button></div>
     <form class="hadd" data-f="addTx"><div class="row2" style="width:100%"><input type="number" name="amt" min="0" step="any" inputmode="decimal" placeholder="Сумма, $" required style="flex:1 1 auto;min-width:0"><select name="cat">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div>
       <div class="row2" style="width:100%"><input name="note" placeholder="Заметка (необязательно)" maxlength="60" autocomplete="off" style="flex:1 1 auto;min-width:0"><input type="date" name="date" value="${dd}" required></div><button class="btn">${finType==='inc'?'Добавить доход':'Добавить расход'}</button></form></section>
-  ${ce.length||ci.length?`<section class="card c12"><h3>По категориям<small>${finMN(finM)}</small></h3>
+  ${ce.length||ci.length?`<section class="card c6"><h3>По категориям<small>${finMN(finM)}</small></h3>
     ${ce.length?`<div class="lbl" style="margin:4px 0 6px">Расходы</div><div class="finch">${donut(ce.map(([k,v,c])=>({v,c})),150,finMoney(exp),'расходы')}<div class="finleg">${leg(ce,tot)}</div></div>`:''}
     ${ci.length?`<div class="lbl" style="margin:10px 0 6px">Доходы</div><div class="finch">${donut(ci.map(([k,v,c])=>({v,c})),150,finMoney(inc),'доходы')}<div class="finleg">${leg(ci,inc||1)}</div></div>`:''}</section>`:''}
-  <section class="card c12"><h3>Операции<small>${mt.length?mt.length+' за месяц':''}</small></h3>${op||'<p class="empty">В этом месяце пока нет операций. Доходы и траты можно добавлять в течение месяца, итоги посчитаются сами.</p>'}</section>
-  <section class="card c12"><h3>Подушка безопасности<small>${goal?finMoney(goal):''}</small></h3>
+  <section class="card c6"><h3>Операции<small>${mt.length?mt.length+' за месяц':''}</small></h3>${op||'<p class="empty">В этом месяце пока нет операций. Доходы и траты можно добавлять в течение месяца, итоги посчитаются сами.</p>'}</section>
+  <section class="card c6"><h3>Подушка безопасности<small>${goal?finMoney(goal):''}</small></h3>
     <div class="ttk"><div><small>Сейчас</small><b>${finMoney(f.cush.cur)}</b><em>${base>0?`хватит на ${left.toFixed(1).replace('.',',')} мес. расходов`:'добавь расходы, посчитаю запас'}</em></div><div><small>Цель</small><b>${goal?finMoney(goal):'не задана'}</b><em>${goal?(f.cush.cur>=goal?'достигнута':`не хватает ${finMoney(goal-f.cush.cur)}`):'укажи ниже'}</em></div></div>
     <div data-bar>${bar(cp,'#23a04b')}</div><div class="ttsplab"><span>${Math.round(cp)}%</span><span></span></div>
     <div class="finop"><input type="number" inputmode="decimal" min="0" step="any" placeholder="Сумма, $" data-opin="cush"><button class="btn sm" data-a="finop" data-t="cush" data-s="1">Пополнить</button><button class="btn ghost sm" data-a="finop" data-t="cush" data-s="-1">Снять</button></div>
     <div class="finrow"><label>Цель подушки, $<input type="number" inputmode="decimal" min="0" step="any" data-fin="goal" value="${goal||''}" placeholder="Например 12000"></label></div></section>
-  <section class="card c12"><h3>Инвестиции<small>${invT?finMoney(invT):''}</small></h3>
+  <section class="card c6"><h3>Инвестиции<small>${invT?finMoney(invT):''}</small></h3>
     ${invT?`<div class="finch">${donut(f.inv.filter(x=>x.amt>0).map(x=>({v:x.amt,c:invC(x,f)})),150,finMoney(invT),'всего')}<div class="finleg">${f.inv.filter(x=>x.amt>0).map(x=>`<div><i style="background:${invC(x,f)}"></i>${esc(x.name)}<b>${Math.round(x.amt/invT*100)}%</b></div>`).join('')}</div></div>`:''}
     ${f.inv.length?f.inv.map(x=>`<div class="finv"><div class="finvh"><b>${esc(x.name)}</b><span>${finMoney(x.amt)}</span></div><div data-bar>${bar(x.amt/mx*100,invC(x,f))}</div><div class="finop"><input type="number" inputmode="decimal" min="0" step="any" placeholder="Сумма, $" data-opin="${x.id}"><button class="btn sm" data-a="finop" data-t="${x.id}" data-s="1">Пополнить</button><button class="btn ghost sm" data-a="finop" data-t="${x.id}" data-s="-1">Снять</button><button class="btn ghost sm" data-a="finvdel" data-id="${x.id}">${finArm===x.id?'Точно?':'✕'}</button></div></div>`).join(''):'<p class="empty">Добавь, куда вложены деньги: акции, крипта, депозит. Потом можно пополнять и снимать.</p>'}
     <form class="hadd" data-f="addInv"><input name="name" placeholder="Новая позиция, например Акции" autocomplete="off" maxlength="40" required><div class="row2"><input type="number" name="amt" min="0" step="any" inputmode="decimal" placeholder="Сумма, $" required style="flex:1 1 auto;min-width:0"></div><button class="btn">Добавить</button></form></section>
