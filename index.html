@@ -35,6 +35,7 @@ body[data-tab=today]{--accent:#0a84ff}
 body[data-tab=week]{--accent:#7c6cf0}
 body[data-tab=month]{--accent:#23a04b}
 body[data-tab=stats]{--accent:#ff9f0a}
+body[data-tab=tt]{--accent:#257de0}
 body[data-tab=habits]{--accent:#bf5af2}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -505,6 +506,27 @@ body.swap{animation:hflash .6s both}
   :root[data-style=pro] .wrap{padding-top:calc(max(14px,env(safe-area-inset-top)) + 22px)}
 }
 .persw{max-width:300px;margin:0 0 14px}
+.ttk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:6px 0 14px}
+.ttk>div{background:var(--fill);border-radius:16px;padding:14px 16px}
+.ttk small{display:block;font-size:13px;color:var(--tx2)}.ttk b{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em;margin:2px 0;font-variant-numeric:tabular-nums}
+.ttk em{font-style:normal;font-size:12.5px;color:var(--tx2)}
+.ttsplit{display:flex;height:10px;gap:2px;margin:0 0 6px}.ttsplit i{display:block;height:100%}
+.ttsplit i:first-child{background:#257de0;border-radius:5px 0 0 5px}.ttsplit i:last-child{background:#f47230;border-radius:0 5px 5px 0}
+.ttsplab{display:flex;justify-content:space-between;font-size:13px;color:var(--tx2)}
+.ttr{display:grid;grid-template-columns:minmax(0,1fr) 96px 38px 30px;gap:4px 10px;align-items:center;padding:11px 0;border-top:1px solid var(--sep)}
+.ttr.h{border-top:0;padding:0 0 6px;font-size:12px;color:var(--tx2)}
+.ttr .n{font-weight:600;font-size:15px}.ttr .s{font-size:12.5px;color:var(--tx2);line-height:1.45;margin-top:2px}
+.ttr .v{white-space:nowrap;font-weight:650;text-align:right;font-variant-numeric:tabular-nums;font-size:14.5px}.ttr .p{text-align:right;color:var(--tx2);font-size:13px;font-variant-numeric:tabular-nums}
+.ttr .bar{grid-column:1/-1;height:6px;--c:var(--ttc)}
+.ttr.tot{border-top:1px solid var(--tx2)}
+.ttd{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.ttd>div{background:var(--fill);border-radius:16px;padding:14px 16px;font-size:14.5px;line-height:1.6}
+.ttd b{font-weight:650}
+.ttnote{font-size:13px;color:var(--tx2);margin:12px 2px 0;line-height:1.5}
+:root[data-style=hero] .ttk>div,:root[data-style=hero] .ttd>div{border-radius:2px;background:#1d2b45;border:1px solid rgba(150,190,255,.2)}
+:root[data-style=hero] .ttk b{font-family:'Fira Cond',sans-serif;font-style:italic;font-weight:800;font-size:30px}
+:root[data-style=hero] .ttsplit i{border-radius:0!important}
+:root[data-style=pro] .ttk>div,:root[data-style=pro] .ttd>div{border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
 </style>
 </head>
 <body data-tab="personal">
@@ -649,7 +671,7 @@ function seed(){
   };
 }
 const KEEP=['per','tab','theme','style','name','goalPct','reward','habits','trk','_t'];
-const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{}}));return r};
+const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','tt'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{}}));return r};
 const mk=o=>Object.assign(seed(),norm(o));
 let S;
 try{const r=localStorage.getItem(KEY);S=r?mk(JSON.parse(r)):seed()}catch(e){S=seed()}
@@ -735,6 +757,7 @@ const TABS=[
   {id:'trk',name:'Трекеры',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'},
   {id:'today',name:'Привычки',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.5 2.5 4.5-5"/>'},
   {id:'period',name:'Период',ic:'<rect x="3.5" y="5" width="17" height="15" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01"/>'},
+  {id:'tt',name:'TickTick',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/>'},
   {id:'stats',name:'Статистика',ic:'<path d="M5 20V11M12 20V5M19 20v-7"/>'}
 ];
 const FL=' fill="currentColor" fill-opacity=".22"';
@@ -1063,6 +1086,44 @@ document.addEventListener('change',e=>{
   }
 });
 
+
+/* ---------- TickTick: статистика времени (снимок данных) ---------- */
+const TT={month:'ноябрь 2026',days:30,
+  doing:[
+    ['Трейдинг: анализ, планы, журнал','WPA 10 ч 15 · Pre Weekly Session 4 ч · Анализ чартов 3 ч 30 · Сетапы для ТС 3 ч 15 · Журнал 2 ч 30',2100,26],
+    ['Финский язык','Анки 8 ч · Инпут 4 ч 45 · Колода 2 ч 45 · Новые карточки 2 ч 30 · Лекция 1 ч 15 · Suomen mestari 1 ч 15',1725,21],
+    ['Видео заказчику','Сделать видео 11 ч 30 · Первое видео 2 ч 15 · Монтаж 2 ч · Три видео 2 ч · Видеограф с ИИ 1 ч 15',1350,8],
+    ['Трейдинг: обучение и бэктесты','Бэктесты Vlad-FX 4 ч 15 · Практикант 2 ч · Разбор статистики 1 ч 45 · Контент по трейдингу 1 ч 15',990,9],
+    ['Вайб-кодинг и инструменты','Вайб-кодинг 8 ч · TickTick 2 ч · Дашборд 45 мин · Трекер привычек 15 мин',660,7],
+    ['Бизнес, блог, цели, планы','Блог 2 ч 45 · Цели по Маргулану 1 ч 15 · Создание бренда 1 ч 15 · Библиотека из ТГ 45 мин · Claude 45 мин',540,9],
+    ['Чтение','8 записей в календаре',480,6]],
+  waste:[
+    ['Втыкаю (бесцельный скролл)','Просто «Втыкаю» 23 ч 45 · с уточнением (ютуб, фильм, инста) 5 ч 15',1740,19],
+    ['Сериалы, фильмы, киберпанк','Сериалы 15 ч · Фильмы 4 ч · Киберпанк 3 ч',1320,11],
+    ['Футбол и аниме','Футбол 10 ч · Аниме 8 ч 30 · Футбол и аниме вместе 2 ч 15',1245,13],
+    ['Игры','3 записи',240,3],
+    ['Ютуб, политика, шахматы','Политика 1 ч 30 · Ютуб 45 мин · Шахматы 15 мин',150,4]]};
+const fmM=m=>m>=60?`${Math.floor(m/60)} ч${m%60?` ${m%60} мин`:''}`:`${m} мин`;
+function ttView(){
+  const sum=a=>a.reduce((s,x)=>s+x[2],0),D=sum(TT.doing),W=sum(TT.waste),A=D+W,pd=Math.round(D/A*100);
+  const rows=(a,col,tot,ndays,label)=>{const mx=Math.max(...a.map(x=>x[2]));
+    return `<div class="ttr h"><span>Группа</span><span style="text-align:right">Время</span><span style="text-align:right">Доля</span><span style="text-align:right">Дней</span></div>`+
+    a.map(x=>`<div class="ttr" style="--ttc:${col}"><div><div class="n">${x[0]}</div><div class="s">${x[1]}</div></div><div class="v">${fmM(x[2])}</div><div class="p">${Math.round(x[2]/A*100)}%</div><div class="p">${x[3]}</div><div class="bar"><i style="width:${x[2]/mx*100}%"></i></div></div>`).join('')+
+    `<div class="ttr tot"><div class="n">${label}</div><div class="v">${fmM(tot)}</div><div class="p">${Math.round(tot/A*100)}%</div><div class="p">${ndays}</div></div>`};
+  return `<div class="grid">
+  <section class="card c12"><h3>TickTick · ${TT.month}<small>задачи со временем</small></h3>
+    <div class="ttk"><div><small>Дело</small><b>${fmM(D)}</b><em>4 ч 22 мин в день</em></div><div><small>Впустую</small><b>${fmM(W)}</b><em>2 ч 36 мин в день</em></div><div><small>Всего учтено</small><b>${Math.round(A/60)} ч</b><em>без быта и отдыха</em></div></div>
+    <div class="ttsplit"><i style="width:${pd}%"></i><i style="width:${100-pd}%"></i></div><div class="ttsplab"><span>Дело ${pd}%</span><span>Впустую ${100-pd}%</span></div></section>
+  <section class="card c12"><h3>Дни<small>из ${TT.days}</small></h3><div class="ttd">
+    <div><b>Дело</b><br>работал в <b>30</b> из 30 дней<br>больше 1 ч: <b>28</b> дней<br>больше 2 ч: <b>24</b> дня</div>
+    <div><b>Впустую</b><br>было в <b>28</b> из 30 дней<br>2 ч и больше: <b>19</b> дней<br>без этого: 11 и 23 ноября</div>
+    <div><b>Соотношение</b><br>на 1 ч впустую приходится<br>около <b>1,7 ч</b> дела</div></div></section>
+  <section class="card c12"><h3>Дело<small>${TT.doing.length} групп</small></h3>${rows(TT.doing,'#257de0',D,30,'Итого дело')}
+    <p class="ttnote">Финский 28 ч 45 мин включает колоду, новые карточки и лекцию. Без них финского 20 ч 30 мин, а дела 122 ч 30 мин.</p></section>
+  <section class="card c12"><h3>Впустую<small>${TT.waste.length} групп</small></h3>${rows(TT.waste,'#f47230',W,28,'Итого впустую')}
+    <p class="ttnote">Разбивка на «дело» и «впустую» сделана по названиям задач. Считались только выполненные задачи со временем, без быта, отдыха с любимой и манги.</p></section>
+  </div>`}
+views.tt=ttView;
 /* ---------- network status ---------- */
 function net(){
   const on=navigator.onLine,n=$('#net');let txt,warn=!on;
