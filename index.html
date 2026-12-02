@@ -36,6 +36,7 @@ body[data-tab=week]{--accent:#7c6cf0}
 body[data-tab=month]{--accent:#23a04b}
 body[data-tab=stats]{--accent:#ff9f0a}
 body[data-tab=tt]{--accent:#257de0}
+body[data-tab=fin]{--accent:#23a04b}
 body[data-tab=habits]{--accent:#bf5af2}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -529,6 +530,8 @@ body.swap{animation:hflash .6s both}
 :root[data-style=hero] .ttk b{font-family:'Fira Cond',sans-serif;font-style:italic;font-weight:800;font-size:30px}
 :root[data-style=hero] .ttsplit i{border-radius:0!important}
 :root[data-style=pro] .ttk>div,:root[data-style=pro] .ttd>div{border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.seg button.on,:root[data-theme=dark] .seg button.on,:root[data-style=hero] .seg button.on,:root[data-style=pro] .seg button.on{background:var(--accent,#0a84ff);color:#fff;font-weight:700;box-shadow:none}
+.fintype button.on[data-v=exp]{background:#f47230}
 </style>
 </head>
 <body data-tab="personal">
@@ -1102,7 +1105,7 @@ document.addEventListener('change',e=>{
 /* ---------- Финансы ---------- */
 const FEXP=['Еда','Жильё','Транспорт','Связь и подписки','Здоровье','Развлечения','Покупки','Другое'],FINC=['Зарплата','Бизнес','Трейдинг','Фриланс','Другое'];
 const FCOL={'Еда':'#f47230','Жильё':'#0a84ff','Транспорт':'#30b0c7','Связь и подписки':'#bf5af2','Здоровье':'#e5484d','Развлечения':'#ff9f0a','Покупки':'#ff375f','Другое':'#8e8e93','Зарплата':'#23a04b','Бизнес':'#0a84ff','Трейдинг':'#7c6cf0','Фриланс':'#30b0c7'};
-let finM=today().slice(0,7),finArm=null,finType='exp';
+let finM=today().slice(0,7),finArm=null,finType='inc';
 const finO=()=>{const f=S.fin=S.fin||{};f.cur='$';f.tx=f.tx||[];f.cush=f.cush||{cur:0,months:6};f.inv=f.inv||[];
   ['inc','exp'].forEach(k=>{if(f[k]){Object.keys(f[k]).forEach(m=>{if(f[k][m]>0)f.tx.push({id:uid(),date:m+'-01',type:k,amt:f[k][m],cat:'Другое',note:'Ранее введённая сумма'})});delete f[k]}});return f};
 const finMoney=n=>(n<0?'−':'')+Math.round(Math.abs(n)).toLocaleString('ru-RU').replace(/ /g,' ')+' $';
@@ -1130,7 +1133,7 @@ views.fin=function(){
     <div class="ttk"><div><small>Доход</small><b>${finMoney(inc)}</b><em>${I.length} ${rus(I.length,'поступление','поступления','поступлений')}</em></div><div><small>Расходы</small><b>${finMoney(exp)}</b><em>${E.length} ${rus(E.length,'трата','траты','трат')}</em></div><div><small>Осталось</small><b style="color:${bal<0?'#e5484d':'inherit'}">${finMoney(bal)}</b><em>${sr===null?'доход не указан':`откладываю ${sr}%`}</em></div></div>
     ${inc>0||exp>0?`<div class="finch">${donut([{v:Math.min(exp,inc||exp),c:'#f47230'},{v:Math.max(0,bal),c:'#23a04b'}],150,sr===null?'—':Math.max(0,sr)+'%','откладываю')}<div class="finleg"><div><i style="background:#f47230"></i>Расходы<b>${finMoney(exp)}</b></div><div><i style="background:#23a04b"></i>Осталось<b>${finMoney(Math.max(0,bal))}</b></div>${bal<0?`<div style="color:#e5484d">Перерасход<b>${finMoney(-bal)}</b></div>`:''}</div></div>`:''}</section>
   <section class="card c12"><h3>Новая операция</h3>
-    <div class="seg fintype"><button class="${finType==='exp'?'on':''}" data-a="ftype" data-v="exp">Расход</button><button class="${finType==='inc'?'on':''}" data-a="ftype" data-v="inc">Доход</button></div>
+    <div class="seg fintype"><button class="${finType==='inc'?'on':''}" data-a="ftype" data-v="inc">Доход</button><button class="${finType==='exp'?'on':''}" data-a="ftype" data-v="exp">Расход</button></div>
     <form class="hadd" data-f="addTx"><div class="row2" style="width:100%"><input type="number" name="amt" min="0" step="any" inputmode="decimal" placeholder="Сумма, $" required style="flex:1 1 auto;min-width:0"><select name="cat">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div>
       <div class="row2" style="width:100%"><input name="note" placeholder="Заметка (необязательно)" maxlength="60" autocomplete="off" style="flex:1 1 auto;min-width:0"><input type="date" name="date" value="${dd}" required></div><button class="btn">${finType==='inc'?'Добавить доход':'Добавить расход'}</button></form></section>
   ${ce.length||ci.length?`<section class="card c12"><h3>По категориям<small>${finMN(finM)}</small></h3>
