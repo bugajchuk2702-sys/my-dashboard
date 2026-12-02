@@ -1091,7 +1091,7 @@ document.addEventListener('change',e=>{
   const el=e.target;
   if(el.dataset.hname){const h=S.habits.find(x=>x.id===el.dataset.hname);if(h&&el.value.trim()){h.name=el.value.trim().slice(0,40);save();render()}return}
   if(el.dataset.tf){const t=S.trk.find(x=>x.id===el.dataset.id);if(t){const f=el.dataset.tf;if(f==='name'){if(el.value.trim())t.name=el.value.trim().slice(0,50)}else if(f==='total'){t.total=Math.max(1,Math.round(num(el.value))||1);t.cur=Math.min(t.cur,t.total)}else t.unit=el.value;save();render()}return}
-  if(el.dataset.fin){const f=finO();f.cush.months=clamp(Math.round(num(el.value))||6,1,36);save();setTimeout(render,0);return}
+  if(el.dataset.fin){const f=finO();f.cush.goal=Math.max(0,num(el.value));save();setTimeout(render,0);return}
   if(el.dataset.set){S[el.dataset.set]=clamp(Math.round(num(el.value))||1,1,100);save();render()}
   else if(el.dataset.bind==='name'){save();render()}
   else if(el.id==='imp'&&el.files[0]){
@@ -1124,7 +1124,7 @@ views.fin=function(){
   const inc=I.reduce((s,x)=>s+x.amt,0),exp=E.reduce((s,x)=>s+x.amt,0),bal=inc-exp,sr=inc>0?Math.round(bal/inc*100):null;
   const em={};f.tx.filter(x=>x.type==='exp').forEach(x=>{const k=x.date.slice(0,7);em[k]=(em[k]||0)+x.amt});
   const ks=Object.keys(em).sort(),base=exp>0?exp:(em[ks[ks.length-1]]||0);
-  const goal=base*(f.cush.months||6),cp=goal>0?clamp(f.cush.cur/goal*100,0,100):0,left=base>0?f.cush.cur/base:0;
+  const goal=f.cush.goal||0,cp=goal>0?clamp(f.cush.cur/goal*100,0,100):0,left=base>0?f.cush.cur/base:0;
   const invT=f.inv.reduce((s,x)=>s+x.amt,0),mx=Math.max(1,...f.inv.map(x=>x.amt));
   const cats=finType==='inc'?FINC:FEXP,dd=finM===today().slice(0,7)?today():finM+'-01';
   const ci=byCat(I),ce=byCat(E),tot=exp||1;
@@ -1142,11 +1142,11 @@ views.fin=function(){
     ${ce.length?`<div class="lbl" style="margin:4px 0 6px">Расходы</div><div class="finch">${donut(ce.map(([k,v,c])=>({v,c})),150,finMoney(exp),'расходы')}<div class="finleg">${leg(ce,tot)}</div></div>`:''}
     ${ci.length?`<div class="lbl" style="margin:10px 0 6px">Доходы</div><div class="finch">${donut(ci.map(([k,v,c])=>({v,c})),150,finMoney(inc),'доходы')}<div class="finleg">${leg(ci,inc||1)}</div></div>`:''}</section>`:''}
   <section class="card c12"><h3>Операции<small>${mt.length?mt.length+' за месяц':''}</small></h3>${op||'<p class="empty">В этом месяце пока нет операций. Доходы и траты можно добавлять в течение месяца, итоги посчитаются сами.</p>'}</section>
-  <section class="card c12"><h3>Подушка безопасности<small>${f.cush.months||6} мес. расходов</small></h3>
-    <div class="ttk"><div><small>Сейчас</small><b>${finMoney(f.cush.cur)}</b><em>${base>0?`хватит на ${left.toFixed(1).replace('.',',')} мес.`:'добавь расходы'}</em></div><div><small>Цель</small><b>${finMoney(goal)}</b><em>${base>0?`по ${finMoney(base)} в месяц`:'—'}</em></div></div>
-    <div data-bar>${bar(cp,'#23a04b')}</div><div class="ttsplab"><span>${Math.round(cp)}%</span><span>${goal>f.cush.cur?`не хватает ${finMoney(goal-f.cush.cur)}`:''}</span></div>
+  <section class="card c12"><h3>Подушка безопасности<small>${goal?finMoney(goal):''}</small></h3>
+    <div class="ttk"><div><small>Сейчас</small><b>${finMoney(f.cush.cur)}</b><em>${base>0?`хватит на ${left.toFixed(1).replace('.',',')} мес. расходов`:'добавь расходы, посчитаю запас'}</em></div><div><small>Цель</small><b>${goal?finMoney(goal):'не задана'}</b><em>${goal?(f.cush.cur>=goal?'достигнута':`не хватает ${finMoney(goal-f.cush.cur)}`):'укажи ниже'}</em></div></div>
+    <div data-bar>${bar(cp,'#23a04b')}</div><div class="ttsplab"><span>${Math.round(cp)}%</span><span></span></div>
     <div class="finop"><input type="number" inputmode="decimal" min="0" step="any" placeholder="Сумма, $" data-opin="cush"><button class="btn sm" data-a="finop" data-t="cush" data-s="1">Пополнить</button><button class="btn ghost sm" data-a="finop" data-t="cush" data-s="-1">Снять</button></div>
-    <div class="finrow"><label>Цель, месяцев расходов<input type="number" inputmode="numeric" min="1" max="36" data-fin="months" value="${f.cush.months||6}"></label></div></section>
+    <div class="finrow"><label>Цель подушки, $<input type="number" inputmode="decimal" min="0" step="any" data-fin="goal" value="${goal||''}" placeholder="Например 12000"></label></div></section>
   <section class="card c12"><h3>Инвестиции<small>${invT?finMoney(invT):''}</small></h3>
     ${invT?`<div class="finch">${donut(f.inv.filter(x=>x.amt>0).map(x=>({v:x.amt,c:invC(x,f)})),150,finMoney(invT),'всего')}<div class="finleg">${f.inv.filter(x=>x.amt>0).map(x=>`<div><i style="background:${invC(x,f)}"></i>${esc(x.name)}<b>${Math.round(x.amt/invT*100)}%</b></div>`).join('')}</div></div>`:''}
     ${f.inv.length?f.inv.map(x=>`<div class="finv"><div class="finvh"><b>${esc(x.name)}</b><span>${finMoney(x.amt)}</span></div><div data-bar>${bar(x.amt/mx*100,invC(x,f))}</div><div class="finop"><input type="number" inputmode="decimal" min="0" step="any" placeholder="Сумма, $" data-opin="${x.id}"><button class="btn sm" data-a="finop" data-t="${x.id}" data-s="1">Пополнить</button><button class="btn ghost sm" data-a="finop" data-t="${x.id}" data-s="-1">Снять</button><button class="btn ghost sm" data-a="finvdel" data-id="${x.id}">${finArm===x.id?'Точно?':'✕'}</button></div></div>`).join(''):'<p class="empty">Добавь, куда вложены деньги: акции, крипта, депозит. Потом можно пополнять и снимать.</p>'}
