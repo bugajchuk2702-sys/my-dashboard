@@ -504,6 +504,7 @@ body.swap{animation:hflash .6s both}
   :root[data-style=pro] #tabs button svg{width:26px;height:26px}
   :root[data-style=pro] .wrap{padding-top:calc(max(14px,env(safe-area-inset-top)) + 22px)}
 }
+.persw{max-width:300px;margin:0 0 14px}
 </style>
 </head>
 <body data-tab="personal">
@@ -647,8 +648,8 @@ function seed(){
       {id:uid(),name:'Бег',icon:'run',color:'#ff375f',freq:'alt',days:{[ago(1)]:1,[ago(3)]:1,[ago(5)]:1}}]
   };
 }
-const KEEP=['tab','theme','style','name','goalPct','reward','habits','trk','_t'];
-const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(!['today','week','month','stats','habits','trk'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{}}));return r};
+const KEEP=['per','tab','theme','style','name','goalPct','reward','habits','trk','_t'];
+const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{}}));return r};
 const mk=o=>Object.assign(seed(),norm(o));
 let S;
 try{const r=localStorage.getItem(KEY);S=r?mk(JSON.parse(r)):seed()}catch(e){S=seed()}
@@ -733,8 +734,7 @@ let sheet=false,sheetMsg='',resetArm=false,bkText='',txType='out',anim=true;
 const TABS=[
   {id:'trk',name:'Трекеры',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'},
   {id:'today',name:'Привычки',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.5 2.5 4.5-5"/>'},
-  {id:'week',name:'Неделя',ic:'<rect x="3.5" y="5" width="17" height="15" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'},
-  {id:'month',name:'Месяц',ic:'<rect x="3.5" y="4.5" width="17" height="16" rx="3.5"/><path d="M8 9.5h.01M12 9.5h.01M16 9.5h.01M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01"/>'},
+  {id:'period',name:'Период',ic:'<rect x="3.5" y="5" width="17" height="15" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01"/>'},
   {id:'stats',name:'Статистика',ic:'<path d="M5 20V11M12 20V5M19 20v-7"/>'}
 ];
 const FL=' fill="currentColor" fill-opacity=".22"';
@@ -834,6 +834,7 @@ const freqLabel=h=>{const f=h.freq||'daily';return f==='daily'?'каждый д�
 
 const addHabitForm=()=>`<form class="hadd" data-f="addHabit"><input name="name" data-bind="newHab" placeholder="Новая привычка" autocomplete="off" maxlength="40" value="${esc(newHabName)}" required><div class="seg">${FREQS.map(([k,n])=>`<button type="button" class="${newFreq===k?'on':''}" data-a="nfreq" data-v="${k}">${n}</button>`).join('')}</div>${newFreq==='dow'?`<div class="wds">${WD.map((n,i)=>`<button type="button" class="${newDow.includes(i)?'on':''}" data-a="ndow" data-v="${i}">${n}</button>`).join('')}</div>`:''}<button class="btn">Добавить</button></form>`;
 const views={
+period(){return S.per==='month'?views.month():views.week()},
 today(){
   const t=today(),k=dayKey(),isT=k===t;
   const list=S.habits.map(h=>({h,due:isDue(h,k)||!!h.days[k]}));
@@ -943,7 +944,7 @@ function head(){
 }
 function render(){
   if(!views[S.tab])S.tab='today';
-  document.body.dataset.tab=S.tab;
+  document.body.dataset.tab=S.tab==='period'?(S.per==='month'?'month':'week'):S.tab;
   const st=S.style==='hero'||S.style==='pro'?S.style:'apple',hero=st==='hero',dk=st!=='apple';
   document.documentElement.dataset.theme=dk?'dark':S.theme;document.documentElement.dataset.style=st;
   const tc=document.getElementById('tc');if(tc)tc.setAttribute('content',hero?'#0b1220':st==='pro'?'#000000':S.theme==='dark'?'#141517':'#eef2fb');
@@ -954,7 +955,7 @@ function render(){
   if(!anim)v.querySelectorAll('.card').forEach(c=>c.style.animation='none');
   anim=false;
   $('#tabs').innerHTML=TABS.map(t=>`<button class="${S.tab===t.id?'on':''}" data-a="tab" data-v="${t.id}" aria-label="${t.name}"><svg viewBox="0 0 24 24">${t.ic}</svg><span>${t.name}</span></button>`).join('');
-  $('#wk').innerHTML=S.tab==='week'?weekBar():'';
+  $('#wk').innerHTML=S.tab==='period'?`<div class="seg persw"><button class="${S.per==='month'?'':'on'}" data-a="per" data-v="week">Неделя</button><button class="${S.per==='month'?'on':''}" data-a="per" data-v="month">Месяц</button></div>`+(S.per==='month'?'':weekBar()):'';
   $('#sheet').innerHTML=sheetHtml();
   const hs=document.querySelector('.hscroll');
   if(hs){if(keepS!==null)hs.scrollLeft=keepS;else{const t=today();hs.scrollLeft=habMonth===t.slice(0,7)?Math.max(0,(+t.slice(8)-8)*28):0}renderedMonth=habMonth}
@@ -964,6 +965,7 @@ function render(){
 
 /* ---------- actions ---------- */
 const A={
+  per:d=>{S.per=d.v==='month'?'month':'week';anim=true},
   tab:d=>{S.tab=d.v;anim=true;window.scrollTo({top:0,behavior:'smooth'});return 'skip-save'},
   hmonth:d=>{habMonth=d.v;return 'skip-save'},
   nfreq:d=>{newFreq=d.v;return 'skip-save'},
