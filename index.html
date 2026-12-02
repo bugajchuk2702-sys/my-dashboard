@@ -507,7 +507,7 @@ body.swap{animation:hflash .6s both}
 }
 .persw{max-width:360px;margin:0 0 14px}
 .ttsw{max-width:360px}
-.finsw{max-width:200px;margin:0 0 12px}.finnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.finnav b{font-size:17px}.finrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}.finrow label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--tx2)}.finv{padding:12px 0;border-top:1px solid var(--bd,rgba(128,128,128,.2))}.finv:first-of-type{border-top:0}.finvh{display:flex;justify-content:space-between;margin-bottom:8px}.finvr{display:flex;gap:8px;margin-bottom:8px}.finvr input{flex:1 1 auto;min-width:0}
+.finch{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:6px 0 10px}.dnt{position:relative;flex:0 0 auto}.dnt svg{display:block}.dnt .dm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}.dnt .dm b{font-size:17px;line-height:1.15}.dnt .dm small{font-size:12px;color:var(--tx2)}.finleg{display:flex;flex-direction:column;gap:8px;flex:1 1 160px;min-width:0}.finleg div{display:flex;align-items:center;gap:8px;font-size:14px}.finleg i{width:10px;height:10px;border-radius:50%;flex:0 0 auto}.finleg b{margin-left:auto}.finnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.finnav b{font-size:17px}.finrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}.finrow label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--tx2)}.finv{padding:12px 0;border-top:1px solid var(--bd,rgba(128,128,128,.2))}.finv:first-of-type{border-top:0}.finvh{display:flex;justify-content:space-between;margin-bottom:8px}.finvr{display:flex;gap:8px;margin-bottom:8px}.finvr input{flex:1 1 auto;min-width:0}
 .ttk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:6px 0 14px}
 .ttk>div{background:var(--fill);border-radius:16px;padding:14px 16px}
 .ttk small{display:block;font-size:13px;color:var(--tx2)}.ttk b{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em;margin:2px 0;font-variant-numeric:tabular-nums}
@@ -992,7 +992,6 @@ function render(){
 const A={
   per:d=>{if(d.v==='day'){S.tab='today'}else{S.tab='period';S.per=d.v==='month'?'month':'week'}anim=true},
   ttm:d=>{S.ttm=d.v;anim=true},
-  fcur:d=>{finO().cur=d.v==='$'?'$':'грн'},
   fprev:()=>{finM=finShift(finM,-1);return 'skip-save'},
   fnext:()=>{finM=finShift(finM,1);return 'skip-save'},
   finvdel:d=>{if(finArm!==d.id){finArm=d.id;return 'skip-save'}finO().inv=finO().inv.filter(x=>x.id!==d.id);finArm=null},
@@ -1099,10 +1098,13 @@ document.addEventListener('change',e=>{
 
 /* ---------- Финансы ---------- */
 let finM=today().slice(0,7),finArm=null;
-const finO=()=>{const f=S.fin=S.fin||{};f.cur=f.cur==='$'?'$':'грн';f.inc=f.inc||{};f.exp=f.exp||{};f.cush=f.cush||{cur:0,months:6};f.inv=f.inv||[];return f};
+const finO=()=>{const f=S.fin=S.fin||{};f.cur='$';f.inc=f.inc||{};f.exp=f.exp||{};f.cush=f.cush||{cur:0,months:6};f.inv=f.inv||[];return f};
 const finMoney=n=>Math.round(n).toLocaleString('ru-RU').replace(/ /g,' ')+' '+finO().cur;
 const finMN=k=>{const [y,m]=k.split('-');return ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'][+m-1]+' '+y};
 const finShift=(k,d)=>{const [y,m]=k.split('-').map(Number),x=new Date(y,m-1+d,1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')};
+const donut=(segs,size,mid,sub)=>{const r=(size-22)/2,c=2*Math.PI*r,tot=segs.reduce((s,x)=>s+x.v,0)||1;let off=0;
+  const arcs=segs.filter(x=>x.v>0).map(x=>{const l=x.v/tot*c,e=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${x.c}" stroke-width="16" stroke-dasharray="${Math.max(0,l-2)} ${c-Math.max(0,l-2)}" stroke-dashoffset="${-off}" transform="rotate(-90 ${size/2} ${size/2})"/>`;off+=l;return e}).join('');
+  return `<div class="dnt" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(128,128,128,.18)" stroke-width="16"/>${arcs}</svg><div class="dm"><b>${mid}</b><small>${sub||''}</small></div></div>`};
 views.fin=function(){
   const f=finO(),inc=f.inc[finM]||0,exp=f.exp[finM]||0,bal=inc-exp;
   const ks=Object.keys(f.exp).filter(k=>f.exp[k]>0).sort(),base=exp>0?exp:(f.exp[ks[ks.length-1]]||0);
@@ -1110,16 +1112,17 @@ views.fin=function(){
   const invT=f.inv.reduce((s,x)=>s+x.amt,0),mx=Math.max(1,...f.inv.map(x=>x.amt));
   const sr=inc>0?Math.round(bal/inc*100):null;
   return `<div class="grid">
-  <section class="card c12"><div class="seg finsw"><button class="${f.cur==='грн'?'on':''}" data-a="fcur" data-v="грн">грн</button><button class="${f.cur==='$'?'on':''}" data-a="fcur" data-v="$">$</button></div>
-    <div class="finnav"><button class="btn ghost sm" data-a="fprev" aria-label="Назад">‹</button><b>${finMN(finM)}</b><button class="btn ghost sm" data-a="fnext" aria-label="Вперёд">›</button></div>
+  <section class="card c12"><div class="finnav"><button class="btn ghost sm" data-a="fprev" aria-label="Назад">‹</button><b>${finMN(finM)}</b><button class="btn ghost sm" data-a="fnext" aria-label="Вперёд">›</button></div>
     <div class="ttk"><div><small>Доход</small><b>${finMoney(inc)}</b><em>за месяц</em></div><div><small>Расходы</small><b>${finMoney(exp)}</b><em>за месяц</em></div><div><small>Осталось</small><b style="color:${bal<0?'#e5484d':'inherit'}">${finMoney(bal)}</b><em>${sr===null?'доход не указан':`откладываю ${sr}%`}</em></div></div>
+    ${inc>0||exp>0?`<div class="finch">${donut([{v:Math.min(exp,inc||exp),c:'#f47230'},{v:Math.max(0,bal),c:'#23a04b'}],150,sr===null?'—':Math.max(0,sr)+'%','откладываю')}<div class="finleg"><div><i style="background:#f47230"></i>Расходы<b>${finMoney(exp)}</b></div><div><i style="background:#23a04b"></i>Осталось<b>${finMoney(Math.max(0,bal))}</b></div>${bal<0?`<div style="color:#e5484d">Перерасход<b>${finMoney(-bal)}</b></div>`:''}</div></div>`:''}
     <div class="finrow"><label>Доход<input type="number" inputmode="decimal" min="0" data-fin="inc" value="${inc||''}" placeholder="0"></label><label>Расходы<input type="number" inputmode="decimal" min="0" data-fin="exp" value="${exp||''}" placeholder="0"></label></div></section>
   <section class="card c12"><h3>Подушка безопасности<small>${f.cush.months||6} мес. расходов</small></h3>
     <div class="ttk"><div><small>Сейчас</small><b>${finMoney(f.cush.cur)}</b><em>${base>0?`хватит на ${left.toFixed(1).replace('.',',')} мес.`:'укажи расходы'}</em></div><div><small>Цель</small><b>${finMoney(goal)}</b><em>${base>0?`по ${finMoney(base)} в месяц`:'—'}</em></div></div>
     <div data-bar>${bar(cp,'#23a04b')}</div><div class="ttsplab"><span>${Math.round(cp)}%</span><span>${goal>cp*goal/100?`не хватает ${finMoney(Math.max(0,goal-f.cush.cur))}`:''}</span></div>
     <div class="finrow"><label>Накоплено<input type="number" inputmode="decimal" min="0" data-fin="cush" value="${f.cush.cur||''}" placeholder="0"></label><label>На сколько месяцев<input type="number" inputmode="numeric" min="1" max="36" data-fin="months" value="${f.cush.months||6}"></label></div></section>
   <section class="card c12"><h3>Инвестиции<small>${invT?finMoney(invT):''}</small></h3>
-    ${f.inv.length?f.inv.map(x=>`<div class="finv"><div class="finvh"><b>${esc(x.name)}</b><span>${invT?Math.round(x.amt/invT*100):0}%</span></div><div class="finvr"><input type="number" inputmode="decimal" min="0" data-finv="${x.id}" value="${x.amt}"><button class="btn ghost sm" data-a="finvdel" data-id="${x.id}">${finArm===x.id?'Точно?':'Удалить'}</button></div><div data-bar>${bar(x.amt/mx*100,'#7c6cf0')}</div></div>`).join(''):'<p class="empty">Добавь, куда вложены деньги: акции, крипта, депозит.</p>'}
+    ${invT?`<div class="finch">${donut(f.inv.filter(x=>x.amt>0).map(x=>({v:x.amt,c:PICK[f.inv.indexOf(x)%PICK.length]})),150,finMoney(invT),'всего')}<div class="finleg">${f.inv.filter(x=>x.amt>0).map(x=>`<div><i style="background:${PICK[f.inv.indexOf(x)%PICK.length]}"></i>${esc(x.name)}<b>${Math.round(x.amt/invT*100)}%</b></div>`).join('')}</div></div>`:''}
+    ${f.inv.length?f.inv.map(x=>`<div class="finv"><div class="finvh"><b>${esc(x.name)}</b><span>${invT?Math.round(x.amt/invT*100):0}%</span></div><div class="finvr"><input type="number" inputmode="decimal" min="0" data-finv="${x.id}" value="${x.amt}"><button class="btn ghost sm" data-a="finvdel" data-id="${x.id}">${finArm===x.id?'Точно?':'Удалить'}</button></div><div data-bar>${bar(x.amt/mx*100,PICK[f.inv.indexOf(x)%PICK.length])}</div></div>`).join(''):'<p class="empty">Добавь, куда вложены деньги: акции, крипта, депозит.</p>'}
     <form class="hadd" data-f="addInv"><input name="name" placeholder="Например: Акции" autocomplete="off" maxlength="40" required><div class="row2"><input type="number" name="amt" min="0" step="any" inputmode="decimal" placeholder="Сумма" required style="flex:1 1 auto;min-width:0"></div><button class="btn">Добавить</button></form></section>
   </div>`};
 /* ---------- TickTick: статистика времени (снимок данных) ---------- */
