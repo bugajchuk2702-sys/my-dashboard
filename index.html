@@ -1115,7 +1115,9 @@ const finDay=d=>{const [y,m,dd]=d.split('-').map(Number);return dd+' '+['янв'
 const donut=(segs,size,mid,sub)=>{const r=(size-22)/2,c=2*Math.PI*r,tot=segs.reduce((s,x)=>s+x.v,0)||1;let off=0;
   const arcs=segs.filter(x=>x.v>0).map(x=>{const l=x.v/tot*c,g=Math.max(0,l-2),e=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${x.c}" stroke-width="16" stroke-dasharray="${g} ${c-g}" stroke-dashoffset="${-off}" transform="rotate(-90 ${size/2} ${size/2})"/>`;off+=l;return e}).join('');
   return `<div class="dnt" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(128,128,128,.18)" stroke-width="16"/>${arcs}</svg><div class="dm"><b>${mid}</b><small>${sub||''}</small></div></div>`};
-const byCat=(a)=>{const m={};a.forEach(x=>m[x.cat]=(m[x.cat]||0)+x.amt);return Object.entries(m).sort((p,q)=>q[1]-p[1])};
+const finLab=x=>x.cat==='Другое'&&x.note?x.note:x.cat;
+const finCol=x=>{if(x.cat!=='Другое'||!x.note)return FCOL[x.cat]||'#8e8e93';let h=0;for(const ch of x.note.toLowerCase())h=(h*31+ch.charCodeAt(0))%997;return PICK[8+h%(PICK.length-8)]};
+const byCat=(a)=>{const m={};a.forEach(x=>{const k=finLab(x).toLowerCase(),r=m[k]||(m[k]=[finLab(x),0,finCol(x)]);r[1]+=x.amt});return Object.values(m).sort((p,q)=>q[1]-p[1])};
 const invC=(x,f)=>PICK[f.inv.indexOf(x)%PICK.length];
 views.fin=function(){
   const f=finO(),mt=f.tx.filter(x=>x.date.slice(0,7)===finM),I=mt.filter(x=>x.type==='inc'),E=mt.filter(x=>x.type==='exp');
@@ -1126,8 +1128,8 @@ views.fin=function(){
   const invT=f.inv.reduce((s,x)=>s+x.amt,0),mx=Math.max(1,...f.inv.map(x=>x.amt));
   const cats=finType==='inc'?FINC:FEXP,dd=finM===today().slice(0,7)?today():finM+'-01';
   const ci=byCat(I),ce=byCat(E),tot=exp||1;
-  const leg=(arr,sum)=>arr.map(([k,v])=>`<div><i style="background:${FCOL[k]||'#8e8e93'}"></i>${esc(k)}<b>${finMoney(v)} · ${Math.round(v/sum*100)}%</b></div>`).join('');
-  const op=mt.slice().sort((p,q)=>q.date.localeCompare(p.date)||0).map(x=>`<div class="ftx"><i style="background:${FCOL[x.cat]||'#8e8e93'}"></i><div class="grow"><b>${esc(x.cat)}</b><small>${finDay(x.date)}${x.note?' · '+esc(x.note):''}</small></div><span class="${x.type}">${x.type==='inc'?'+':'−'}${finMoney(x.amt).replace('−','')}</span><button class="btn ghost sm" data-a="txdel" data-id="${x.id}">${finArm===x.id?'Точно?':'✕'}</button></div>`).join('');
+  const leg=(arr,sum)=>arr.map(([k,v,c])=>`<div><i style="background:${c}"></i>${esc(k)}<b>${finMoney(v)} · ${Math.round(v/sum*100)}%</b></div>`).join('');
+  const op=mt.slice().sort((p,q)=>q.date.localeCompare(p.date)||0).map(x=>`<div class="ftx"><i style="background:${finCol(x)}"></i><div class="grow"><b>${esc(finLab(x))}</b><small>${finDay(x.date)}${x.note&&finLab(x)!==x.note?' · '+esc(x.note):''}</small></div><span class="${x.type}">${x.type==='inc'?'+':'−'}${finMoney(x.amt).replace('−','')}</span><button class="btn ghost sm" data-a="txdel" data-id="${x.id}">${finArm===x.id?'Точно?':'✕'}</button></div>`).join('');
   return `<div class="grid">
   <section class="card c12"><div class="finnav"><button class="btn ghost sm" data-a="fprev" aria-label="Назад">‹</button><b>${finMN(finM)}</b><button class="btn ghost sm" data-a="fnext" aria-label="Вперёд">›</button></div>
     <div class="ttk"><div><small>Доход</small><b>${finMoney(inc)}</b><em>${I.length} ${rus(I.length,'поступление','поступления','поступлений')}</em></div><div><small>Расходы</small><b>${finMoney(exp)}</b><em>${E.length} ${rus(E.length,'трата','траты','трат')}</em></div><div><small>Осталось</small><b style="color:${bal<0?'#e5484d':'inherit'}">${finMoney(bal)}</b><em>${sr===null?'доход не указан':`откладываю ${sr}%`}</em></div></div>
@@ -1137,8 +1139,8 @@ views.fin=function(){
     <form class="hadd" data-f="addTx"><div class="row2" style="width:100%"><input type="number" name="amt" min="0" step="any" inputmode="decimal" placeholder="Сумма, $" required style="flex:1 1 auto;min-width:0"><select name="cat">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div>
       <div class="row2" style="width:100%"><input name="note" placeholder="Заметка (необязательно)" maxlength="60" autocomplete="off" style="flex:1 1 auto;min-width:0"><input type="date" name="date" value="${dd}" required></div><button class="btn">${finType==='inc'?'Добавить доход':'Добавить расход'}</button></form></section>
   ${ce.length||ci.length?`<section class="card c12"><h3>По категориям<small>${finMN(finM)}</small></h3>
-    ${ce.length?`<div class="lbl" style="margin:4px 0 6px">Расходы</div><div class="finch">${donut(ce.map(([k,v])=>({v,c:FCOL[k]||'#8e8e93'})),150,finMoney(exp),'расходы')}<div class="finleg">${leg(ce,tot)}</div></div>`:''}
-    ${ci.length?`<div class="lbl" style="margin:10px 0 6px">Доходы</div><div class="finch">${donut(ci.map(([k,v])=>({v,c:FCOL[k]||'#8e8e93'})),150,finMoney(inc),'доходы')}<div class="finleg">${leg(ci,inc||1)}</div></div>`:''}</section>`:''}
+    ${ce.length?`<div class="lbl" style="margin:4px 0 6px">Расходы</div><div class="finch">${donut(ce.map(([k,v,c])=>({v,c})),150,finMoney(exp),'расходы')}<div class="finleg">${leg(ce,tot)}</div></div>`:''}
+    ${ci.length?`<div class="lbl" style="margin:10px 0 6px">Доходы</div><div class="finch">${donut(ci.map(([k,v,c])=>({v,c})),150,finMoney(inc),'доходы')}<div class="finleg">${leg(ci,inc||1)}</div></div>`:''}</section>`:''}
   <section class="card c12"><h3>Операции<small>${mt.length?mt.length+' за месяц':''}</small></h3>${op||'<p class="empty">В этом месяце пока нет операций. Доходы и траты можно добавлять в течение месяца, итоги посчитаются сами.</p>'}</section>
   <section class="card c12"><h3>Подушка безопасности<small>${f.cush.months||6} мес. расходов</small></h3>
     <div class="ttk"><div><small>Сейчас</small><b>${finMoney(f.cush.cur)}</b><em>${base>0?`хватит на ${left.toFixed(1).replace('.',',')} мес.`:'добавь расходы'}</em></div><div><small>Цель</small><b>${finMoney(goal)}</b><em>${base>0?`по ${finMoney(base)} в месяц`:'—'}</em></div></div>
