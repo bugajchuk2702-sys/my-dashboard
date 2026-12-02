@@ -998,7 +998,7 @@ const A={
   ftype:d=>{finType=d.v==='inc'?'inc':'exp';return 'skip-save'},
   txdel:d=>{if(finArm!==d.id){finArm=d.id;return 'skip-save'}const f=finO();f.tx=f.tx.filter(x=>x.id!==d.id);finArm=null},
   finop:d=>{const f=finO(),el=document.querySelector(`[data-opin="${d.t}"]`),v=Math.abs(num(el&&el.value));if(!v)return 'skip-save';const s=+d.s;if(d.t==='cush')f.cush.cur=Math.max(0,f.cush.cur+s*v);else{const x=f.inv.find(i=>i.id===d.t);if(x)x.amt=Math.max(0,x.amt+s*v)}},
-  fprev:()=>{finM=finShift(finM,-1);return 'skip-save'},
+  fprev:()=>{if(finM>FMIN)finM=finShift(finM,-1);return 'skip-save'},
   fnext:()=>{finM=finShift(finM,1);return 'skip-save'},
   finvdel:d=>{if(finArm!==d.id){finArm=d.id;return 'skip-save'}finO().inv=finO().inv.filter(x=>x.id!==d.id);finArm=null},
   tab:d=>{S.tab=d.v;anim=true;window.scrollTo({top:0,behavior:'smooth'});return 'skip-save'},
@@ -1105,7 +1105,7 @@ document.addEventListener('change',e=>{
 /* ---------- Финансы ---------- */
 const FEXP=['Еда','Жильё','Транспорт','Связь и подписки','Здоровье','Развлечения','Покупки','Другое'],FINC=['Зарплата','Бизнес','Трейдинг','Фриланс','Другое'];
 const FCOL={'Еда':'#f47230','Жильё':'#0a84ff','Транспорт':'#30b0c7','Связь и подписки':'#bf5af2','Здоровье':'#e5484d','Развлечения':'#ff9f0a','Покупки':'#ff375f','Другое':'#8e8e93','Зарплата':'#23a04b','Бизнес':'#0a84ff','Трейдинг':'#7c6cf0','Фриланс':'#30b0c7'};
-let finM=today().slice(0,7),finArm=null,finType='inc';
+const FMIN='2026-12';let finM=today().slice(0,7)<FMIN?FMIN:today().slice(0,7),finArm=null,finType='inc';
 const finO=()=>{const f=S.fin=S.fin||{};f.cur='$';f.tx=f.tx||[];f.cush=f.cush||{cur:0,months:6};f.inv=f.inv||[];
   ['inc','exp'].forEach(k=>{if(f[k]){Object.keys(f[k]).forEach(m=>{if(f[k][m]>0)f.tx.push({id:uid(),date:m+'-01',type:k,amt:f[k][m],cat:'Другое',note:'Ранее введённая сумма'})});delete f[k]}});return f};
 const finMoney=n=>(n<0?'−':'')+Math.round(Math.abs(n)).toLocaleString('ru-RU').replace(/ /g,' ')+' $';
@@ -1131,7 +1131,7 @@ views.fin=function(){
   const leg=(arr,sum)=>arr.map(([k,v,c])=>`<div><i style="background:${c}"></i>${esc(k)}<b>${finMoney(v)} · ${Math.round(v/sum*100)}%</b></div>`).join('');
   const op=mt.slice().sort((p,q)=>q.date.localeCompare(p.date)||0).map(x=>`<div class="ftx"><i style="background:${finCol(x)}"></i><div class="grow"><b>${esc(finLab(x))}</b><small>${finDay(x.date)}${x.note&&finLab(x)!==x.note?' · '+esc(x.note):''}</small></div><span class="${x.type}">${x.type==='inc'?'+':'−'}${finMoney(x.amt).replace('−','')}</span><button class="btn ghost sm" data-a="txdel" data-id="${x.id}">${finArm===x.id?'Точно?':'✕'}</button></div>`).join('');
   return `<div class="grid">
-  <section class="card c12"><div class="finnav"><button class="btn ghost sm" data-a="fprev" aria-label="Назад">‹</button><b>${finMN(finM)}</b><button class="btn ghost sm" data-a="fnext" aria-label="Вперёд">›</button></div>
+  <section class="card c12"><div class="finnav"><button class="btn ghost sm" data-a="fprev" aria-label="Назад" ${finM<=FMIN?'disabled style="opacity:.3"':''}>‹</button><b>${finMN(finM)}</b><button class="btn ghost sm" data-a="fnext" aria-label="Вперёд">›</button></div>
     <div class="ttk"><div><small>Доход</small><b>${finMoney(inc)}</b><em>${I.length} ${rus(I.length,'поступление','поступления','поступлений')}</em></div><div><small>Расходы</small><b>${finMoney(exp)}</b><em>${E.length} ${rus(E.length,'трата','траты','трат')}</em></div><div><small>Осталось</small><b style="color:${bal<0?'#e5484d':'inherit'}">${finMoney(bal)}</b><em>${sr===null?'доход не указан':`откладываю ${sr}%`}</em></div></div>
     ${inc>0||exp>0?`<div class="finch">${donut([{v:Math.min(exp,inc||exp),c:'#f47230'},{v:Math.max(0,bal),c:'#23a04b'}],150,sr===null?'—':Math.max(0,sr)+'%','откладываю')}<div class="finleg"><div><i style="background:#f47230"></i>Расходы<b>${finMoney(exp)}</b></div><div><i style="background:#23a04b"></i>Осталось<b>${finMoney(Math.max(0,bal))}</b></div>${bal<0?`<div style="color:#e5484d">Перерасход<b>${finMoney(-bal)}</b></div>`:''}</div></div>`:''}</section>
   <section class="card c12"><h3>Новая операция</h3>
