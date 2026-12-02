@@ -1107,15 +1107,11 @@ function ttView(){
   const gap=T.nodata.length?`<p class="ttnote">В календаре нет записей за ${T.nodata.join(', ')} ${T.nodata.length>1?'числа':'число'}, поэтому средние считаются на ${nd} ${rus(nd,'день','дня','дней')}.</p>`:'';
   return `<div class="grid">
   <section class="card c12">${sw}<h3 style="margin-top:14px">TickTick · ${T.label.toLowerCase()}<small>задачи со временем</small></h3>
-    <div class="ttk"><div><small>Дело</small><b>${fmM(D)}</b><em>${fmM(pdD)} в день</em></div><div><small>Впустую</small><b>${fmM(W)}</b><em>${fmM(pdW)} в день</em></div><div><small>Всего учтено</small><b>${Math.round(A/60)} ч</b><em>без быта и отдыха</em></div></div>
-    <div class="ttsplit"><i style="width:${pd}%"></i><i style="width:${100-pd}%"></i></div><div class="ttsplab"><span>Дело ${pd}%</span><span>Впустую ${100-pd}%</span></div></section>
-  <section class="card c12"><h3>Дни<small>из ${T.days}</small></h3><div class="ttd">
-    <div><b>Дело</b><br>работал в <b>${T.d0}</b> из ${T.days} ${rus(T.days,'дня','дней','дней')}<br>больше 1 ч: <b>${T.d1}</b> ${rus(T.d1,'день','дня','дней')}<br>больше 2 ч: <b>${T.d2}</b> ${rus(T.d2,'день','дня','дней')}</div>
-    <div><b>Впустую</b><br>было в <b>${T.w0}</b> из ${T.days} ${rus(T.days,'дня','дней','дней')}<br>2 ч и больше: <b>${T.w2}</b> ${rus(T.w2,'день','дня','дней')}<br>${nw}</div>
-    <div><b>Соотношение</b><br>на 1 ч впустую приходится<br>около <b>${(D/W).toFixed(1).replace('.',',')} ч</b> дела</div></div></section>
-  <section class="card c12"><h3>Дело<small>${T.doing.length} ${rus(T.doing.length,'группа','группы','групп')}</small></h3>${rows(T.doing,'#257de0',D,T.d0,'Итого дело')}</section>
+    <div class="ttk"><div><small>Фокус</small><b>${fmM(D)}</b><em>${fmM(pdD)} в день</em></div><div><small>Впустую</small><b>${fmM(W)}</b><em>${fmM(pdW)} в день</em></div><div><small>Всего учтено</small><b>${Math.round(A/60)} ч</b><em>без быта и отдыха</em></div></div>
+    <div class="ttsplit"><i style="width:${pd}%"></i><i style="width:${100-pd}%"></i></div><div class="ttsplab"><span>Фокус ${pd}%</span><span>Впустую ${100-pd}%</span></div></section>
+  <section class="card c12"><h3>Фокус<small>${T.doing.length} ${rus(T.doing.length,'группа','группы','групп')}</small></h3>${rows(T.doing,'#257de0',D,T.d0,'Итого фокус')}</section>
   <section class="card c12"><h3>Впустую<small>${T.waste.length} ${rus(T.waste.length,'группа','группы','групп')}</small></h3>${rows(T.waste,'#f47230',W,T.w0,'Итого впустую')}
-    <p class="ttnote">Разбивка на «дело» и «впустую» сделана по названиям задач. Считались только выполненные задачи со временем, без быта, отдыха с любимой и манги.</p>${gap}</section>
+    <p class="ttnote">Разбивка на «фокус» и «впустую» сделана по названиям задач. Считались только выполненные задачи со временем, без быта, отдыха с любимой и манги.</p>${gap}</section>
   </div>`}
 views.tt=ttView;
 /* ---------- network status ---------- */
