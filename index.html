@@ -37,6 +37,7 @@ body[data-tab=month]{--accent:#23a04b}
 body[data-tab=stats]{--accent:#ff9f0a}
 body[data-tab=tt]{--accent:#257de0}
 body[data-tab=fin]{--accent:#23a04b}
+body[data-tab=w12]{--accent:#7c6cf0}
 body[data-tab=habits]{--accent:#bf5af2}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -533,6 +534,13 @@ body.swap{animation:hflash .6s both}
 .seg button.on,:root[data-theme=dark] .seg button.on,:root[data-style=hero] .seg button.on,:root[data-style=pro] .seg button.on{background:var(--accent,#0a84ff);color:#fff;font-weight:700;box-shadow:none}
 .fintype button.on[data-v=exp]{background:#f47230}
 body[data-tab=fin] .wrap{max-width:1560px}
+.w12g{padding:12px 0;border-top:1px solid rgba(128,128,128,.2)}.w12g:first-of-type{border-top:0}.w12gh{display:flex;align-items:center;gap:8px;margin-bottom:6px}.w12gh i,.w12wg .lbl i,.w12m .gr i{width:10px;height:10px;border-radius:50%;flex:0 0 auto;display:inline-block;margin-right:8px}.w12gn{flex:1 1 auto;min-width:0;font-weight:700}
+.w12t1{display:flex;align-items:center;gap:8px;padding:6px 0 6px 18px}.w12t1 span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}.w12t1 small{color:var(--tx2);white-space:nowrap}
+.w12ch{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:4px 0 12px}.w12ch button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 0 6px;border-radius:10px;border:1px solid rgba(128,128,128,.25);background:transparent;color:var(--tx);font:inherit;cursor:pointer}.w12ch button b{font-size:13px}.w12ch button i{width:14px;height:4px;border-radius:2px}.w12ch button.now{border-color:var(--accent)}.w12ch button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.w12wg{margin:6px 0 10px}.w12wg .lbl{display:flex;align-items:center;margin-bottom:4px}.w12ck{display:flex;align-items:center;gap:10px;padding:9px 0;cursor:pointer}.w12ck input{width:20px;height:20px;accent-color:#23a04b;flex:0 0 auto}.w12ck.done span{color:var(--tx2);text-decoration:line-through}
+.w12rv{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:13px;color:var(--tx2)}.w12rv textarea,.finrow textarea{width:100%;resize:vertical;font:inherit}
+.w12sc{overflow-x:auto}.w12m{border-collapse:separate;border-spacing:0;width:100%;min-width:640px}.w12m th,.w12m td{padding:5px 3px;text-align:center;font-weight:400}.w12m thead th:first-child,.w12m tbody th{text-align:left;min-width:150px;max-width:220px;padding-right:10px;overflow-wrap:anywhere}.w12m .gr th{padding-top:12px;font-weight:700;text-align:left}.w12m .now{background:rgba(128,128,128,.1)}.w12h{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;font-weight:700}.w12m .sc td,.w12m .sc th{font-weight:700;border-top:1px solid rgba(128,128,128,.25);padding-top:9px}
+.w12c{width:30px;height:30px;border-radius:50%;border:1.5px dashed rgba(128,128,128,.35);background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}.w12c.p{border:2px solid var(--accent);color:var(--accent);border-style:solid}.w12c.d{background:#23a04b;border-color:#23a04b}
 </style>
 </head>
 <body data-tab="personal">
@@ -676,8 +684,8 @@ function seed(){
       {id:uid(),name:'Бег',icon:'run',color:'#ff375f',freq:'alt',days:{[ago(1)]:1,[ago(3)]:1,[ago(5)]:1}}]
   };
 }
-const KEEP=['fin','ttm','per','tab','theme','style','name','goalPct','reward','habits','trk','_t'];
-const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','tt','fin'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{}}));return r};
+const KEEP=['w12','fin','ttm','per','tab','theme','style','name','goalPct','reward','habits','trk','_t'];
+const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','tt','fin','w12'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{}}));return r};
 const mk=o=>Object.assign(seed(),norm(o));
 let S;
 try{const r=localStorage.getItem(KEY);S=r?mk(JSON.parse(r)):seed()}catch(e){S=seed()}
@@ -763,6 +771,7 @@ const TABS=[
   {id:'trk',name:'Трекеры',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'},
   {id:'today',name:'Привычки',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.5 2.5 4.5-5"/>'},
   {id:'fin',name:'Финансы',ic:'<path d="M4 7.5A2.5 2.5 0 016.5 5H18v3"/><rect x="4" y="8" width="16" height="11.5" rx="3"/><path d="M16 13.75h.01"/>'},
+  {id:'w12',name:'12 недель',ic:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>'},
   {id:'tt',name:'TickTick',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/>'},
   {id:'stats',name:'Статистика',ic:'<path d="M5 20V11M12 20V5M19 20v-7"/>'}
 ];
@@ -996,6 +1005,12 @@ function render(){
 const A={
   per:d=>{if(d.v==='day'){S.tab='today'}else{S.tab='period';S.per=d.v==='month'?'month':'week'}anim=true},
   ttm:d=>{S.ttm=d.v;anim=true},
+  w12wk:d=>{w12W=+d.v;return 'skip-save'},
+  w12c:d=>{const x=w12O().goals.flatMap(g=>g.tac).find(t=>t.id===d.t);if(!x)return 'skip-save';const s=x.s[d.w];if(!s)x.s[d.w]='p';else if(s==='p')x.s[d.w]='d';else delete x.s[d.w]},
+  w12tg:d=>{const x=w12O().goals.flatMap(g=>g.tac).find(t=>t.id===d.t);if(x)x.s[d.w]=x.s[d.w]==='d'?'p':'d'},
+  w12del:d=>{const k=d.k+d.id;if(w12Arm!==k){w12Arm=k;return 'skip-save'}const w=w12O();w12Arm=null;
+    if(d.k==='g')w.goals=w.goals.filter(g=>g.id!==d.id);else if(d.k==='t')w.goals.forEach(g=>g.tac=g.tac.filter(t=>t.id!==d.id));else w.blocks[w12Sel()]=(w.blocks[w12Sel()]||[]).filter(b=>b.id!==d.id)},
+  w12new:()=>{if(w12Arm!=='new'){w12Arm='new';return 'skip-save'}const w=w12O();w12Arm=null;const t=w12Tot();if(w.goals.length)w.hist.push({start:w.start,pct:t.pct,goals:w.goals.length});w.goals=[];w.blocks={};w.rev={};w.start=w12Mon(today());w12W=0},
   ftype:d=>{finType=d.v==='inc'?'inc':'exp';return 'skip-save'},
   txdel:d=>{if(finArm!==d.id){finArm=d.id;return 'skip-save'}const f=finO();f.tx=f.tx.filter(x=>x.id!==d.id);finArm=null},
   finop:d=>{const f=finO(),el=document.querySelector(`[data-opin="${d.t}"]`),v=Math.abs(num(el&&el.value));if(!v)return 'skip-save';const s=+d.s;if(d.t==='cush')f.cush.cur=Math.max(0,f.cush.cur+s*v);else{const x=f.inv.find(i=>i.id===d.t);if(x)x.amt=Math.max(0,x.amt+s*v)}},
@@ -1062,6 +1077,9 @@ document.addEventListener('click',e=>{
 });
 
 const F={
+  addW12G:fd=>{const w=w12O();if(w.goals.length<3&&fd.name.trim())w.goals.push({id:uid(),name:fd.name.trim(),tac:[]})},
+  addW12T:(fd,d)=>{const g=w12O().goals.find(x=>x.id===d.k);if(!g||!fd.name.trim())return;const s={};if(fd.mode==='all')for(let n=1;n<=12;n++)s[n]='p';g.tac.push({id:uid(),name:fd.name.trim(),s})},
+  addW12B:fd=>{const w=w12O(),n=w12Sel();(w.blocks[n]=w.blocks[n]||[]).push({id:uid(),type:fd.type,day:fd.day,time:(fd.time||'').trim()})},
   addTx:fd=>{const f=finO(),amt=Math.abs(num(fd.amt));if(!amt)return;f.tx.push({id:uid(),date:fd.date||today(),type:finType,amt,cat:fd.cat,note:(fd.note||'').trim()});if(fd.date)finM=fd.date.slice(0,7)},
   addInv:fd=>{finO().inv.push({id:uid(),name:fd.name.trim(),amt:Math.max(0,num(fd.amt))})},
   addTrk:fd=>{const total=Math.max(1,Math.round(num(fd.total)));S.trk=S.trk||[];const id=uid();S.trk.push({id,name:fd.name.trim(),total,cur:0,unit:fd.unit||'стр.',icon:'book',color:PICK[S.trk.length%PICK.length]});editTrk=id;newTrkUnit=fd.unit||'стр.'},
@@ -1092,6 +1110,8 @@ document.addEventListener('change',e=>{
   const el=e.target;
   if(el.dataset.hname){const h=S.habits.find(x=>x.id===el.dataset.hname);if(h&&el.value.trim()){h.name=el.value.trim().slice(0,40);save();render()}return}
   if(el.dataset.tf){const t=S.trk.find(x=>x.id===el.dataset.id);if(t){const f=el.dataset.tf;if(f==='name'){if(el.value.trim())t.name=el.value.trim().slice(0,50)}else if(f==='total'){t.total=Math.max(1,Math.round(num(el.value))||1);t.cur=Math.min(t.cur,t.total)}else t.unit=el.value;save();render()}return}
+  if(el.dataset.w12){const w=w12O(),k=el.dataset.w12;if(k==='vision')w.vision=el.value;else if(k==='rev')w.rev[w12Sel()]=el.value;else if(k==='start'&&el.value){w.start=w12Mon(el.value);w12W=0}save();if(k==='start')render();return}
+  if(el.dataset.w12g){const g=w12O().goals.find(x=>x.id===el.dataset.w12g);if(g&&el.value.trim()){g.name=el.value.trim().slice(0,80);save();render()}return}
   if(el.dataset.fin){const f=finO();f.cush.goal=Math.max(0,num(el.value));save();setTimeout(render,0);return}
   if(el.dataset.set){S[el.dataset.set]=clamp(Math.round(num(el.value))||1,1,100);save();render()}
   else if(el.dataset.bind==='name'){save();render()}
@@ -1103,6 +1123,46 @@ document.addEventListener('change',e=>{
 });
 
 
+/* ---------- 12 недель ---------- */
+const W12DAY=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],W12BT=['Стратегический','Буферный','Личный'];
+const W12BC={'Стратегический':'#7c6cf0','Буферный':'#ff9f0a','Личный':'#30b0c7'};
+let w12W=0,w12Arm=null;
+const w12Mon=d=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()-((x.getDay()+6)%7));return iso(x)};
+const w12O=()=>{const w=S.w12=S.w12||{};if(!w.start)w.start=w12Mon(today());w.vision=w.vision||'';w.goals=w.goals||[];w.blocks=w.blocks||{};w.rev=w.rev||{};w.hist=w.hist||[];return w};
+const w12Cur=()=>Math.floor((new Date(today()+'T00:00:00')-new Date(w12O().start+'T00:00:00'))/(7*864e5))+1;
+const w12Sel=()=>w12W||clamp(w12Cur(),1,12);
+const w12Dm=d=>pad(d.getDate())+'.'+pad(d.getMonth()+1);
+const w12Rng=n=>{const a=addDays(w12O().start+'T00:00:00',(n-1)*7);return w12Dm(a)+' – '+w12Dm(addDays(a,6))};
+const w12Sc=n=>{let p=0,d=0;w12O().goals.forEach(g=>g.tac.forEach(t=>{const s=t.s[n];if(s==='p')p++;else if(s==='d'){p++;d++}}));return {p,d,pct:p?Math.round(d/p*100):null}};
+const w12Col=p=>p===null?'#8e8e93':p>=85?'#23a04b':p>=70?'#ff9f0a':'#e5484d';
+const w12Tot=()=>{const c=Math.min(12,w12Cur());let p=0,d=0;for(let n=1;n<=c;n++){const s=w12Sc(n);p+=s.p;d+=s.d}return {p,d,pct:p?Math.round(d/p*100):null}};
+views.w12=function(){
+  const w=w12O(),cur=w12Cur(),sel=w12Sel(),sc=w12Sc(sel),tot=w12Tot(),weeks=[...Array(12).keys()].map(i=>i+1);
+  const status=cur<1?`Цикл начнётся ${w12Rng(1).split(' – ')[0]}`:cur>13?'Цикл завершён, пора начать новый':cur===13?'Неделя 13: отдых и подведение итогов':`Неделя ${cur} из 12 · осталось ${(13-cur)*7-((new Date(today()+'T00:00:00').getDay()+6)%7)} дн.`;
+  const arm=k=>w12Arm===k?'Точно?':'✕';
+  const head=`<section class="card c12"><h3>12 недель<small>${status}</small></h3>
+    <div class="ttk"><div><small>Неделя ${sel}</small><b style="color:${w12Col(sc.pct)}">${sc.pct===null?'—':sc.pct+'%'}</b><em>${sc.p?`${sc.d} из ${sc.p} тактик`:'нет тактик'}</em></div><div><small>Весь цикл</small><b style="color:${w12Col(tot.pct)}">${tot.pct===null?'—':tot.pct+'%'}</b><em>цель 85% и выше</em></div><div><small>Период</small><b style="font-size:19px">${w12Rng(1).split(' – ')[0]} – ${w12Rng(12).split(' – ')[1]}</b><em>12 недель</em></div></div>
+    <div class="finrow" style="grid-template-columns:1fr"><label>Видение: чего хочу через 12 недель и 3 года<textarea data-w12="vision" rows="3" maxlength="600" placeholder="Опиши, каким будет результат, и зачем он тебе">${esc(w.vision)}</textarea></label><label>Начало цикла (понедельник)<input type="date" data-w12="start" value="${w.start}"></label></div></section>`;
+  const goals=`<section class="card c6"><h3>Цели и тактики<small>${w.goals.length} из 3</small></h3>
+    ${w.goals.map((g,gi)=>`<div class="w12g"><div class="w12gh"><i style="background:${PICK[gi*5%PICK.length]}"></i><input class="w12gn" data-w12g="${g.id}" value="${esc(g.name)}" maxlength="80"><button class="btn ghost sm" data-a="w12del" data-k="g" data-id="${g.id}">${arm('g'+g.id)}</button></div>
+      ${g.tac.map(t=>{const n=Object.keys(t.s).length;return `<div class="w12t1"><span>${esc(t.name)}</span><small>${n} нед.</small><button class="btn ghost sm" data-a="w12del" data-k="t" data-id="${t.id}">${arm('t'+t.id)}</button></div>`}).join('')}
+      <form class="hadd" data-f="addW12T" data-k="${g.id}"><div class="row2" style="width:100%"><input name="name" placeholder="Тактика, например: 3 тренировки" maxlength="80" autocomplete="off" required style="flex:1 1 auto;min-width:0"><select name="mode"><option value="all">Каждую неделю</option><option value="pick">Выберу недели</option></select></div><button class="btn sm">Добавить тактику</button></form></div>`).join('')}
+    ${w.goals.length<3?`<form class="hadd" data-f="addW12G"><input name="name" placeholder="${w.goals.length?'Ещё одна цель':'Цель на 12 недель, например: Накопить подушку 12 000 $'}" maxlength="80" autocomplete="off" required><button class="btn">Добавить цель</button></form>`:''}
+    ${w.goals.length?'':'<p class="empty">Выбери 1–3 цели на 12 недель и разложи каждую на тактики, то есть конкретные действия на неделю.</p>'}</section>`;
+  const chips=`<div class="w12ch">${weeks.map(n=>{const s=w12Sc(n);return `<button class="${n===sel?'on':''}${n===cur?' now':''}" data-a="w12wk" data-v="${n}"><b>${n}</b><i style="background:${w12Col(s.pct)}"></i></button>`}).join('')}</div>`;
+  const items=w.goals.map((g,gi)=>{const r=g.tac.filter(t=>t.s[sel]);return r.length?`<div class="w12wg"><div class="lbl"><i style="background:${PICK[gi*5%PICK.length]}"></i>${esc(g.name)}</div>${r.map(t=>`<label class="w12ck${t.s[sel]==='d'?' done':''}"><input type="checkbox" data-a="w12tg" data-t="${t.id}" data-w="${sel}" ${t.s[sel]==='d'?'checked':''}><span>${esc(t.name)}</span></label>`).join('')}</div>`:''}).join('');
+  const bl=(w.blocks[sel]||[]).map(b=>`<div class="ftx"><i style="background:${W12BC[b.type]}"></i><div class="grow"><b>${b.type}</b><small>${b.day}${b.time?' · '+esc(b.time):''}</small></div><button class="btn ghost sm" data-a="w12del" data-k="b" data-id="${b.id}">${arm('b'+b.id)}</button></div>`).join('');
+  const week=`<section class="card c6"><h3>Неделя ${sel}<small>${w12Rng(sel)}</small></h3>${chips}
+    <div class="finch">${donut([{v:sc.pct||0,c:w12Col(sc.pct)},{v:100-(sc.pct||0),c:'transparent'}],120,sc.pct===null?'—':sc.pct+'%','выполнено')}<div class="finleg"><div><i style="background:#23a04b"></i>Сделано<b>${sc.d}</b></div><div><i style="background:#8e8e93"></i>Запланировано<b>${sc.p}</b></div></div></div>
+    ${items||'<p class="empty">На эту неделю тактик нет. Отметь их в таблице ниже.</p>'}
+    <div class="lbl" style="margin:14px 0 4px">Блоки времени</div>${bl||'<p class="empty">Защити время под главное: стратегический блок на цели, буферный на мелочи, личный на отдых.</p>'}
+    <form class="hadd" data-f="addW12B"><div class="row2" style="width:100%"><select name="type">${W12BT.map(x=>`<option>${x}</option>`).join('')}</select><select name="day">${W12DAY.map(x=>`<option>${x}</option>`).join('')}</select><input name="time" placeholder="09:00–12:00" maxlength="20" style="flex:1 1 90px;min-width:0"></div><button class="btn sm">Добавить блок</button></form>
+    <label class="w12rv">Итоги недели: что получилось, что поменять<textarea data-w12="rev" rows="3" maxlength="600">${esc(w.rev[sel]||'')}</textarea></label></section>`;
+  const rows=w.goals.map((g,gi)=>g.tac.length?`<tr class="gr"><th colspan="13"><i style="background:${PICK[gi*5%PICK.length]}"></i>${esc(g.name)}</th></tr>`+g.tac.map(t=>`<tr><th>${esc(t.name)}</th>${weeks.map(n=>`<td class="${n===cur?'now':''}"><button class="w12c ${t.s[n]||''}" data-a="w12c" data-t="${t.id}" data-w="${n}" aria-label="Неделя ${n}">${t.s[n]==='d'?'✓':t.s[n]==='p'?'○':''}</button></td>`).join('')}</tr>`).join(''):'').join('');
+  const mat=`<section class="card c12"><h3>Таблица выполнения<small>нажми на ячейку: запланировано → сделано → пусто</small></h3>${rows?`<div class="w12sc"><table class="w12m"><thead><tr><th>Тактика</th>${weeks.map(n=>`<th class="${n===cur?'now':''}"><button class="w12h" data-a="w12wk" data-v="${n}">${n}</button></th>`).join('')}</tr></thead><tbody>${rows}<tr class="sc"><th>Выполнение</th>${weeks.map(n=>{const s=w12Sc(n);return `<td class="${n===cur?'now':''}" style="color:${w12Col(s.pct)}">${s.pct===null?'—':s.pct+'%'}</td>`}).join('')}</tr></tbody></table></div>`:'<p class="empty">Когда добавишь тактики, здесь появится таблица на все 12 недель.</p>'}
+    ${w.hist.length?`<div class="lbl" style="margin:14px 0 4px">Прошлые циклы</div>${w.hist.slice().reverse().map(h=>`<div class="ftx"><div class="grow"><b>Цикл с ${h.start.split('-').reverse().slice(0,2).join('.')}</b><small>${h.goals} ${rus(h.goals,'цель','цели','целей')}</small></div><span style="color:${w12Col(h.pct)}">${h.pct===null?'—':h.pct+'%'}</span></div>`).join('')}`:''}
+    <div class="finop"><button class="btn ghost sm" data-a="w12new">${w12Arm==='new'?'Точно начать новый цикл?':'Начать новый цикл'}</button></div></section>`;
+  return `<div class="grid">${head}${goals}${week}${mat}</div>`};
 /* ---------- Финансы ---------- */
 const FEXP=['Еда','Жильё','Транспорт','Связь и подписки','Здоровье','Развлечения','Покупки','Другое'],FINC=['Зарплата','Бизнес','Трейдинг','Фриланс','Другое'];
 const FCOL={'Еда':'#f47230','Жильё':'#0a84ff','Транспорт':'#30b0c7','Связь и подписки':'#bf5af2','Здоровье':'#e5484d','Развлечения':'#ff9f0a','Покупки':'#ff375f','Другое':'#8e8e93','Зарплата':'#23a04b','Бизнес':'#0a84ff','Трейдинг':'#7c6cf0','Фриланс':'#30b0c7'};
