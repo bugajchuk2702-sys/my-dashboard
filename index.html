@@ -38,6 +38,7 @@ body[data-tab=stats]{--accent:#ff9f0a}
 body[data-tab=tt]{--accent:#257de0}
 body[data-tab=fin]{--accent:#23a04b}
 body[data-tab=w12]{--accent:#7c6cf0}
+body[data-tab=tk]{--accent:#ff9f0a}
 body[data-tab=habits]{--accent:#bf5af2}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -555,6 +556,10 @@ body[data-tab=fin] .wrap{max-width:1560px}
 .w12steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0 16px}.w12steps div{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;border:1px solid rgba(128,128,128,.25)}.w12steps b{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}.w12steps span{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--tx2)}.w12steps strong{font-size:15px;color:var(--tx)}
 @media (max-width:640px){.w12ch button small{display:none}.w12ch button em{font-size:9px}}
 .w12add .row2 select{flex:1 1 0;min-width:0}
+.tksw{max-width:260px}.tkf{display:flex;flex-direction:column;gap:10px;margin-top:8px}.tkfr{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}.tkfr>*{min-width:0}
+.tkr{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(128,128,128,.2)}.tkr:first-of-type{border-top:0}.tkck input{width:24px;height:24px;accent-color:#23a04b}.tkb{flex:1 1 auto;min-width:0}.tkt{font-size:16px;overflow-wrap:anywhere}.tkr.done .tkt{text-decoration:line-through;color:var(--tx2)}.tkm{display:flex;align-items:center;flex-wrap:wrap;gap:0;font-size:12px;color:var(--tx2);margin-top:3px}.tkm i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.tkod{color:#e5484d}.tkl{color:var(--accent)}.tka{display:flex;gap:6px;flex:0 0 auto}.tkr.run{background:rgba(255,159,10,.1);border-radius:12px;padding-left:10px;padding-right:10px}
+.tkd.today{border-color:var(--accent)!important}.tkdh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.tkdh small{color:var(--tx2)}
+@media (max-width:640px){.tkfr{grid-template-columns:1fr 1fr}.tkfr select{grid-column:span 2}.tka .btn{padding-left:10px;padding-right:10px}}
 </style>
 </head>
 <body data-tab="personal">
@@ -698,8 +703,8 @@ function seed(){
       {id:uid(),name:'Бег',icon:'run',color:'#ff375f',freq:'alt',days:{[ago(1)]:1,[ago(3)]:1,[ago(5)]:1}}]
   };
 }
-const KEEP=['w12','fin','ttm','per','tab','theme','style','name','goalPct','reward','habits','trk','_t'];
-const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','tt','fin','w12'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{}}));return r};
+const KEEP=['tasks','w12','fin','ttm','per','tab','theme','style','name','goalPct','reward','habits','trk','_t'];
+const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','tt','fin','w12','tk'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{}}));return r};
 const mk=o=>Object.assign(seed(),norm(o));
 let S;
 try{const r=localStorage.getItem(KEY);S=r?mk(JSON.parse(r)):seed()}catch(e){S=seed()}
@@ -784,6 +789,7 @@ let sheet=false,sheetMsg='',resetArm=false,bkText='',txType='out',anim=true;
 const TABS=[
   {id:'trk',name:'Трекеры',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'},
   {id:'today',name:'Привычки',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.5 2.5 4.5-5"/>'},
+  {id:'tk',name:'Задачи',ic:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>'},
   {id:'fin',name:'Финансы',ic:'<path d="M4 7.5A2.5 2.5 0 016.5 5H18v3"/><rect x="4" y="8" width="16" height="11.5" rx="3"/><path d="M16 13.75h.01"/>'},
   {id:'w12',name:'12 недель',ic:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>'},
   {id:'tt',name:'TickTick',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/>'},
@@ -1019,6 +1025,13 @@ function render(){
 const A={
   per:d=>{if(d.v==='day'){S.tab='today'}else{S.tab='period';S.per=d.v==='month'?'month':'week'}anim=true},
   ttm:d=>{S.ttm=d.v;anim=true},
+  tkview:d=>{tkView=d.v==='week'?'week':'day';return 'skip-save'},
+  tkshift:d=>{tkDate=iso(addDays((tkDate||today())+'T00:00:00',+d.v));return 'skip-save'},
+  tkdone:d=>{const t=tkO().find(x=>x.id===d.id);if(!t)return 'skip-save';t.done=!t.done;if(t.done&&t.run){t.spent=tkSpent(t);t.run=null}t.doneAt=t.done?today():null;tkSync(t)},
+  tktm:d=>{const T=tkO(),t=T.find(x=>x.id===d.id);if(!t)return 'skip-save';if(t.run){t.spent=(t.spent||0)+Math.max(1,Math.round((Date.now()-t.run)/60000));t.run=null}else{T.forEach(x=>{if(x.run){x.spent=(x.spent||0)+Math.max(1,Math.round((Date.now()-x.run)/60000));x.run=null}});t.run=Date.now()}},
+  tkmove:d=>{const t=tkO().find(x=>x.id===d.id);if(t)t.date=iso(addDays(t.date+'T00:00:00',1))},
+  tkall:()=>{tkO().forEach(t=>{if(!t.done&&t.date<today())t.date=today()})},
+  tkdel:d=>{if(tkArm!==d.id){tkArm=d.id;return 'skip-save'}tkArm=null;S.tasks=tkO().filter(x=>x.id!==d.id)},
   w12tab:d=>{w12Tab=d.v==='plan'||d.v==='table'?d.v:'week';return 'skip-save'},
   w12wk:d=>{w12W=+d.v;return 'skip-save'},
   w12c:d=>{const x=w12O().goals.flatMap(g=>g.tac).find(t=>t.id===d.t);if(!x)return 'skip-save';const s=x.s[d.w];if(!s)x.s[d.w]='p';else if(s==='p')x.s[d.w]='d';else delete x.s[d.w]},
@@ -1092,6 +1105,7 @@ document.addEventListener('click',e=>{
 });
 
 const F={
+  addTk:fd=>{if(!fd.title.trim())return;tkO().push({id:uid(),title:fd.title.trim(),date:fd.date||today(),est:Math.max(0,Math.round(num(fd.est))),pri:TKP[fd.pri]?fd.pri:'mid',link:fd.link||'',done:false,spent:0,run:null});if(fd.date)tkDate=fd.date},
   addW12G:fd=>{const w=w12O();if(w.goals.length<3&&fd.name.trim())w.goals.push({id:uid(),name:fd.name.trim(),tac:[]})},
   addW12T:(fd,d)=>{fd.mode=fd.all?'all':'pick';const g=w12O().goals.find(x=>x.id===d.k);if(!g||!fd.name.trim())return;const s={};if(fd.mode==='all')for(let n=1;n<=12;n++)s[n]='p';g.tac.push({id:uid(),name:fd.name.trim(),s})},
   addW12B:fd=>{const w=w12O(),n=w12Sel();(w.blocks[n]=w.blocks[n]||[]).push({id:uid(),type:fd.type,day:fd.day,time:(fd.time||'').trim()})},
@@ -1138,6 +1152,38 @@ document.addEventListener('change',e=>{
 });
 
 
+/* ---------- Задачи ---------- */
+const TKP={hi:['Важно','#e5484d'],mid:['Обычно','#ff9f0a'],lo:['Потом','#30b0c7']};
+let tkView='day',tkArm=null,tkDate=null;
+const tkO=()=>{S.tasks=S.tasks||[];return S.tasks};
+const tkSpent=t=>(t.spent||0)+(t.run?Math.max(0,Math.floor((Date.now()-t.run)/60000)):0);
+const tkSecs=t=>Math.floor(((t.spent||0)*60000+(t.run?Date.now()-t.run:0))/1000);
+const tkFmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${pad(m)}:${pad(x)}`:`${m}:${pad(x)}`};
+const tkDm=d=>{const x=new Date(d+'T00:00:00');return ['вс','пн','вт','ср','чт','пт','сб'][x.getDay()]+', '+x.getDate()+' '+['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'][x.getMonth()]};
+const tkLink=()=>{const w=S.w12;return w&&w.goals?w.goals.flatMap(g=>g.tac.map(t=>({id:t.id,name:t.name,goal:g.name}))):[]};
+const tkSync=t=>{if(!t.link||!S.w12)return;const x=S.w12.goals.flatMap(g=>g.tac).find(a=>a.id===t.link);if(!x)return;const n=clamp(w12Cur(),1,12);x.s[n]=t.done?'d':'p'};
+const tkRow=(t,od)=>{const pr=TKP[t.pri]||TKP.mid,lk=tkLink().find(l=>l.id===t.link),sp=tkSpent(t);
+  return `<div class="tkr${t.done?' done':''}${t.run?' run':''}"><label class="tkck"><input type="checkbox" data-a="tkdone" data-id="${t.id}" ${t.done?'checked':''}></label><div class="tkb"><div class="tkt">${esc(t.title)}</div><div class="tkm"><i style="background:${pr[1]}"></i>${pr[0]}${t.est?` · план ${fmM(t.est)}`:''}${sp||t.run?` · <span data-tm="${t.id}">${t.run?tkFmt(tkSecs(t)):fmM(sp)}</span>`:''}${od?` · <b class="tkod">с ${tkDm(t.date)}</b>`:''}${lk?` · <span class="tkl">${esc(lk.name)}</span>`:''}</div></div>
+    <div class="tka">${t.done?'':`<button class="btn sm ${t.run?'':'ghost'}" data-a="tktm" data-id="${t.id}" aria-label="Таймер">${t.run?'■ Стоп':'▶'}</button><button class="btn ghost sm" data-a="tkmove" data-id="${t.id}" aria-label="На завтра" title="Перенести на завтра">→</button>`}<button class="btn ghost sm" data-a="tkdel" data-id="${t.id}">${tkArm===t.id?'Точно?':'✕'}</button></div></div>`};
+views.tk=function(){
+  const T=tkO(),td=today(),sel=tkDate||td,ln=tkLink();
+  const sw=`<div class="seg tksw"><button class="${tkView==='day'?'on':''}" data-a="tkview" data-v="day">День</button><button class="${tkView==='week'?'on':''}" data-a="tkview" data-v="week">Неделя</button></div>`;
+  const form=`<section class="card c12"><h3>Новая задача</h3><form class="tkf" data-f="addTk"><input name="title" placeholder="Что нужно сделать" maxlength="120" autocomplete="off" required><div class="tkfr"><input type="date" name="date" value="${sel}" required><input type="number" name="est" min="0" step="5" inputmode="numeric" placeholder="Время, мин"><select name="pri"><option value="hi">Важно</option><option value="mid" selected>Обычно</option><option value="lo">Потом</option></select></div>${ln.length?`<select name="link"><option value="">Без привязки к цели</option>${ln.map(l=>`<option value="${l.id}">${esc(l.goal)} → ${esc(l.name)}</option>`).join('')}</select>`:''}<button class="btn">Добавить задачу</button></form></section>`;
+  const ord={hi:0,mid:1,lo:2},sortF=(a,b)=>(a.done-b.done)||(ord[a.pri]-ord[b.pri])||0;
+  if(tkView==='week'){
+    const mon=w12Mon(sel),days=[...Array(7).keys()].map(i=>iso(addDays(mon+'T00:00:00',i)));
+    const wk=T.filter(t=>days.includes(t.date)),pl=wk.reduce((s,t)=>s+(t.est||0),0),dn=wk.filter(t=>t.done).length;
+    const cols=days.map(d=>{const a=T.filter(t=>t.date===d).sort(sortF),sum=a.reduce((s,t)=>s+(t.est||0),0);return `<section class="card c6 tkd${d===td?' today':''}"><div class="tkdh"><b>${tkDm(d)}</b><small>${a.length?`${a.filter(t=>t.done).length}/${a.length}${sum?' · '+fmM(sum):''}`:'пусто'}</small></div>${a.map(t=>tkRow(t,false)).join('')||''}</section>`}).join('');
+    return `<div class="grid"><section class="card c12"><div class="finnav"><button class="btn ghost sm" data-a="tkshift" data-v="-7">‹</button><b>${w12Dm(new Date(days[0]+'T00:00:00'))} – ${w12Dm(new Date(days[6]+'T00:00:00'))}</b><button class="btn ghost sm" data-a="tkshift" data-v="7">›</button></div>${sw}<div class="ttk" style="margin-top:14px"><div><small>Задач на неделю</small><b>${wk.length}</b><em>сделано ${dn}</em></div><div><small>Запланировано</small><b>${fmM(pl)}</b><em>по оценкам</em></div><div><small>Выполнение</small><b>${wk.length?Math.round(dn/wk.length*100)+'%':'—'}</b><em>за неделю</em></div></div></section>${form}${cols}</div>`}
+  const day=T.filter(t=>t.date===sel).sort(sortF),od=sel===td?T.filter(t=>!t.done&&t.date<td).sort((a,b)=>a.date.localeCompare(b.date)):[];
+  const pl=day.reduce((s,t)=>s+(t.est||0),0),dn=day.filter(t=>t.done),fact=day.reduce((s,t)=>s+tkSpent(t),0),pct=day.length?Math.round(dn.length/day.length*100):0;
+  const rest=day.filter(t=>!t.done).reduce((s,t)=>s+(t.est||0),0);
+  return `<div class="grid"><section class="card c12"><div class="finnav"><button class="btn ghost sm" data-a="tkshift" data-v="-1">‹</button><b>${sel===td?'Сегодня · ':''}${tkDm(sel)}</b><button class="btn ghost sm" data-a="tkshift" data-v="1">›</button></div>${sw}
+    <div class="ttk" style="margin-top:14px"><div><small>Сделано</small><b>${dn.length} из ${day.length}</b><em>${pct}%</em></div><div><small>Запланировано</small><b>${fmM(pl)}</b><em>${rest?`осталось ${fmM(rest)}`:'всё выполнено'}</em></div><div><small>Затрачено</small><b data-tm="sum">${fmM(fact)}</b><em>по таймеру</em></div></div>${day.length?`<div data-bar style="margin-top:12px">${bar(pct,'#23a04b')}</div>`:''}</section>
+  ${form}
+  <section class="card c12"><h3>Задачи дня<small>${day.length?day.length:''}</small></h3>${day.map(t=>tkRow(t,false)).join('')||'<p class="empty">На этот день задач нет. Добавь первую выше.</p>'}</section>
+  ${od.length?`<section class="card c12"><h3>Просрочено<small>${od.length}</small></h3>${od.map(t=>tkRow(t,true)).join('')}<div class="finop"><button class="btn ghost sm" data-a="tkall">Перенести всё на сегодня</button></div></section>`:''}</div>`};
+setInterval(()=>{document.querySelectorAll('[data-tm]').forEach(el=>{const id=el.dataset.tm;if(id==='sum')return;const t=tkO().find(x=>x.id===id);if(t&&t.run)el.textContent=tkFmt(tkSecs(t))})},1000);
 /* ---------- 12 недель ---------- */
 const W12DAY=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],W12BT=['Стратегический','Буферный','Личный'];
 const W12BC={'Стратегический':'#7c6cf0','Буферный':'#ff9f0a','Личный':'#30b0c7'};
