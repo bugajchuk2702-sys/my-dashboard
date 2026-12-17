@@ -37,7 +37,7 @@ body[data-tab=month]{--accent:#23a04b}
 body[data-tab=stats]{--accent:#ff9f0a}
 body[data-tab=tt]{--accent:#257de0}
 body[data-tab=fin]{--accent:#23a04b}
-body[data-tab=w12]{--accent:#7c6cf0}
+body[data-tab=w12]{--accent:#ff9f0a}
 body[data-tab=tk]{--accent:#ff9f0a}
 body[data-tab=habits]{--accent:#bf5af2}
 
@@ -579,13 +579,11 @@ body[data-tab=tk] .wrap{max-width:1560px}.tkw{display:grid;grid-template-columns
 .tkw>.c12{grid-column:1/-1}.tkw>.card{min-width:0}
 .w12gen{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:12px 0 6px}.w12gen small{color:var(--tx2);font-size:12px;line-height:1.35}.w12cn{margin-left:auto;font-style:normal;font-size:12px;padding:2px 9px;border-radius:999px;background:rgba(128,128,128,.18);color:var(--tx2)}.w12ck.done .w12cn{background:rgba(35,160,75,.25);color:#3fcf72}.w12pe{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--tx2);white-space:nowrap}.w12per{width:52px!important;padding:5px 8px!important;text-align:center}.w12add .w12all .w12per{margin-left:auto}
 body[data-tab=w12] .wrap{max-width:1560px}.w12w .w12L,.w12w .w12R{display:flex;flex-direction:column;gap:14px;min-width:0}.w12w>.tkvs,.w12w>.tkstrip,.w12w>.tkhero{grid-column:1/-1}
-body[data-tab=w12] .tkhero{background:linear-gradient(135deg,rgba(124,108,240,.22),rgba(124,108,240,.05) 60%)!important;border-color:rgba(124,108,240,.4)!important}
-body[data-tab=w12] .tkdy.on{background:linear-gradient(160deg,#9a8cff,#6a5ae0);color:#fff;box-shadow:0 8px 22px -8px rgba(124,108,240,.8)}body[data-tab=w12] .tkdy.on small{color:rgba(255,255,255,.75)}body[data-tab=w12] .tkdy.now{border-color:rgba(124,108,240,.8)}
 .w12s .tkdy{padding:8px 0 7px}.w12s .tkdy b{font-size:17px}.w12s .tkdy i{width:60%;height:4px;border-radius:2px}.w12s .tkdy em{font-style:normal;font-size:10px;opacity:.8}
-body[data-tab=w12] .tkgo{background:linear-gradient(160deg,#9a8cff,#6a5ae0)}body[data-tab=w12] .tkgo svg{stroke:#fff}body[data-tab=w12] .tkrad input:checked+span{background:var(--tx);color:var(--bg1,#000)}
 .w12genb{padding:12px 14px}.w12genb .w12gen{margin:0}
 @media (max-width:900px){.w12w .w12L,.w12w .w12R{grid-column:1/-1}.w12s .tkdy small{display:none}.w12s .tkdy em{font-size:9px}.w12s{gap:3px}.w12s .tkdy b{font-size:15px}}
 .tkw>.c6,.tkw>.c7,.tkw>.c5{grid-column:auto}
+body[data-tab=w12] .w12w .btn:not(.ghost){background:linear-gradient(160deg,#ffb340,#ff7a1a);color:#fff}body[data-tab=w12] .w12w input[type=checkbox]{accent-color:#ff9f0a}
 </style>
 </head>
 <body data-tab="personal">
@@ -1242,7 +1240,7 @@ views.tk=function(){
 setInterval(()=>{document.querySelectorAll('[data-tm]').forEach(el=>{const id=el.dataset.tm;if(id==='sum')return;const t=tkO().find(x=>x.id===id);if(t&&t.run)el.textContent=tkFmt(tkSecs(t))})},1000);
 /* ---------- 12 недель ---------- */
 const W12DAY=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],W12BT=['Стратегический','Буферный','Личный'];
-const W12BC={'Стратегический':'#7c6cf0','Буферный':'#ff9f0a','Личный':'#30b0c7'};
+const W12BC={'Стратегический':'#ff6b00','Буферный':'#ff9f0a','Личный':'#30b0c7'};
 let w12W=0,w12Arm=null;
 const w12Mon=d=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()-((x.getDay()+6)%7));return iso(x)};
 const w12O=()=>{const w=S.w12=S.w12||{};if(!w.start)w.start=w12Mon(today());w.vision=w.vision||'';w.goals=w.goals||[];w.blocks=w.blocks||{};w.rev=w.rev||{};w.hist=w.hist||[];return w};
