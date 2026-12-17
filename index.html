@@ -508,7 +508,7 @@ body.swap{animation:hflash .6s both}
   :root[data-style=pro] #tabs button svg{width:26px;height:26px}
   :root[data-style=pro] .wrap{padding-top:calc(max(14px,env(safe-area-inset-top)) + 22px)}
 }
-.persw{max-width:360px;margin:0 0 14px}
+.persw{max-width:470px;margin:0 0 14px}
 .ttsw{max-width:360px}
 .finch{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:6px 0 10px}.dnt{position:relative;flex:0 0 auto}.dnt svg{display:block}.dnt .dm{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px}.dnt .dm b{font-size:17px;line-height:1.15}.dnt .dm small{font-size:12px;color:var(--tx2)}.finleg{display:flex;flex-direction:column;gap:8px;flex:1 1 160px;min-width:0}.finleg div{display:flex;align-items:center;gap:8px;font-size:14px}.finleg i{width:10px;height:10px;border-radius:50%;flex:0 0 auto}.finleg b{margin-left:auto}.finnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.finnav b{font-size:17px}.ftx{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(128,128,128,.2)}.ftx:first-of-type{border-top:0}.ftx>i{width:10px;height:10px;border-radius:50%;flex:0 0 auto}.ftx small{display:block;color:var(--tx2);font-size:12px}.ftx span{font-weight:700;white-space:nowrap}.ftx .inc{color:#23a04b}.ftx .exp{color:#f47230}.finop{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.finop input{flex:1 1 90px;min-width:0}.fintype{max-width:260px;margin:0 0 4px}.finrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}.finrow label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--tx2)}.finv{padding:12px 0;border-top:1px solid var(--bd,rgba(128,128,128,.2))}.finv:first-of-type{border-top:0}.finvh{display:flex;justify-content:space-between;margin-bottom:8px}.finvr{display:flex;gap:8px;margin-bottom:8px}.finvr input{flex:1 1 auto;min-width:0}
 .ttk{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:6px 0 14px}
@@ -810,8 +810,7 @@ const TABS=[
   {id:'tk',name:'Задачи',ic:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>'},
   {id:'fin',name:'Финансы',ic:'<path d="M4 7.5A2.5 2.5 0 016.5 5H18v3"/><rect x="4" y="8" width="16" height="11.5" rx="3"/><path d="M16 13.75h.01"/>'},
   {id:'w12',name:'12 недель',ic:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>'},
-  {id:'tt',name:'TickTick',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/>'},
-  {id:'stats',name:'Статистика',ic:'<path d="M5 20V11M12 20V5M19 20v-7"/>'}
+  {id:'tt',name:'TickTick',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/>'}
 ];
 const FL=' fill="currentColor" fill-opacity=".22"';
 const HICONS={
@@ -1030,8 +1029,8 @@ function render(){
   v.classList.toggle('wipe',!!anim);
   if(!anim)v.querySelectorAll('.card').forEach(c=>c.style.animation='none');
   anim=false;
-  $('#tabs').innerHTML=TABS.map(t=>`<button class="${S.tab===t.id||(t.id==='today'&&S.tab==='period')?'on':''}" data-a="tab" data-v="${t.id}" aria-label="${t.name}"><svg viewBox="0 0 24 24">${t.ic}</svg><span>${t.name}</span></button>`).join('');
-  $('#wk').innerHTML=S.tab==='today'||S.tab==='period'?`<div class="seg persw"><button class="${S.tab==='today'?'on':''}" data-a="per" data-v="day">Сегодня</button><button class="${S.tab==='period'&&S.per!=='month'?'on':''}" data-a="per" data-v="week">Неделя</button><button class="${S.tab==='period'&&S.per==='month'?'on':''}" data-a="per" data-v="month">Месяц</button></div>`+(S.tab==='period'&&S.per!=='month'?weekBar():''):'';
+  $('#tabs').innerHTML=TABS.map(t=>`<button class="${S.tab===t.id||(t.id==='today'&&(S.tab==='period'||S.tab==='stats'))?'on':''}" data-a="tab" data-v="${t.id}" aria-label="${t.name}"><svg viewBox="0 0 24 24">${t.ic}</svg><span>${t.name}</span></button>`).join('');
+  $('#wk').innerHTML=S.tab==='today'||S.tab==='period'||S.tab==='stats'?`<div class="seg persw"><button class="${S.tab==='today'?'on':''}" data-a="per" data-v="day">Сегодня</button><button class="${S.tab==='period'&&S.per!=='month'?'on':''}" data-a="per" data-v="week">Неделя</button><button class="${S.tab==='period'&&S.per==='month'?'on':''}" data-a="per" data-v="month">Месяц</button><button class="${S.tab==='stats'?'on':''}" data-a="per" data-v="stats">Статистика</button></div>`+(S.tab==='period'&&S.per!=='month'?weekBar():''):'';
   $('#sheet').innerHTML=sheetHtml();
   const hs=document.querySelector('.hscroll');
   if(hs){if(keepS!==null)hs.scrollLeft=keepS;else{const t=today();hs.scrollLeft=habMonth===t.slice(0,7)?Math.max(0,(+t.slice(8)-8)*28):0}renderedMonth=habMonth}
@@ -1041,7 +1040,7 @@ function render(){
 
 /* ---------- actions ---------- */
 const A={
-  per:d=>{if(d.v==='day'){S.tab='today'}else{S.tab='period';S.per=d.v==='month'?'month':'week'}anim=true},
+  per:d=>{if(d.v==='day'){S.tab='today'}else if(d.v==='stats'){S.tab='stats'}else{S.tab='period';S.per=d.v==='month'?'month':'week'}anim=true},
   ttm:d=>{S.ttm=d.v;anim=true},
   tkview:d=>{tkView=d.v==='week'||d.v==='stat'?d.v:'day';return 'skip-save'},
   tkper:d=>{tkPer=d.v==='month'?'month':'week';return 'skip-save'},
