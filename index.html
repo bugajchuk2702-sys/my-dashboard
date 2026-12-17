@@ -722,7 +722,7 @@ function seed(){
   };
 }
 const KEEP=['tasks','w12','fin','ttm','per','tab','theme','style','name','goalPct','reward','habits','trk','_t'];
-const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','tt','fin','w12','tk'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{}}));return r};
+const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','fin','w12','tk'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{}}));return r};
 const mk=o=>Object.assign(seed(),norm(o));
 let S;
 try{const r=localStorage.getItem(KEY);S=r?mk(JSON.parse(r)):seed()}catch(e){S=seed()}
@@ -810,7 +810,6 @@ const TABS=[
   {id:'tk',name:'Задачи',ic:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>'},
   {id:'fin',name:'Финансы',ic:'<path d="M4 7.5A2.5 2.5 0 016.5 5H18v3"/><rect x="4" y="8" width="16" height="11.5" rx="3"/><path d="M16 13.75h.01"/>'},
   {id:'w12',name:'12 недель',ic:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>'},
-  {id:'tt',name:'TickTick',ic:'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.5l2.7 2.7L16.5 9"/>'}
 ];
 const FL=' fill="currentColor" fill-opacity=".22"';
 const HICONS={
