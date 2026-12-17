@@ -1165,7 +1165,7 @@ document.addEventListener('change',e=>{
 
 
 /* ---------- Задачи ---------- */
-const TKP={hi:['Важно','#e5484d'],mid:['Обычно','#ff9f0a'],lo:['Потом','#30b0c7']};
+const TKP={hi:['Важно','#e5484d'],mid:['Обычно','#30d158'],lo:['Потом','#30b0c7']};
 let tkView='day',tkArm=null,tkDate=null;
 const tkO=()=>{S.tasks=S.tasks||[];return S.tasks};
 const tkSpent=t=>(t.spent||0)+(t.run?Math.max(0,Math.floor((Date.now()-t.run)/60000)):0);
