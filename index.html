@@ -698,6 +698,27 @@ body[data-tab=w12] .w12steps b{background:linear-gradient(160deg,#ffb340,#ff7a1a
   :root[data-style=scope] #tabs button{font-size:14px;padding:10px 14px;gap:12px}:root[data-style=scope] #tabs button svg{width:20px;height:20px}
 }
 @media (max-width:900px){:root[data-style=scope] .card{padding:16px}}
+
+.ovbar{display:flex;justify-content:flex-end;margin:0 0 12px}.ovbar .seg{min-width:190px}
+.ovg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:stretch}
+.ovg .ov-bal{grid-column:1;grid-row:1}.ovg .ov-chart{grid-column:2;grid-row:1/3}.ovg .ov-hab{grid-column:1;grid-row:2}.ovg .ov-tsk{grid-column:1;grid-row:3}.ovg .ovsub{grid-column:2;grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ovg .card{cursor:pointer;display:flex;flex-direction:column}.ovg .card h3{margin:0 0 10px}
+.ovh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.ovh h3{margin:0}.ovm{font-size:12px;color:var(--tx2)}
+.ovbig{font-size:28px;font-weight:600;letter-spacing:-.025em;line-height:1.1;font-variant-numeric:tabular-nums}.ovbig span{font-size:16px;color:var(--tx2);font-weight:500}.ovbig.up{color:#12b76a}.ovbig.dn{color:#f04438}.ovst .up{color:#12b76a}.ovst .dn{color:#f04438}
+.ovs{font-size:12px;color:var(--tx2);margin-top:6px;line-height:1.4}
+.ovrow{display:flex;align-items:flex-end;justify-content:space-between;gap:14px}.ovrow>div:first-child{min-width:0}
+.ovbars{display:flex;align-items:flex-end;gap:6px;height:80px}.ovbars>div{display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end}.ovbars i{display:block;width:12px;border-radius:5px;background:#e3e7ef}.ovbars i.on{background:#2f5bea}.ovbars small{font-size:10px;color:var(--tx2)}
+.ovlist{display:flex;flex-direction:column;gap:8px;min-width:0;flex:0 1 46%}.ovlist>div{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--tx2);padding:7px 10px;border-radius:10px;background:#f7f8fb;border:1px solid #edf0f5}.ovlist i{width:3px;height:16px;border-radius:2px;flex:none}.ovlist span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ovlist b{color:var(--tx);font-weight:600}
+.ovsvg{width:100%;height:auto;margin-top:10px;display:block}
+.ovst{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--sep)}.ovst small{display:block;font-size:11px;color:var(--tx2)}.ovst b{font-size:15px;font-weight:600}
+.ovbar2{height:8px;border-radius:5px;background:#edf0f5;margin-top:10px;overflow:hidden}.ovbar2 i{display:block;height:100%;border-radius:5px;background:#2f5bea}
+.ovt{margin-top:10px}.ovt>div:first-child{display:flex;justify-content:space-between;font-size:12px;color:var(--tx2)}.ovt b{color:var(--tx);font-weight:600}.ovt .ovbar2{margin-top:6px}
+@media (max-width:900px){.ovg{grid-template-columns:minmax(0,1fr)}.ovg>*{grid-column:1!important;grid-row:auto!important}.ovg .ovsub{grid-template-columns:1fr}.ovst{grid-template-columns:repeat(3,1fr)}.ovbar .seg{min-width:0;width:100%}}
+:root[data-style=scope] .ovbar2,:root[data-style=scope] .ovbars i{}
+:root[data-style=scope] #tabs::before{content:"Дашборд";display:none}
+@media (min-width:901px){
+ :root[data-style=scope] #tabs::before{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;color:#111827;padding:4px 10px 22px 44px;background:linear-gradient(160deg,#4f7bff,#2f5bea) no-repeat 10px 2px/26px 26px}
+}
 </style>
 </head>
 <body data-tab="personal">
@@ -841,8 +862,8 @@ function seed(){
       {id:uid(),name:'Бег',icon:'run',color:'#ff375f',freq:'alt',days:{[ago(1)]:1,[ago(3)]:1,[ago(5)]:1}}]
   };
 }
-const KEEP=['tasks','w12','fin','ttm','per','tab','theme','style','name','goalPct','reward','habits','trk','_t'];
-const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','fin','w12','tk'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{}}));return r};
+const KEEP=['ovp','tasks','w12','fin','ttm','per','tab','theme','style','name','goalPct','reward','habits','trk','_t'];
+const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','fin','w12','tk','ov'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{}}));return r};
 const mk=o=>Object.assign(seed(),norm(o));
 let S;
 try{const r=localStorage.getItem(KEY);S=r?mk(JSON.parse(r)):seed()}catch(e){S=seed()}
@@ -928,6 +949,7 @@ async function ghConnect(){
 let sheet=false,sheetMsg='',resetArm=false,bkText='',txType='out',anim=true;
 
 const TABS=[
+  {id:'ov',name:'Обзор',ic:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="4.5" rx="2"/><rect x="13" y="11" width="7" height="9" rx="2"/><rect x="4" y="14" width="7" height="6" rx="2"/>'},
   {id:'tk',name:'Задачи',ic:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>'},
   {id:'w12',name:'12 недель',s:'12 нед.',ic:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>'},
   {id:'fin',name:'Финансы',ic:'<path d="M4 7.5A2.5 2.5 0 016.5 5H18v3"/><rect x="4" y="8" width="16" height="11.5" rx="3"/><path d="M16 13.75h.01"/>'},
@@ -1136,10 +1158,12 @@ function sheetHtml(){
 function head(){
   const h=new Date().getHours();
   const g=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
-  $('#hello').textContent=S.name?`${g}, ${S.name}`:g;
+  const tn=(TABS.find(x=>x.id===(S.tab==='period'||S.tab==='stats'?'today':S.tab))||{}).name;
+  $('#hello').textContent=S.style==='scope'&&tn?tn:(S.name?`${g}, ${S.name}`:g);
   $('#date').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
 }
 function render(){
+  if(S.tab==='ov'&&S.style!=='scope')S.tab='tk';
   if(!views[S.tab])S.tab='today';
   document.body.dataset.tab=S.tab==='period'?(S.per==='month'?'month':'week'):S.tab;
   const st=['hero','pro','scope'].includes(S.style)?S.style:'apple',hero=st==='hero',dk=st==='hero'||st==='pro';
@@ -1151,7 +1175,7 @@ function render(){
   v.classList.toggle('wipe',!!anim);
   if(!anim)v.querySelectorAll('.card').forEach(c=>c.style.animation='none');
   anim=false;
-  $('#tabs').innerHTML=TABS.map(t=>`<button class="${S.tab===t.id||(t.id==='today'&&(S.tab==='period'||S.tab==='stats'))?'on':''}" data-a="tab" data-v="${t.id}" aria-label="${t.name}"><svg viewBox="0 0 24 24">${t.ic}</svg><span class="nl">${t.name}</span><span class="ns">${t.s||t.name}</span></button>`).join('');
+  $('#tabs').innerHTML=TABS.filter(t=>t.id!=='ov'||S.style==='scope').map(t=>`<button class="${S.tab===t.id||(t.id==='today'&&(S.tab==='period'||S.tab==='stats'))?'on':''}" data-a="tab" data-v="${t.id}" aria-label="${t.name}"><svg viewBox="0 0 24 24">${t.ic}</svg><span class="nl">${t.name}</span><span class="ns">${t.s||t.name}</span></button>`).join('');
   $('#wk').innerHTML=S.tab==='today'||S.tab==='period'||S.tab==='stats'?`<div class="seg persw"><button class="${S.tab==='today'?'on':''}" data-a="per" data-v="day">Сегодня</button><button class="${S.tab==='period'&&S.per!=='month'?'on':''}" data-a="per" data-v="week">Неделя</button><button class="${S.tab==='period'&&S.per==='month'?'on':''}" data-a="per" data-v="month">Месяц</button><button class="${S.tab==='stats'?'on':''}" data-a="per" data-v="stats">Статистика</button></div>`+(S.tab==='period'&&S.per!=='month'?weekBar():''):'';
   $('#sheet').innerHTML=sheetHtml();
   const hs=document.querySelector('.hscroll');
@@ -1191,6 +1215,7 @@ const A={
   fprev:()=>{if(finM>FMIN)finM=finShift(finM,-1);return 'skip-save'},
   fnext:()=>{finM=finShift(finM,1);return 'skip-save'},
   finvdel:d=>{if(finArm!==d.id){finArm=d.id;return 'skip-save'}finO().inv=finO().inv.filter(x=>x.id!==d.id);finArm=null},
+  ovp:d=>{S.ovp=d.v==='w'?'w':'m'},
   tab:d=>{S.tab=d.v;anim=true;window.scrollTo({top:0,behavior:'smooth'});return 'skip-save'},
   hmonth:d=>{habMonth=d.v;return 'skip-save'},
   nfreq:d=>{newFreq=d.v;return 'skip-save'},
@@ -1216,7 +1241,7 @@ const A={
   close:()=>{sheet=false;return 'skip-save'},
   closebg:(d,el,e)=>{if(e.target!==el)return 'skip';sheet=false;return 'skip-save'},
   theme:d=>{S.theme=d.v;return 'skip-save'},
-  style:d=>{S.style=['hero','pro','scope'].includes(d.v)?d.v:'apple';document.body.classList.add('swap');setTimeout(()=>document.body.classList.remove('swap'),700)},
+  style:d=>{S.style=['hero','pro','scope'].includes(d.v)?d.v:'apple';if(S.style==='scope')S.tab='ov';else if(S.tab==='ov')S.tab='tk';document.body.classList.add('swap');setTimeout(()=>document.body.classList.remove('swap'),700)},
   bkmake:()=>{bkText=JSON.stringify(S);sheetMsg='Копия создана. Скопируйте её или скачайте файл.';return 'skip-save'},
   bkcopy:()=>{
     const t=$('#bk');if(!t.value){bkText=JSON.stringify(S);sheetMsg='Копия создана — нажмите «Копировать» ещё раз.';return 'skip-save'}
@@ -1400,6 +1425,53 @@ views.w12=function(){
   <div class="w12R"><div class="tkg"><div class="tkgl">Блоки времени<span>${(w.blocks[sel]||[]).length}</span></div>${bl||'<div class="tkok mute">Закрепи время под главное: стратегический блок для целей, буферный для мелочей, личный для отдыха.</div>'}</div>
     <form class="tkq" data-f="addW12B"><div class="tkqo" style="margin-top:0;padding-top:0;border-top:0"><div class="tkrad">${W12BT.map((x,i)=>`<label><input type="radio" name="type" value="${x}" ${i===0?'checked':''}><span>${x}</span></label>`).join('')}</div><select class="tkpill" name="day">${W12DAY.map(x=>`<option>${x}</option>`).join('')}</select><input class="tkpill" name="time" placeholder="09:00–12:00" maxlength="20" style="flex:1 1 110px;min-width:0"><button class="btn sm">Добавить блок</button></div></form>
     <section class="card"><h3>Итоги недели</h3><div class="w12hint">Что получилось, что поменять на следующей неделе.</div><textarea data-w12="rev" rows="3" maxlength="600">${esc(w.rev[sel]||'')}</textarea></section></div></div>`};
+
+/* ---------- Обзор (стиль Scope) ---------- */
+views.ov=function(){
+  const per=S.ovp==='w'?'w':'m',td=today(),f=finO(),to=new Date(td+'T00:00:00');
+  const st=per==='w'?addDays(to,-6):new Date(to.getFullYear(),to.getMonth(),1);
+  const days=[];for(let d=st;d<=to;d=addDays(d,1))days.push(iso(d));
+  const inR=k=>k>=days[0]&&k<=td;
+  const tx=f.tx.filter(x=>inR(x.date)),inc=tx.filter(x=>x.type==='inc').reduce((s,x)=>s+x.amt,0),exp=tx.filter(x=>x.type==='exp').reduce((s,x)=>s+x.amt,0);
+  const net=days.map(k=>f.tx.filter(x=>x.date===k).reduce((s,x)=>s+(x.type==='inc'?x.amt:-x.amt),0));
+  let c=0;const cum=net.map(v=>c+=v);
+  const K=n=>Math.abs(n)>=1000?(n/1000).toFixed(Math.abs(n)>=10000?0:1).replace('.0','')+'k':String(Math.round(n));
+  /* график */
+  const W=640,H=230,pl=44,pr=10,pt=12,pb=46,mn=Math.min(0,...cum),mx=Math.max(1,...cum),rg=(mx-mn)||1,iw=W-pl-pr,ih=H-pt-pb,N=days.length;
+  const X=i=>pl+(N>1?i/(N-1):.5)*iw,Y=v=>pt+(1-(v-mn)/rg)*ih;
+  const line=cum.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+  const area=line+` L${X(N-1).toFixed(1)} ${Y(mn).toFixed(1)} L${X(0).toFixed(1)} ${Y(mn).toFixed(1)} Z`;
+  const bm=Math.max(1,...net.map(Math.abs)),bw=Math.max(2,Math.min(14,iw/N*.55));
+  const bars=net.map((v,i)=>v?`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${H-pb+8}" width="${bw}" height="${Math.max(2,Math.abs(v)/bm*28).toFixed(1)}" rx="2" fill="${v>=0?'#12b76a':'#f04438'}" opacity=".35"/>`:'').join('');
+  const grid=[0,1,2,3].map(i=>{const v=mn+rg*i/3,y=Y(v);return `<line x1="${pl}" x2="${W-pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#eceff4"/><text x="${pl-8}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="11" fill="#9aa3b2">${K(v)}</text>`}).join('');
+  const step=Math.max(1,Math.ceil(N/7)),xl=days.map((k,i)=>i%step===0||i===N-1?`<text x="${X(i).toFixed(1)}" y="${H-2}" text-anchor="middle" font-size="11" fill="#9aa3b2">${+k.slice(8)}</text>`:'').join('');
+  const up=cum[N-1]>=0,lc=up?'#12b76a':'#f04438';
+  const chart=`<section class="card ov-chart" data-a="tab" data-v="fin"><div class="ovh"><h3>Деньги за ${per==='w'?'7 дней':'месяц'}</h3><span class="ovm">накопительно, $</span></div>
+    <div class="ovbig ${up?'up':'dn'}">${finMoney(cum[N-1])}</div><div class="ovs">${inc||exp?`доход ${finMoney(inc)} · расходы ${finMoney(exp)}`:'Пока нет операций за период. Добавь их во вкладке «Финансы».'}</div>
+    <svg viewBox="0 0 ${W} ${H}" class="ovsvg" role="img" aria-label="График"><defs><linearGradient id="ovg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${lc}" stop-opacity=".22"/><stop offset="1" stop-color="${lc}" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${area}" fill="url(#ovg)"/><path d="${line}" fill="none" stroke="${lc}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>${bars}${xl}</svg>
+    <div class="ovst"><div><small>Доход</small><b>${finMoney(inc)}</b></div><div><small>Расходы</small><b>${finMoney(exp)}</b></div><div><small>Итого</small><b class="${inc-exp>=0?'up':'dn'}">${finMoney(inc-exp)}</b></div><div><small>Откладываю</small><b>${inc?Math.max(0,Math.round((inc-exp)/inc*100)):0}%</b></div><div><small>Операций</small><b>${tx.length}</b></div></div></section>`;
+  /* баланс */
+  const cush=Math.max(0,+(f.cush.cur)||0),goal=+(f.cush.goal)||0,inv=f.inv.reduce((s,x)=>s+(+x.amt||0),0);
+  const monday=addDays(to,-wdMon(to)),wk=[...Array(7).keys()].map(i=>iso(addDays(monday,i)));
+  const cnt=wk.map(k=>S.habits.filter(h=>h.days[k]).length),bmax=Math.max(1,...cnt);
+  const bal=`<section class="card ov-bal" data-a="tab" data-v="fin"><h3>Подушка и инвестиции</h3><div class="ovrow"><div><div class="ovbig">${finMoney(cush+inv)}</div><div class="ovs">${goal?`подушка ${finMoney(cush)} из ${finMoney(goal)} · ${Math.min(100,Math.round(cush/goal*100))}%`:'Задай цель подушки во вкладке «Финансы»'}</div></div>
+    <div class="ovbars" title="Привычки по дням недели">${cnt.map((n,i)=>`<div><i class="${wk[i]===td?'on':''}" style="height:${Math.max(6,n/bmax*56)}px"></i><small>${['П','В','С','Ч','П','С','В'][i]}</small></div>`).join('')}</div></div></section>`;
+  /* привычки */
+  let hp=0,hd=0;S.habits.forEach(h=>days.forEach(k=>{const dn=!!h.days[k];if(isDue(h,k)||dn){hp++;if(dn)hd++}}));
+  const hpc=hp?Math.round(hd/hp*1000)/10:0,top=S.habits.map(h=>({h,s:habStreak(h)})).sort((a,b)=>b.s-a.s).slice(0,2);
+  const hab=`<section class="card ov-hab" data-a="tab" data-v="today"><h3>Привычки</h3><div class="ovrow"><div><div class="ovbig">${hp?hpc+'%':'—'}</div><div class="ovs">${hd} из ${hp} отметок ${per==='w'?'за 7 дней':'за месяц'}</div></div>
+    <div class="ovlist">${top.map(({h,s})=>`<div><i style="background:${hcol(h)}"></i><span>${esc(h.name)}</span><b>${s?s+' дн.':'—'}</b></div>`).join('')}</div></div></section>`;
+  /* задачи */
+  const ts=(S.tasks||[]).filter(x=>inR(x.date)),td_=ts.filter(x=>x.done).length,late=ts.filter(x=>!x.done&&x.date<td).length,plan=ts.reduce((s,x)=>s+(+x.est||0),0);
+  const tsk=`<section class="card ov-tsk" data-a="tab" data-v="tk"><h3>Задачи</h3><div class="ovrow"><div><div class="ovbig">${td_}<span>/${ts.length}</span></div><div class="ovs">выполнено ${per==='w'?'за 7 дней':'за месяц'}</div></div>
+    <div class="ovlist"><div><i style="background:#f04438"></i><span>Не сделано</span><b>${late}</b></div><div><i style="background:#2f5bea"></i><span>В плане</span><b>${fmM(plan)}</b></div></div></div></section>`;
+  /* 12 недель */
+  const w=w12O(),cur=w12Cur(),sel=Math.min(12,Math.max(1,cur)),sc=w12Sc(sel),tt=w12Tot(),has=w.goals.some(g=>g.tac.length);
+  const w12=`<section class="card ov-w12" data-a="tab" data-v="w12"><h3>12 недель</h3>${has?`<div class="ovbig">${sc.pct===null?'—':sc.pct+'%'}</div><div class="ovs">неделя ${sel} · цель 85%</div><div class="ovbar2"><i style="width:${tt.pct||0}%"></i></div><div class="ovs">весь цикл ${tt.pct===null?'—':tt.pct+'%'}</div>`:`<div class="ovs" style="margin-top:6px">Цели не заданы. Открой «12 недель» и составь план.</div>`}</section>`;
+  /* трекеры */
+  const trk=`<section class="card ov-trk" data-a="tab" data-v="trk"><h3>Трекеры</h3>${S.trk.length?S.trk.slice(0,3).map(x=>{const p=Math.round(tpct(x));return `<div class="ovt"><div><span>${esc(x.name)}</span><b>${p}%</b></div><div class="ovbar2"><i style="width:${p}%;background:${x.color||PICK[0]}"></i></div></div>`}).join(''):'<div class="ovs" style="margin-top:6px">Трекеров пока нет.</div>'}</section>`;
+  return `<div class="ovbar"><div class="seg">${[['w','Неделя'],['m','Месяц']].map(([k,n])=>`<button class="${per===k?'on':''}" data-a="ovp" data-v="${k}">${n}</button>`).join('')}</div></div>
+  <div class="ovg">${bal}${chart}${hab}${tsk}<div class="ovsub">${w12}${trk}</div></div>`};
 /* ---------- Финансы ---------- */
 const FEXP=['Еда','Жильё','Транспорт','Связь и подписки','Здоровье','Развлечения','Покупки','Другое'],FINC=['Зарплата','Бизнес','Трейдинг','Фриланс','Другое'];
 const FCOL={'Еда':'#f47230','Жильё':'#0a84ff','Транспорт':'#30b0c7','Связь и подписки':'#bf5af2','Здоровье':'#e5484d','Развлечения':'#ff9f0a','Покупки':'#ff375f','Другое':'#8e8e93','Зарплата':'#23a04b','Бизнес':'#0a84ff','Трейдинг':'#7c6cf0','Фриланс':'#30b0c7'};
