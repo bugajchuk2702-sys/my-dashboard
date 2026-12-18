@@ -556,7 +556,7 @@ body[data-tab=fin] .wrap{max-width:1560px}
 .w12steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:10px 0 16px}.w12steps div{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;border:1px solid rgba(128,128,128,.25)}.w12steps b{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}.w12steps span{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--tx2)}.w12steps strong{font-size:15px;color:var(--tx)}
 @media (max-width:640px){.w12ch button small{display:none}.w12ch button em{font-size:9px}}
 .w12add .row2 select{flex:1 1 0;min-width:0}
-body[data-tab=tk] .wrap{max-width:1560px}.tkw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;align-items:start}.tkw>.tkvs,.tkw>.tkstrip,.tkw>.tkhero,.tkw>.tkq,.tkw>.tkboard,.tkw>.tkok{grid-column:1/-1}@media (max-width:900px){.tkw{grid-template-columns:1fr}}
+body[data-tab=tk] .wrap{max-width:1560px}.tkw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;align-items:start}.tkw>.tkvs,.tkw>.tkstrip,.tkw>.tkhero,.tkw>.tkq,.tkw>.tkboard,.tkw>.tkok{grid-column:1/-1}@media (max-width:900px){.tkw{grid-template-columns:minmax(0,1fr)}}
 .tkvs{display:inline-flex;justify-self:start;align-self:start;padding:4px;border-radius:999px;background:rgba(128,128,128,.14)}.tkvs button{border:0;background:transparent;color:var(--tx2);font:inherit;font-weight:600;padding:7px 18px;border-radius:999px;cursor:pointer}.tkvs button.on{background:var(--tx);color:var(--bg1,#000)}
 .tkstrip{display:flex;align-items:stretch;gap:6px}.tkstrip .tki{flex:0 0 auto;width:30px}.tkdy{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 0 8px;border-radius:16px;border:1px solid transparent;background:rgba(128,128,128,.09);color:var(--tx);font:inherit;cursor:pointer}.tkdy small{font-size:11px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}.tkdy b{font-size:19px;font-weight:700}.tkdy i{width:5px;height:5px;border-radius:50%;background:transparent}.tkdy i.a{background:#ff9f0a}.tkdy i.z{background:#23a04b}.tkdy.now{border-color:rgba(255,159,10,.7)}.tkdy.on{background:linear-gradient(160deg,#ffb340,#ff7a1a);color:#1a0f00;box-shadow:0 8px 22px -8px rgba(255,140,20,.7)}.tkdy.on small{color:rgba(26,15,0,.7)}.tkdy.on i.a,.tkdy.on i.z{background:#1a0f00}
 .tkhero{background:linear-gradient(135deg,rgba(255,159,10,.16),rgba(255,122,26,.04) 60%)!important;border-color:rgba(255,159,10,.3)!important}.tkht{display:flex;justify-content:space-between;align-items:center;gap:12px}.tkh1{font-size:28px;font-weight:800;letter-spacing:-.02em}.tkh2{font-size:14px;color:var(--tx2);margin-top:2px}.tkst{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.tkst>div{padding:10px 12px;border-radius:14px;background:rgba(128,128,128,.12)}.tkst b{display:block;font-size:20px;font-weight:700}.tkst em{font-style:normal;color:var(--tx2);font-size:14px;font-weight:500}.tkst small{font-size:12px;color:var(--tx2)}
@@ -584,6 +584,17 @@ body[data-tab=w12] .wrap{max-width:1560px}.w12w .w12L,.w12w .w12R{display:flex;f
 @media (max-width:900px){.w12w .w12L,.w12w .w12R{grid-column:1/-1}.w12s .tkdy small{display:none}.w12s .tkdy em{font-size:9px}.w12s{gap:3px}.w12s .tkdy b{font-size:15px}}
 .tkw>.c6,.tkw>.c7,.tkw>.c5{grid-column:auto}
 body[data-tab=w12] .w12w .btn:not(.ghost){background:linear-gradient(160deg,#ffb340,#ff7a1a);color:#fff}body[data-tab=w12] .w12w input[type=checkbox]{accent-color:#ff9f0a}
+
+.row2{width:100%;min-width:0;box-sizing:border-box}.row2 select{min-width:0;max-width:55%}.row2 input{min-width:0}
+@media (max-width:640px){
+ .w12s{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.w12s .tkdy{padding:9px 0 8px}.w12s .tkdy b{font-size:17px}.w12s .tkdy em{font-size:10px}
+ .icon-btn{min-width:40px;min-height:40px}
+ .tkq input,.tkq select,.w12w input,.w12w select,.row2 input,.row2 select,textarea{font-size:16px}
+}
+@media (pointer:coarse){
+ .wc,.tkc,.tki,.w12c,.w12ck input{position:relative}.wc::after,.tkc::after,.tki::after,.w12c::after{content:"";position:absolute;inset:-7px}
+ .tkpill,.tkrad label,.w12all,.w12pe{min-height:38px}.btn.sm,.btn.ghost.sm{min-height:38px}
+}
 </style>
 </head>
 <body data-tab="personal">
