@@ -778,6 +778,7 @@ async function push(noRetry){
   if(pushing){pushAgain=true;return}
   pushing=true;
   try{
+    if(pristine(S)){const r0=await readRemote().catch(()=>null);if(r0&&!pristine(r0)){S=mk(r0);if(S.theme!=='dark')S.theme='light';saveLocal();render();syncState='synced';pushing=false;net();return}}
     if(!S._t)S._t=Date.now();
     const body={message:'Сохранение '+new Date(S._t).toISOString(),content:b64e(JSON.stringify(S))};
     if(remoteSha)body.sha=remoteSha;
@@ -790,12 +791,14 @@ async function push(noRetry){
   pushing=false;net();
   if(pushAgain){pushAgain=false;push()}
 }
+const SEEDN='Вода с утра|Зарядка|Чтение 20 минут|Бег';
+const pristine=o=>!!o&&!(o.tasks&&o.tasks.length)&&!(o.fin&&((o.fin.tx||[]).length||(o.fin.inv||[]).length||(o.fin.cush&&o.fin.cush.cur)))&&!(o.w12&&(o.w12.goals||[]).length)&&!(o.trk&&o.trk.length)&&(o.habits||[]).map(h=>h.name).join('|')===SEEDN;
 async function pull(){
   if(!gh)return;
   if(!navigator.onLine){syncState='pending';net();return}
   try{
     const r=await readRemote(),rt=(r&&r._t)||0,lt=S._t||0;
-    if(r&&rt>lt){S=mk(r);if(S.theme!=='dark')S.theme='light';saveLocal();render();syncState='synced';lastSync=Date.now()}
+    if(r&&(rt>lt||(pristine(S)&&!pristine(r)))){S=mk(r);if(S.theme!=='dark')S.theme='light';saveLocal();render();syncState='synced';lastSync=Date.now()}
     else if(!r||rt<lt){await push(true);return}
     else{syncState='synced';lastSync=Date.now()}
   }catch(e){syncState=failState(e)}
