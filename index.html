@@ -869,7 +869,7 @@ const WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],WDL=['П','В','С',
 const MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const FREQS=[['daily','Ежедневно'],['alt','Через день'],['dow','По дням']];
 const HAB_START='2026-11';
-let habMonth=today().slice(0,7)<HAB_START?HAB_START:today().slice(0,7),editHab=null,newFreq='daily',newDow=[],newHabName='',showAddH=false;
+let habMonth=today().slice(0,7)<HAB_START?HAB_START:today().slice(0,7),editHab=null,newFreq='daily',newDow=[],newHabName='',showAddH=false,showAddT=false;
 const dkey=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
 const kdate=k=>new Date(k+'T00:00:00');
 const wdMon=dt=>(dt.getDay()+6)%7;
@@ -1226,7 +1226,7 @@ trk(){
       <div class="acts" style="margin-top:12px"><button class="btn danger sm" data-a="tdel" data-id="${t.id}">${trkArm===t.id?'Точно удалить? Нажмите ещё раз':'Удалить трекер'}</button></div></div>`:''}</div>`};
   return `<div class="grid"><section class="card c12"><h3>Трекеры<small>${T.length?`${doneN} из ${T.length} завершено`:''}</small></h3>
     ${T.length?`<div class="trkgrid">${T.map(card).join('')}</div>`:'<p class="empty">Здесь можно следить за прогрессом: книга на 300 страниц, курс, марафон. Добавь первый трекер ниже.</p>'}
-    <form class="hadd" data-f="addTrk" style="margin-top:14px"><input name="name" placeholder="Например: Атомные привычки" autocomplete="off" maxlength="50" required><div class="row2"><input type="number" name="total" min="1" step="1" inputmode="numeric" placeholder="Всего, например 300" required style="flex:1 1 auto;min-width:0"><select name="unit">${UNITS.map(u=>`<option ${u===newTrkUnit?'selected':''}>${u}</option>`).join('')}</select></div><button class="btn">Добавить трекер</button></form></section></div>`;
+    ${showAddT?`<form class="hadd" data-f="addTrk" style="margin-top:14px"><input name="name" placeholder="Например: Атомные привычки" autocomplete="off" maxlength="50" required><div class="row2"><input type="number" name="total" min="1" step="1" inputmode="numeric" placeholder="Всего, например 300" required style="flex:1 1 auto;min-width:0"><select name="unit">${UNITS.map(u=>`<option ${u===newTrkUnit?'selected':''}>${u}</option>`).join('')}</select></div><button class="btn">Добавить трекер</button></form>`:'<button class="btn" data-a="showaddt" style="margin-top:14px;width:100%">+ Добавить трекер</button>'}</section></div>`;
 },
 habits(){
   const eh=S.habits.find(x=>x.id===editHab);
@@ -1326,6 +1326,7 @@ const A={
   nfreq:d=>{newFreq=d.v;return 'skip-save'},
   ndow:d=>{const i=+d.v;newDow=newDow.includes(i)?newDow.filter(x=>x!==i):[...newDow,i]; return 'skip-save'},
   hdel:d=>{if(delArm!==d.id){delArm=d.id;return 'skip-save'}S.habits=S.habits.filter(x=>x.id!==d.id);editHab=null;delArm=null},
+  showaddt:d=>{showAddT=true;return 'skip-save'},
   showadd:d=>{showAddH=true;return 'skip-save'},
   hedit:d=>{editHab=editHab===d.id?null:d.id;delArm=null;return 'skip-save'},
   hfreq:d=>{const h=S.habits.find(x=>x.id===d.id);h.freq=d.v;if(d.v==='dow'&&!(h.dow||[]).length)h.dow=[0,2,4]},
@@ -1388,7 +1389,7 @@ const F={
   addW12B:fd=>{const w=w12O(),n=w12Sel();(w.blocks[n]=w.blocks[n]||[]).push({id:uid(),type:fd.type,day:fd.day,time:(fd.time||'').trim()})},
   addTx:fd=>{const f=finO(),amt=Math.abs(num(fd.amt));if(!amt)return;f.tx.push({id:uid(),date:fd.date||today(),type:finType,amt,cat:fd.cat,note:(fd.note||'').trim()});if(fd.date)finM=fd.date.slice(0,7)},
   addInv:fd=>{finO().inv.push({id:uid(),name:fd.name.trim(),amt:Math.max(0,num(fd.amt))})},
-  addTrk:fd=>{const total=Math.max(1,Math.round(num(fd.total)));S.trk=S.trk||[];const id=uid();S.trk.push({id,name:fd.name.trim(),total,cur:0,unit:fd.unit||'стр.',icon:'book',color:PICK[S.trk.length%PICK.length]});editTrk=id;newTrkUnit=fd.unit||'стр.'},
+  addTrk:fd=>{const total=Math.max(1,Math.round(num(fd.total)));S.trk=S.trk||[];const id=uid();S.trk.push({id,name:fd.name.trim(),total,cur:0,unit:fd.unit||'стр.',icon:'book',color:PICK[S.trk.length%PICK.length]});editTrk=id;newTrkUnit=fd.unit||'стр.';showAddT=false},
   setTrk:(fd,d)=>{const t=S.trk.find(x=>x.id===d.id);if(t)t.cur=clamp(t.cur+Math.round(num(fd.v)),0,t.total)},
   addHabit:fd=>{
     const dow=newDow.slice().sort(),f=newFreq==='dow'&&!dow.length?'daily':newFreq,id=uid();
