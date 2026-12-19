@@ -781,7 +781,7 @@ body[data-tab=w12] .w12steps b{background:linear-gradient(160deg,#ffb340,#ff7a1a
  :root nav.tabs{top:auto;bottom:max(8px,env(safe-area-inset-bottom));left:8px;right:8px;transform:none}
  :root .wrap,:root[data-style=pro] .wrap,:root[data-style=scope] .wrap{padding-top:calc(max(14px,env(safe-area-inset-top)) + 8px);padding-bottom:calc(var(--navh,64px) + max(8px,env(safe-area-inset-bottom)) + 28px)}
 }
-:root[data-font=nunito] .tkrad span,:root[data-font=nunito] .tkpill,:root[data-font=nunito] .seg button,:root[data-font=nunito] .tkvs button,:root[data-font=nunito] .tkchip,:root[data-font=nunito] .pill span,:root[data-font=nunito] .btn,:root[data-font=nunito] .tkdy,:root[data-font=nunito] nav.tabs button span{position:relative;top:.17em}
+:root[data-font=nunito] .tkchip,:root[data-font=nunito] .pill span,:root[data-font=nunito] nav.tabs button span{position:relative;top:.17em}
 .tkst>div b,.ttk>div b{white-space:nowrap}
 @media (max-width:600px){.tkst>div b,.ttk>div b{font-size:clamp(22px,7vw,28px)}}
 
@@ -825,6 +825,8 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 .sheet{animation:up .35s cubic-bezier(.2,.8,.2,1) backwards}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
 .hAddW>.btn:not(.ghost){width:100%}
+.tkst:has(>div:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
+.tkrad{align-items:stretch;align-self:center}.tkrad label{display:flex}.tkrad span{flex:1;justify-content:center;min-height:38px;box-sizing:border-box}
 </style>
 </head>
 <body data-tab="personal">
@@ -1444,9 +1446,9 @@ const tkWk=n=>{const a=iso(addDays(w12O().start+'T00:00:00',(n-1)*7));return [a,
 const tkSync=link=>{if(!link||!S.w12)return;const x=S.w12.goals.flatMap(g=>g.tac).find(a=>a.id===link);if(!x)return;for(let n=1;n<=12;n++){if(!x.s[n])continue;const [a,b]=tkWk(n),L=tkO().filter(k=>k.link===link&&k.date>=a&&k.date<=b);if(!L.length)continue;x.s[n]=L.filter(k=>k.done).length>=(x.per||1)?'d':'p'}};
 const tkCnt=(id,n)=>{const [a,b]=tkWk(n),L=tkO().filter(k=>k.link===id&&k.date>=a&&k.date<=b);return {d:L.filter(k=>k.done).length,n:L.length}};
 const tkRow=(t,od)=>{const pr=TKP[t.pri]||TKP.mid,lk=tkLink().find(l=>l.id===t.link),sp=tkSpent(t);
-  const chips=[t.est?`<span class="tkchip">⏱ ${fmM(t.est)}</span>`:'',(sp||t.run)&&!t.run?`<span class="tkchip ok">✓ ${fmM(sp)}</span>`:'',od?`<span class="tkchip bad">с ${tkDm(t.date)}</span>`:'',lk?`<span class="tkchip lnk">◎ ${esc(lk.name)}</span>`:''].join('');
+  const chips=[t.est?`<span class="tkchip">⏱ ${fmM(t.est)}</span>`:'',od?`<span class="tkchip bad">с ${tkDm(t.date)}</span>`:'',lk?`<span class="tkchip lnk">◎ ${esc(lk.name)}</span>`:''].join('');
   return `<div class="tk2${t.done?' done':''}${t.run?' run':''}" style="--pc:${pr[1]}"><button class="tkc" data-a="tkdone" data-id="${t.id}" aria-label="Выполнено">${t.done?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button><div class="tkb"><div class="tkt">${esc(t.title)}</div>${chips?`<div class="tkm">${chips}</div>`:''}</div>
-    <div class="tka">${t.done?'':`<button class="tkp${t.run?' on':''}" data-a="tktm" data-id="${t.id}">${t.run?`<span class="tkdot"></span><span data-tm="${t.id}">${tkFmt(tkSecs(t))}</span>`:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>'}</button><button class="tki" data-a="tkmove" data-id="${t.id}" aria-label="На завтра" title="На завтра">→</button>`}<button class="tki${tkArm===t.id?' arm':''}" data-a="tkdel" data-id="${t.id}" aria-label="Удалить">${tkArm===t.id?'Точно?':'✕'}</button></div></div>`};
+    <div class="tka">${t.done?'':`<button class="tki" data-a="tkmove" data-id="${t.id}" aria-label="На завтра" title="На завтра">→</button>`}<button class="tki${tkArm===t.id?' arm':''}" data-a="tkdel" data-id="${t.id}" aria-label="Удалить">${tkArm===t.id?'Точно?':'✕'}</button></div></div>`};
 views.tk=function(){
   const T=tkO(),td=today(),sel=tkDate||td,ln=tkLink(),mon=w12Mon(sel),days=[...Array(7).keys()].map(i=>iso(addDays(mon+'T00:00:00',i)));
   const WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
@@ -1456,7 +1458,7 @@ views.tk=function(){
     <div class="tkqo"><label class="tkpill"><input type="date" name="date" value="${sel}" required></label><div class="tkrad">${[['','—'],['15','15м'],['30','30м'],['60','1ч'],['120','2ч']].map(([v,l],i)=>`<label><input type="radio" name="est" value="${v}" ${i===0?'checked':''}><span>${l}</span></label>`).join('')}</div><div class="tkrad pr">${[['hi','Важно'],['mid','Обычно'],['lo','Потом']].map(([v,l])=>`<label style="--pc:${TKP[v][1]}"><input type="radio" name="pri" value="${v}" ${v==='mid'?'checked':''}><span><i></i>${l}</span></label>`).join('')}</div>${ln.length?`<select class="tkpill" name="link"><option value="">Без цели</option>${ln.map(l=>`<option value="${l.id}">${esc(l.goal)} → ${esc(l.name)}</option>`).join('')}</select>`:''}</div></form>`;
   const ord={hi:0,mid:1,lo:2},sortF=(a,b)=>(a.done-b.done)||(ord[a.pri]-ord[b.pri])||0;
   const ring=(dn,all,size)=>{const p=all?Math.round(dn/all*100):0;return donut([{v:p,c:'#ff9f0a'},{v:100-p,c:'transparent'}],size,all?p+'%':'—','')};
-  const hero=(title,sub,dn,all,pl,fact)=>`<section class="card c12 tkhero"><div class="tkht"><div><div class="tkh1">${title}</div><div class="tkh2">${sub}</div></div>${ring(dn,all,84)}</div><div class="tkst"><div><b>${dn}<em>/${all}</em></b><small>сделано</small></div><div><b>${fmM(pl)}</b><small>план</small></div><div><b data-tm="sum">${fmM(fact)}</b><small>по таймеру</small></div></div></section>`;
+  const hero=(title,sub,dn,all,pl,fact)=>`<section class="card c12 tkhero"><div class="tkht"><div><div class="tkh1">${title}</div><div class="tkh2">${sub}</div></div>${ring(dn,all,84)}</div><div class="tkst"><div><b>${dn}<em>/${all}</em></b><small>сделано</small></div><div><b>${fmM(pl)}</b><small>план</small></div></div></section>`;
   if(tkView==='stat'){
     const s0=new Date(sel+'T00:00:00');let from,to,label;
     if(tkPer==='month'){from=iso(new Date(s0.getFullYear(),s0.getMonth(),1));to=iso(new Date(s0.getFullYear(),s0.getMonth()+1,0));label=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'][s0.getMonth()]+' '+s0.getFullYear()}
@@ -1474,7 +1476,7 @@ views.tk=function(){
       <div class="tkfin"><button class="tki" data-a="tkpshift" data-v="-1" aria-label="Назад">‹</button>${pseg}<button class="tki" data-a="tkpshift" data-v="1" aria-label="Вперёд">›</button></div>
       <div class="tkst4"><div class="g"><b>${dn.length}</b><small>выполнено</small></div><div class="r"><b>${nd.length}</b><small>не выполнено</small></div><div><b>${pn.length}</b><small>ещё впереди</small></div><div><b>${P.length}</b><small>всего задач</small></div></div></section>
       <section class="card c12"><h3>По дням<small>${tkPer==='month'?'месяц':'неделя'}</small></h3>${P.length?chart:'<p class="empty">За этот период задач нет.</p>'}<div class="tkleg"><span><i class="d"></i>сделано</span><span><i class="b"></i>не сделано</span><span><i class="p"></i>впереди</span></div></section>
-      <section class="card"><h3>По приоритету</h3>${prRows}<h3 style="margin-top:18px">Время</h3><div class="tkpr"><span>План</span><div></div><b>${fmM(pl)}</b></div><div class="tkpr"><span>По таймеру</span><div></div><b>${fmM(fact)}</b></div></section>
+      <section class="card"><h3>По приоритету</h3>${prRows}<h3 style="margin-top:18px">Время</h3><div class="tkpr"><span>План</span><div></div><b>${fmM(pl)}</b></div></section>
       <section class="card"><h3>Не выполнено<small>${nd.length||''}</small></h3>${worst.map(x=>`<div class="tkpr nd"><span>${esc(x.title)}</span><div></div><b>${tkDm(x.date)}</b></div>`).join('')||'<p class="empty">Невыполненных задач нет. Отлично!</p>'}${nd.length>6?`<p class="empty">и ещё ${nd.length-6}</p>`:''}</section></div>`}
   if(tkView==='week'){
     const wk=T.filter(t=>days.includes(t.date)),pl=wk.reduce((s,t)=>s+(t.est||0),0),dn=wk.filter(t=>t.done).length,fact=wk.reduce((s,t)=>s+tkSpent(t),0);
