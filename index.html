@@ -977,6 +977,7 @@ const mk=o=>Object.assign(seed(),norm(o));
 let S;
 try{const r=localStorage.getItem(KEY);S=r?mk(JSON.parse(r)):seed()}catch(e){S=seed()}
 if(S.theme!=='dark')S.theme='light';
+S.tab='tk';
 /* ---------- сохранение: устройство + облако (приватный репозиторий GitHub) ---------- */
 const GKEY='my-dashboard-gh',GPATH='dashboard-data.json',GAPI=window.GH_API||'https://api.github.com';
 let gh=null;try{gh=JSON.parse(localStorage.getItem(GKEY)||'null')}catch(e){}
@@ -1011,7 +1012,7 @@ async function push(noRetry){
   if(pushing){pushAgain=true;return}
   pushing=true;
   try{
-    if(pristine(S)){const r0=await readRemote().catch(()=>null);if(r0&&!pristine(r0)){S=mk(r0);if(S.theme!=='dark')S.theme='light';saveLocal();render();syncState='synced';pushing=false;net();return}}
+    if(pristine(S)){const r0=await readRemote().catch(()=>null);if(r0&&!pristine(r0)){const tb=S.tab;S=mk(r0);S.tab=tb;if(S.theme!=='dark')S.theme='light';saveLocal();render();syncState='synced';pushing=false;net();return}}
     if(!S._t)S._t=Date.now();
     const body={message:'Сохранение '+new Date(S._t).toISOString(),content:b64e(JSON.stringify(S))};
     if(remoteSha)body.sha=remoteSha;
@@ -1031,7 +1032,7 @@ async function pull(){
   if(!navigator.onLine){syncState='pending';net();return}
   try{
     const r=await readRemote(),rt=(r&&r._t)||0,lt=S._t||0;
-    if(r&&(rt>lt||(pristine(S)&&!pristine(r)))){S=mk(r);if(S.theme!=='dark')S.theme='light';saveLocal();render();syncState='synced';lastSync=Date.now()}
+    if(r&&(rt>lt||(pristine(S)&&!pristine(r)))){const tb=S.tab;S=mk(r);S.tab=tb;if(S.theme!=='dark')S.theme='light';saveLocal();render();syncState='synced';lastSync=Date.now()}
     else if(!r||rt<lt){await push(true);return}
     else{syncState='synced';lastSync=Date.now()}
   }catch(e){syncState=failState(e)}
