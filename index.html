@@ -824,6 +824,7 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 /* sheet */
 .sheet{animation:up .35s cubic-bezier(.2,.8,.2,1) backwards}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
+.hAddW>.btn:not(.ghost){width:100%}
 </style>
 </head>
 <body data-tab="personal">
@@ -868,7 +869,7 @@ const WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],WDL=['П','В','С',
 const MONTHS=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const FREQS=[['daily','Ежедневно'],['alt','Через день'],['dow','По дням']];
 const HAB_START='2026-11';
-let habMonth=today().slice(0,7)<HAB_START?HAB_START:today().slice(0,7),editHab=null,newFreq='daily',newDow=[],newHabName='';
+let habMonth=today().slice(0,7)<HAB_START?HAB_START:today().slice(0,7),editHab=null,newFreq='daily',newDow=[],newHabName='',showAddH=false;
 const dkey=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
 const kdate=k=>new Date(k+'T00:00:00');
 const wdMon=dt=>(dt.getDay()+6)%7;
@@ -1175,7 +1176,7 @@ today(){
     <div class="stats"><div><b>${Math.round(wa.pct)}%</b><span class="lbl">неделя · цель ${S.goalPct}%</span></div><div><b>${S.habits.length?Math.max(...S.habits.map(habStreak)):0}</b><span class="lbl">лучшая серия сейчас</span></div></div></div>${ring(pct,128)}</div></section>
   ${S.habits.length?due.map(x=>`<div class="c4 hwrap">${card(x)}</div>`).join(''):`<section class="card c12"><p class="empty">Привычек пока нет. Добавь первую во вкладке «Привычки».</p><div class="acts" style="margin-top:8px"><button class="btn" data-a="tab" data-v="habits">Добавить привычку</button></div></section>`}
   ${rest.length?`<section class="card c12"><h3>Сегодня отдых<small>по расписанию</small></h3><div class="hlist">${rest.map(x=>card(x)).join('')}</div></section>`:''}
-  <section class="card c12">${addHabitForm()}<button class="btn ghost sm" data-a="tab" data-v="habits" style="margin-top:10px">Изменить привычки</button></section>
+  <section class="card c12 hAddW">${showAddH?addHabitForm()+'<button class="btn ghost sm" data-a="tab" data-v="habits" style="margin-top:10px">Изменить привычки</button>':'<button class="btn" data-a="showadd">+ Добавить привычку</button>'}</section>
   </div>`;
 },
 week(){
@@ -1325,6 +1326,7 @@ const A={
   nfreq:d=>{newFreq=d.v;return 'skip-save'},
   ndow:d=>{const i=+d.v;newDow=newDow.includes(i)?newDow.filter(x=>x!==i):[...newDow,i]; return 'skip-save'},
   hdel:d=>{if(delArm!==d.id){delArm=d.id;return 'skip-save'}S.habits=S.habits.filter(x=>x.id!==d.id);editHab=null;delArm=null},
+  showadd:d=>{showAddH=true;return 'skip-save'},
   hedit:d=>{editHab=editHab===d.id?null:d.id;delArm=null;return 'skip-save'},
   hfreq:d=>{const h=S.habits.find(x=>x.id===d.id);h.freq=d.v;if(d.v==='dow'&&!(h.dow||[]).length)h.dow=[0,2,4]},
   hdow:d=>{const h=S.habits.find(x=>x.id===d.id),i=+d.v;h.dow=(h.dow||[]).includes(i)?h.dow.filter(x=>x!==i):[...(h.dow||[]),i]},
@@ -1391,7 +1393,7 @@ const F={
   addHabit:fd=>{
     const dow=newDow.slice().sort(),f=newFreq==='dow'&&!dow.length?'daily':newFreq,id=uid();
     S.habits.push({id,name:fd.name.trim(),icon:'check',color:PICK[S.habits.length%PICK.length],days:{},skip:{},freq:f,dow:f==='dow'?dow:[]});
-    editHab=id;newFreq='daily';newDow=[];newHabName='';}
+    editHab=id;newFreq='daily';newDow=[];newHabName='';showAddH=false;}
 };
 document.addEventListener('submit',e=>{
   const form=e.target.closest('form[data-f]');if(!form)return;e.preventDefault();
