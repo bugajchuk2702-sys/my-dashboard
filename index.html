@@ -989,15 +989,16 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 .tka.w12pm,.tka.w12pm .tki{display:flex!important}.tka.w12pm .tki{width:42px;height:42px;font-size:22px;color:var(--tx)}
 /* Цели */
 @media (max-width:600px){nav.tabs button{padding-left:0!important;padding-right:0!important}:root[data-style=apple] nav.tabs button{font-size:9.5px}}
-.hgt{padding:0!important;overflow:hidden}
+:root{--hcx:#000}:root[data-theme=dark]{--hcx:#fff}
+.hgt{padding:0 0 6px!important;overflow:hidden}
 .hzT{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .hzT button{border:1px solid var(--stroke);background:var(--glass);color:var(--tx);font:inherit;font-size:16px;font-weight:600;padding:11px 18px;border-radius:11px;cursor:pointer}
-.hzT button.on{background:#f98a1c;border-color:#f98a1c;color:#1a0f05}
+.hzT button.on{background:#3f73e4;border-color:#3f73e4;color:#fff}
 .hzh{margin-bottom:16px}.hzv{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:440px;font-size:18px}.hzv .btn{min-width:46px;font-size:20px;padding:8px 12px}
 .hzh h2{font-size:23px;font-weight:700;margin:16px 0 4px}.hzh p{margin:0;font-size:16px;line-height:1.45;color:var(--tx2)}
 .hzn{font-size:14px!important;color:var(--tx2);margin:10px 0 0!important}
 .hzw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
-.hzg h2{margin:0 0 12px;font-size:21px;font-weight:700;color:#f98a1c}
+.hzg h2{margin:0 0 12px;font-size:21px;font-weight:700;color:color-mix(in srgb,var(--c) 68%,var(--hcx))}
 .hzd{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:9px 12px;margin-top:8px;border:1px solid var(--stroke);border-radius:12px;background:transparent;color:var(--tx);font:inherit;font-size:16px;text-align:left}
 button.hzd{cursor:pointer}.hzd.on{background:color-mix(in srgb,#22c55e 16%,transparent);border-color:#22c55e}
 .hzk{flex:none;width:28px;height:28px;border:2px solid var(--tx2);border-radius:9px;display:flex;align-items:center;justify-content:center}.hzd.on .hzk{background:#16a34a;border-color:#16a34a}
@@ -1016,20 +1017,26 @@ button.hzd{cursor:pointer}.hzd.on{background:color-mix(in srgb,#22c55e 16%,trans
 @media (max-width:1099px){.hzw{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.hzT{gap:6px}.hzT button{flex:1 1 22%;padding:10px 6px;font-size:14.5px}.hzh h2{font-size:21px}}
 .hgt table{width:100%;border-collapse:collapse;table-layout:fixed}
-.hgt th,.hgt td{padding:18px 22px;text-align:left;vertical-align:top;font-size:17px;line-height:1.45;border-top:1px solid var(--stroke)}
-.hgt td{border-left:1px solid var(--stroke);font-weight:500}
-.hgt thead th{border-top:0;padding:10px 8px}
-.hgt thead span{display:block;padding:13px 14px;border-radius:12px;background:#f98a1c;color:#1a0f05;font-size:21px;font-weight:700;line-height:1.25}
-.hgt tr>:first-child{width:170px}
-.hgt tbody th{color:var(--tx2);font-weight:600}
-.hgt td div+div,.hgr div div+div{margin-top:4px}
-.hgt .r2 th,.hgt .r2 td{background:color-mix(in srgb,#f98a1c 16%,transparent);color:var(--tx);font-weight:700}
+.hgt th,.hgt td{padding:17px 22px;text-align:left;vertical-align:top;line-height:1.45;border-top:1px solid var(--stroke)}
+.hgt tr>:first-child{width:158px}
+.hgt thead th{border-top:0;padding:12px 8px}
+.hgt thead span,.hgm h2{display:block;padding:13px 14px;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c) 17%,transparent);color:color-mix(in srgb,var(--c) 68%,var(--hcx));font-size:21px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.hgt tbody th{color:var(--tx);opacity:1;font-size:16px;font-weight:600;padding-top:19px}
+.hgt td,.hgr>div{color:var(--tx);font-size:17px;font-weight:500}
+.hgt td div,.hgr div div{position:relative;padding-left:17px}
+.hgt td div::before,.hgr div div::before{content:'';position:absolute;left:0;top:.56em;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.hgt td div+div,.hgr div div+div{margin-top:6px}
+.hgt :is(.r0,.r1,.r2,.r3) td div,.hgr:is(.r0,.r1,.r2,.r3) div div{padding-left:0}
+.hgt :is(.r0,.r1,.r2,.r3) td div::before,.hgr:is(.r0,.r1,.r2,.r3) div div::before{display:none}
+.hgt .r2 th,.hgt .r2 td,.hgr.r2{background:var(--fill)}
+.hgt .r2 th{font-weight:700;font-size:17px}
+.hgt .r2 td,.hgr.r2>div{color:color-mix(in srgb,var(--c) 68%,var(--hcx));font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
 .hgm{display:none;flex-direction:column;gap:14px}
-.hgm .card{padding:0!important;overflow:hidden}
-.hgm h2{margin:0;padding:14px 18px;background:#f98a1c;color:#1a0f05;font-size:21px;font-weight:700}
-.hgr{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:13px 18px;border-top:1px solid var(--stroke);font-size:16px;line-height:1.4}
-.hgr>b{color:var(--tx2);font-weight:600}.hgr>div{font-weight:500}
-.hgr.r2{background:color-mix(in srgb,#f98a1c 16%,transparent)}.hgr.r2>b{color:var(--tx)}.hgr.r2>div{font-weight:700}
+.hgm .card{padding:10px 0 4px!important;overflow:hidden}
+.hgm h2{margin:0 10px 10px}
+.hgr{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:13px 18px;border-top:1px solid var(--stroke);line-height:1.4}
+.hgr>b{color:var(--tx);font-size:15px;font-weight:600;padding-top:1px}.hgr.r2>b{font-weight:700}
+.hgr.r2>div{font-size:19px}
 @media (max-width:899px){.hgt{display:none}.hgm{display:flex}}
 @media (min-width:900px){.cvw0{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px;align-items:start}.cvw0>.cvaddb,.cvw0>.cvadd,.cvw0>.cvstrip,.cvw0>.cvprog,.cvw0>.cvsec,.cvw0>.cvhint,.cvw0>.empty{grid-column:1/-1}.cvaddb{max-width:360px}}
 .cvaddb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;border:0;border-radius:10px;background:#3f73e4;color:#fff;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer}
@@ -1984,7 +1991,7 @@ function hzView(){
           return hzRow(esc(m.n),show,m.yn?'«Да»':num1(tg)+u,pct,p==='q'?(ok?'ok':''):st(ok),p==='q'?'':hzPrev(p,R,m.id)+(!ok&&done?hzFix(R,m.id):''),'· цель')}).join('');
         if(p!=='q')h+=`<p class="hzn">Цифры берутся из замеров на вкладке «Месяц».</p>`}
     }
-    return `<section class="card hzg"><h2>${esc(g.name)}</h2>${h}</section>`}).join('');
+    return `<section class="card hzg" style="--c:${HZC[gi%3]}"><h2>${esc(g.name)}</h2>${h}</section>`}).join('');
   return top+(fut&&p==='d'?'<section class="card"><p class="empty" style="margin:0">Этот день ещё не наступил.</p></section>':`<div class="hzw">${body}</div>`);
 }
 views.goals=function(){
@@ -1992,11 +1999,12 @@ views.goals=function(){
   const tabs=GO.track&&GO.meas?`<div class="hzT">${HZT.map(([v,n])=>`<button class="${hzP===v?'on':''}" data-a="hzper" data-v="${v}" aria-pressed="${hzP===v}">${n}</button>`).join('')}</div>`:'';
   return tabs+(!tabs||hzP==='plan'?hzTable():hzView());
 };
+const HZC=['#22c55e','#2fb1c9','#f98a1c'];
 const hzTable=function(){
   if(!GO)return `<div class="card"><p class="empty" style="margin:0">${gh?'Загружаю цели из облака…':'Цели хранятся в облаке. Подключите его в настройках, и они появятся здесь.'}</p></div>`;
   const cell=c=>(c||[]).map(x=>`<div>${esc(x)}</div>`).join('');
-  return `<div class="hgt card"><table><thead><tr><th></th>${GO.goals.map(g=>`<th scope="col"><span>${esc(g.name)}</span></th>`).join('')}</tr></thead><tbody>${GO.rows.map((r,i)=>`<tr class="r${i}"><th scope="row">${esc(r)}</th>${GO.goals.map(g=>`<td>${cell(g.cells[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-  <div class="hgm">${GO.goals.map(g=>`<section class="card"><h2>${esc(g.name)}</h2>${GO.rows.map((r,i)=>`<div class="hgr r${i}"><b>${esc(r)}</b><div>${cell(g.cells[i])}</div></div>`).join('')}</section>`).join('')}</div>`;
+  return `<div class="hgt card"><table><thead><tr><th></th>${GO.goals.map((g,j)=>`<th scope="col" style="--c:${HZC[j%3]}"><span>${esc(g.name)}</span></th>`).join('')}</tr></thead><tbody>${GO.rows.map((r,i)=>`<tr class="r${i}"><th scope="row">${esc(r)}</th>${GO.goals.map((g,j)=>`<td style="--c:${HZC[j%3]}">${cell(g.cells[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="hgm">${GO.goals.map((g,j)=>`<section class="card" style="--c:${HZC[j%3]}"><h2>${esc(g.name)}</h2>${GO.rows.map((r,i)=>`<div class="hgr r${i}"><b>${esc(r)}</b><div>${cell(g.cells[i])}</div></div>`).join('')}</section>`).join('')}</div>`;
 };
 views.fin=function(){
   const f=finO(),mt=f.tx.filter(x=>x.date.slice(0,7)===finM),I=mt.filter(x=>x.type==='inc'),E=mt.filter(x=>x.type==='exp');
