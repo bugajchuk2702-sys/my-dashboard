@@ -986,6 +986,7 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 :root[data-style=canvas] body,:root[data-style=canvas] body[data-tab]{font-size:14px;font-family:'Inter',-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:0}
 :root[data-style=canvas] h1,:root[data-style=canvas] #hello{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .cvw0{display:flex;flex-direction:column;gap:12px}
+.tka.w12pm,.tka.w12pm .tki{display:flex!important}.tka.w12pm .tki{width:42px;height:42px;font-size:22px;color:var(--tx)}
 /* Сетка целей */
 @media (max-width:600px){nav.tabs button{padding-left:0!important;padding-right:0!important}:root[data-style=apple] nav.tabs button{font-size:9.5px}}
 .mgf{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px}
@@ -1246,12 +1247,12 @@ function seed(){
   };
 }
 const KEEP=['font','tasks','w12','fin','ttm','per','tab','theme','style','name','goalPct','reward','habits','trk','_t'];
-const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','fin','w12','tk','goals'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{},...(!h.cf&&h.color==='#e5484d'&&/^вода/i.test(h.name||'')?{color:'#6366f1',cf:1}:{})}));return r};
+const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','fin','w12','goals'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{},...(!h.cf&&h.color==='#e5484d'&&/^вода/i.test(h.name||'')?{color:'#6366f1',cf:1}:{})}));return r};
 const mk=o=>Object.assign(seed(),norm(o));
 let S;
 try{const r=localStorage.getItem(KEY);S=r?mk(JSON.parse(r)):seed()}catch(e){S=seed()}
 if(S.theme!=='dark')S.theme='light';
-S.tab='tk';
+S.tab='today';
 /* ---------- сохранение: устройство + облако (приватный репозиторий GitHub) ---------- */
 const GKEY='my-dashboard-gh',GPATH='dashboard-data.json',GAPI=window.GH_API||'https://api.github.com';
 let gh=null;try{gh=JSON.parse(localStorage.getItem(GKEY)||'null')}catch(e){}
@@ -1342,7 +1343,6 @@ async function ghConnect(){
 let sheet=false,sheetMsg='',resetArm=false,bkText='',txType='out',anim=true;
 
 const TABS=[
-  {id:'tk',name:'Задачи',ic:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>'},
   {id:'goals',name:'Цели на год',s:'Цели',ic:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>'},
   {id:'w12',name:'12 недель',s:'12 нед.',ic:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>'},
   {id:'fin',name:'Финансы',ic:'<path d="M4 7.5A2.5 2.5 0 016.5 5H18v3"/><rect x="4" y="8" width="16" height="11.5" rx="3"/><path d="M16 13.75h.01"/>'},
@@ -1642,7 +1642,9 @@ const A={
   w12tab:d=>{w12Tab=d.v==='plan'||d.v==='table'?d.v:'week';return 'skip-save'},
   w12wk:d=>{w12W=+d.v;w12Msg='';return 'skip-save'},
   w12c:d=>{const x=w12O().goals.flatMap(g=>g.tac).find(t=>t.id===d.t);if(!x)return 'skip-save';const s=x.s[d.w];if(!s)x.s[d.w]='p';else if(s==='p')x.s[d.w]='d';else delete x.s[d.w]},
-  w12tg:d=>{const x=w12O().goals.flatMap(g=>g.tac).find(t=>t.id===d.t);if(x)x.s[d.w]=x.s[d.w]==='d'?'p':'d'},
+  w12pl:d=>w12Set(d,1),
+  w12mn:d=>w12Set(d,-1),
+  w12tg:d=>{const x=w12O().goals.flatMap(g=>g.tac).find(t=>t.id===d.t);if(x){x.s[d.w]=x.s[d.w]==='d'?'p':'d';if(x.cnt)delete x.cnt[d.w]}},
   w12del:d=>{const k=d.k+d.id;if(w12Arm!==k){w12Arm=k;return 'skip-save'}const w=w12O();w12Arm=null;
     if(d.k==='g')w.goals=w.goals.filter(g=>g.id!==d.id);else if(d.k==='t')w.goals.forEach(g=>g.tac=g.tac.filter(t=>t.id!==d.id));else w.blocks[w12Sel()]=(w.blocks[w12Sel()]||[]).filter(b=>b.id!==d.id)},
   w12new:()=>{if(w12Arm!=='new'){w12Arm='new';return 'skip-save'}const w=w12O();w12Arm=null;const t=w12Tot();if(w.goals.length)w.hist.push({start:w.start,pct:t.pct,goals:w.goals.length});w.goals=[];w.blocks={};w.rev={};w.start=w12Mon(today());w12W=0},
@@ -1837,6 +1839,8 @@ const w12Sc=n=>{let p=0,d=0;w12O().goals.forEach(g=>g.tac.forEach(t=>{const s=t.
 const w12Col=p=>p===null?'#8e8e93':p>=85?'#23a04b':p>=70?'#ff9f0a':'#e5484d';
 const w12Tot=()=>{const c=Math.min(12,w12Cur());let p=0,d=0;for(let n=1;n<=c;n++){const s=w12Sc(n);p+=s.p;d+=s.d}return {p,d,pct:p?Math.round(d/p*100):null}};
 let w12Tab='week',w12Msg='';
+const w12Cn=(t,n)=>t.s[n]==='d'?(t.per||1):Math.min((t.per||1)-1,(t.cnt&&t.cnt[n])||0);
+const w12Set=(d,k)=>{const x=w12O().goals.flatMap(g=>g.tac).find(t=>t.id===d.t);if(!x)return 'skip-save';const p=x.per||1,c=clamp(w12Cn(x,d.w)+k,0,p);x.cnt=x.cnt||{};x.cnt[d.w]=c;x.s[d.w]=c>=p?'d':'p'};
 const w12Pg=i=>PICK[i*5%PICK.length];
 views.w12=function(){
   const w=w12O(),cur=w12Cur(),sel=w12Sel(),sc=w12Sc(sel),tot=w12Tot(),weeks=[...Array(12).keys()].map(i=>i+1),has=w.goals.some(g=>g.tac.length);
@@ -1861,10 +1865,10 @@ views.w12=function(){
     ${w.hist.length?`<section class="card c12"><h3>Прошлые циклы</h3>${w.hist.slice().reverse().map(h=>`<div class="ftx"><div class="grow"><b>Цикл с ${h.start.split('-').reverse().slice(0,2).join('.')}</b><small>${h.goals} ${rus(h.goals,'цель','цели','целей')}</small></div><span style="color:${w12Col(h.pct)}">${h.pct===null?'—':h.pct+'%'}</span></div>`).join('')}</section>`:''}</div>`}
   /* неделя */
   if(!has)return `<div class="tkw w12w">${head}<section class="card c12 w12how"><h3>Как это работает</h3><div class="w12steps"><div><b>1</b><span><strong>Видение</strong>Чего хочу через 12 недель</span></div><div><b>2</b><span><strong>1–3 цели</strong>Главные результаты на этот цикл</span></div><div><b>3</b><span><strong>Тактики</strong>Что делаю каждую неделю для цели</span></div><div><b>4</b><span><strong>Каждую неделю</strong>Отмечаю сделанное, цель выполнить 85%</span></div></div><div class="finop"><button class="btn" data-a="w12tab" data-v="plan">Начать: добавить цели</button></div></section></div>`;
-  const groups=w.goals.map((g,gi)=>{const r=g.tac.filter(t=>t.s[sel]);return r.length?`<div class="tkg"><div class="tkgl" style="color:${w12Pg(gi)}">${esc(g.name)}<span>${r.length}</span></div>${r.map(t=>{const c=tkCnt(t.id,sel),dn=t.s[sel]==='d';return `<div class="tk2${dn?' done':''}" style="--pc:${w12Pg(gi)}"><button class="tkc" data-a="w12tg" data-t="${t.id}" data-w="${sel}" aria-label="Выполнено">${dn?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button><div class="tkb"><div class="tkt">${esc(t.name)}</div>${(t.per||1)>1||c.n?`<div class="tkm"><span class="tkchip${dn?' ok':''}">${c.d}/${Math.max(t.per||1,c.n)} за неделю</span></div>`:''}</div></div>`}).join('')}</div>`:''}).join('');
+  const groups=w.goals.map((g,gi)=>{const r=g.tac.filter(t=>t.s[sel]);return r.length?`<div class="tkg"><div class="tkgl" style="color:${w12Pg(gi)}">${esc(g.name)}<span>${r.length}</span></div>${r.map(t=>{const c=w12Cn(t,sel),dn=t.s[sel]==='d';return `<div class="tk2${dn?' done':''}" style="--pc:${w12Pg(gi)}"><button class="tkc" data-a="w12tg" data-t="${t.id}" data-w="${sel}" aria-label="Выполнено">${dn?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button><div class="tkb"><div class="tkt">${esc(t.name)}</div>${(t.per||1)>1?`<div class="tkm"><span class="tkchip${dn?' ok':''}">${c}/${t.per} за неделю</span></div>`:''}</div>${(t.per||1)>1?`<div class="tka w12pm"><button class="tki" data-a="w12mn" data-t="${t.id}" data-w="${sel}" aria-label="Минус один" ${c?'':'disabled style="opacity:.3"'}>−</button><button class="tki" data-a="w12pl" data-t="${t.id}" data-w="${sel}" aria-label="Плюс один" ${dn?'disabled style="opacity:.3"':''}>+</button></div>`:''}</div>`}).join('')}</div>`:''}).join('');
   const bl=(w.blocks[sel]||[]).map(b=>`<div class="tk2" style="--pc:${W12BC[b.type]}"><div class="tkb"><div class="tkt">${b.type}</div><div class="tkm"><span class="tkchip">${b.day}${b.time?' · '+esc(b.time):''}</span></div></div><div class="tka"><button class="tki${w12Arm==='b'+b.id?' arm':''}" data-a="w12del" data-k="b" data-id="${b.id}">${arm('b'+b.id)}</button></div></div>`).join('');
   return `<div class="tkw w12w">${head}
-  <div class="w12L"><form class="tkq w12genb" onsubmit="return false"><div class="w12gen"><button type="button" class="btn sm" data-a="w12gen">Создать задачи на эту неделю</button><small>${w12Msg?esc(w12Msg):'Тактики превратятся в задачи по дням, их можно выполнять во вкладке «Задачи»'}</small></div></form>${groups||'<div class="tkok mute">На эту неделю тактик нет. Назначь их на вкладке «Таблица».</div>'}</div>
+  <div class="w12L">${groups||'<div class="tkok mute">На эту неделю тактик нет. Назначь их на вкладке «Таблица».</div>'}</div>
   <div class="w12R"><div class="tkg"><div class="tkgl">Блоки времени<span>${(w.blocks[sel]||[]).length}</span></div>${bl||'<div class="tkok mute">Закрепи время под главное: стратегический блок для целей, буферный для мелочей, личный для отдыха.</div>'}</div>
     <form class="tkq" data-f="addW12B"><div class="tkqo" style="margin-top:0;padding-top:0;border-top:0"><div class="tkrad">${W12BT.map((x,i)=>`<label><input type="radio" name="type" value="${x}" ${i===0?'checked':''}><span>${x}</span></label>`).join('')}</div><select class="tkpill" name="day">${W12DAY.map(x=>`<option>${x}</option>`).join('')}</select><input class="tkpill" name="time" placeholder="09:00–12:00" maxlength="20" style="flex:1 1 110px;min-width:0"><button class="btn sm">Добавить блок</button></div></form>
     <section class="card"><h3>Итоги недели</h3><div class="w12hint">Что получилось, что поменять на следующей неделе.</div><textarea data-w12="rev" rows="3" maxlength="600">${esc(w.rev[sel]||'')}</textarea></section></div></div>`};
