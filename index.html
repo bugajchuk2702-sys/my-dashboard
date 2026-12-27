@@ -1433,9 +1433,6 @@ const todayCanvas=()=>{
       boxes=week7.map(x=>`<button class="cvc ${h.days[x]?'on':''} ${of(x)?'of':''} ${sk(x)||miss(x)?'miss':''} ${x===k?'sel':''}" ${x<START_KEY?'disabled':''} data-a="hc" data-id="${h.id}" data-v="${x}" aria-label="${x}">${h.days[x]?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':of(x)?'<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>':(sk(x)||miss(x))?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>':''}</button>`).join('');
     return `<div class="cvh ${d?'':'rest'}" style="--hc:${col}">
       <div class="cvhh"><i class="cvdot"></i><div class="cvt"><b>${esc(h.name)}</b><small>${d?streakLabel(h)+' · '+freqLabel(h):'сегодня отдых'}</small></div><button class="cvi" data-a="tab" data-v="habits" aria-label="Изменить"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button></div>
-      <div class="cvhr"><svg class="cvr" viewBox="0 0 40 40"><circle cx="20" cy="20" r="${r}" /><circle class="p" cx="20" cy="20" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${done?0:c}" transform="rotate(-90 20 20)"/></svg><span class="cvn"><b>${done?1:0}</b> / 1 ×</span>
-      <button class="cvm" data-a="ht" data-id="${h.id}" data-v="${k}" ${done?'':'disabled'} aria-label="Минус">−</button><button class="cvm" data-a="ht" data-id="${h.id}" data-v="${k}" ${done?'disabled':''} aria-label="Плюс">+</button>
-      </div>
       <div class="cvw">${cells}</div><div class="cvw b">${boxes}</div></div>`};
   return `<div class="cvw0">
   ${showAddH?`<div class="cvadd">${addHabitForm()}<button class="btn ghost sm" data-a="tab" data-v="habits" style="margin-top:10px">Изменить привычки</button></div>`:''}
