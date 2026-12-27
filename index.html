@@ -1063,10 +1063,11 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 @media (max-width:900px){.cvw0{display:flex}}
 @media (max-width:600px){:root[data-style=canvas] .trkf .btn.ghost{flex:1 1 0;padding:0 6px;font-size:15px;white-space:nowrap}:root[data-style=canvas] .trkf input{flex:1 1 45%!important}:root[data-style=canvas] .trkf>.btn:not(.ghost){flex:1 1 40%}}
 .cvc.miss{border-color:#6b2d2d;background:rgba(239,68,68,.08)}.cvc.miss svg{stroke:#ef4444;stroke-width:2.6}
-.cvc.sk{border-color:#4b5563;background:#262a31}.cvc.sk svg{stroke:#9aa0aa;stroke-width:2.6}.cvhint{font-size:14px;color:#8b919c;margin-top:-6px}
+.cvc.of{border-color:#4b5563;background:#262a31}.cvc.of svg{stroke:#9aa0aa;stroke-width:2.6}.cvhint{font-size:14px;color:#8b919c;margin-top:-6px}
 #wk:has(.cvtop){display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
 .cvtop{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:10px}
 @media (min-width:900px){#wk:has(.cvtop){flex-wrap:nowrap;justify-content:space-between;align-items:flex-start}.cvtop{flex:0 1 700px;margin-left:auto}.cvtop .cvprog{padding:0 40px}.cvtop .cvstrip{width:100%}}
+.hr .c.of,.wc.of{display:grid;place-items:center;background:rgba(150,155,165,.18);box-shadow:inset 0 0 0 1.5px rgba(150,155,165,.4)}.hr .c.of::after,.wc.of::after{content:"–";color:#9aa0aa;font-size:14px;font-weight:700;line-height:1}
 </style>
 </head>
 <body data-tab="personal">
@@ -1134,13 +1135,13 @@ function habStreak(h){
   }
   let n=0,d=kdate(t);
   for(let i=0;i<800;i++){const k=iso(d);
-    if(h.days[k])n++;else if((h.skip&&h.skip[k])||(isDue(h,k)&&k!==t))break;
+    if(h.days[k])n++;else if(h.off&&h.off[k]){}else if((h.skip&&h.skip[k])||(isDue(h,k)&&k!==t))break;
     d=addDays(d,-1)}
   return n;
 }
 function monthStats(h,y,m){
   const dim=new Date(y,m+1,0).getDate(),t=today();let done=0,plan=0,skip=0;
-  for(let d=1;d<=dim;d++){const k=dkey(y,m,d);if(k>t)break;if(h.days[k])done++;if(h.skip&&h.skip[k])skip++;if((h.freq||'daily')!=='alt'&&(isDue(h,k)||h.days[k]))plan++}
+  for(let d=1;d<=dim;d++){const k=dkey(y,m,d);if(k>t)break;if(h.days[k])done++;if(h.skip&&h.skip[k])skip++;if((h.freq||'daily')!=='alt'&&(isDue(h,k)||h.days[k])&&!(h.off&&h.off[k]&&!h.days[k]))plan++}
   return {done,skip,plan:(h.freq||'daily')==='alt'?null:plan};
 }
 function bestStreak(h){
@@ -1148,12 +1149,12 @@ function bestStreak(h){
   const f=h.freq||'daily',t=today();
   if(f==='alt'){let best=1,n=1;for(let i=1;i<keys.length;i++){const gap=Math.round((kdate(keys[i])-kdate(keys[i-1]))/864e5);n=gap<=2?n+1:1;if(n>best)best=n}return best}
   let best=0,n=0,d=kdate(keys[0]);const end=kdate(t);
-  while(d<=end){const k=iso(d);if(h.days[k]){n++;if(n>best)best=n}else if((h.skip&&h.skip[k])||(isDue(h,k)&&k!==t))n=0;d=addDays(d,1)}
+  while(d<=end){const k=iso(d);if(h.days[k]){n++;if(n>best)best=n}else if(h.off&&h.off[k]){}else if((h.skip&&h.skip[k])||(isDue(h,k)&&k!==t))n=0;d=addDays(d,1)}
   return best;
 }
 function weekdayStats(h,y,m){
   const dim=new Date(y,m+1,0).getDate(),t=today(),done=Array(7).fill(0),plan=Array(7).fill(0);
-  for(let d=1;d<=dim;d++){const k=dkey(y,m,d);if(k>t)break;const w=wdMon(kdate(k));if(h.days[k]){done[w]++;plan[w]++}else if(isDue(h,k)&&!(k===t))plan[w]++}
+  for(let d=1;d<=dim;d++){const k=dkey(y,m,d);if(k>t)break;const w=wdMon(kdate(k));if(h.days[k]){done[w]++;plan[w]++}else if(isDue(h,k)&&!(k===t)&&!(h.off&&h.off[k]))plan[w]++}
   return {done,plan};
 }
 function monthChipsHtml(){
@@ -1171,7 +1172,7 @@ function habRow(h,y,m,dim,t,isCur){
   const flabel=f==='daily'?'каждый день':f==='alt'?'через день':((h.dow||[]).map(i=>WD[i]).join(',')||'—');
   let cells='';
   for(let d=1;d<=dim;d++){
-    const k=dkey(y,m,d),done=!!h.days[k],skp=!!(h.skip&&h.skip[k]),cls=done?'on':skp?'sk':(!isDue(h,k)?(f==='alt'?'rest':'off'):'');
+    const k=dkey(y,m,d),done=!!h.days[k],skp=!!(h.skip&&h.skip[k]),cls=done?'on':(h.off&&h.off[k])?'of':skp?'sk':(!isDue(h,k)?(f==='alt'?'rest':'off'):'');
     cells+=`<button class="c ${cls} ${k===t?'t':''}" ${k>t?'disabled':''} data-a="hd" data-id="${h.id}" data-v="${k}" aria-label="${k}"></button>`;
   }
   return `<div class="hr" style="--hc:${hcol(h)}"><div class="hn"><b>${esc(h.name)}</b><small>${flabel}</small></div>${cells}</div>`;
@@ -1363,7 +1364,7 @@ function weekBar(){
 }
 function rangeStats(h,days){
   const t=today(),alt=(h.freq||'daily')==='alt';let done=0,skip=0,plan=0,elapsed=0;
-  days.forEach(k=>{if(k>t||k<START_KEY)return;elapsed++;if(h.days[k])done++;if(h.skip&&h.skip[k])skip++;if(!alt&&(isDue(h,k)||h.days[k]))plan++});
+  days.forEach(k=>{if(k>t||k<START_KEY)return;elapsed++;if(h.days[k])done++;if(h.skip&&h.skip[k])skip++;if(!alt&&(isDue(h,k)||h.days[k])&&!(h.off&&h.off[k]&&!h.days[k]))plan++});
   return {done,skip,plan:alt?Math.ceil(elapsed/2):plan};
 }
 function weekAgg(mon){
@@ -1421,9 +1422,9 @@ const todayCanvas=()=>{
   const dayCell=d=>{const n=S.habits.filter(h=>isDue(h,d)||h.days[d]).length,m=S.habits.filter(h=>h.days[d]).length;return `<button class="cvd ${d===k?'on':''}" data-a="dset" data-v="${d}"><small>${wdn(d)}</small><b>${+d.slice(8)}</b><i class="${n&&m===n?'ok':''}"></i></button>`};
   const week7=[...Array(7).keys()].map(i=>iso(addDays(end,i-6)));
   const card=({h,due:d})=>{
-    const done=!!h.days[k],col=hcol(h),r=15,c=2*Math.PI*r,sk=x=>!!(h.skip&&h.skip[x]),miss=x=>x<t&&x>=START_KEY&&!h.days[x]&&!sk(x)&&isDue(h,x);
+    const done=!!h.days[k],col=hcol(h),r=15,c=2*Math.PI*r,sk=x=>!!(h.skip&&h.skip[x]),of=x=>!!(h.off&&h.off[x]&&!h.days[x]),miss=x=>x<t&&x>=START_KEY&&!h.days[x]&&!of(x)&&isDue(h,x);
     const cells=week7.map(x=>`<span class="cvwl">${wdn(x)}</span>`).join(''),
-      boxes=week7.map(x=>`<button class="cvc ${h.days[x]?'on':''} ${sk(x)?'sk':''} ${miss(x)?'miss':''} ${x===k?'sel':''}" ${x<START_KEY?'disabled':''} data-a="hd" data-id="${h.id}" data-v="${x}" aria-label="${x}">${h.days[x]?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':sk(x)?'<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>':miss(x)?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>':''}</button>`).join('');
+      boxes=week7.map(x=>`<button class="cvc ${h.days[x]?'on':''} ${of(x)?'of':''} ${sk(x)||miss(x)?'miss':''} ${x===k?'sel':''}" ${x<START_KEY?'disabled':''} data-a="hc" data-id="${h.id}" data-v="${x}" aria-label="${x}">${h.days[x]?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':of(x)?'<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>':(sk(x)||miss(x))?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>':''}</button>`).join('');
     return `<div class="cvh ${d?'':'rest'}" style="--hc:${col}">
       <div class="cvhh"><i class="cvdot"></i><div class="cvt"><b>${esc(h.name)}</b><small>${d?streakLabel(h)+' · '+freqLabel(h):'сегодня отдых'}</small></div><button class="cvi" data-a="tab" data-v="habits" aria-label="Изменить"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button></div>
       <div class="cvhr"><svg class="cvr" viewBox="0 0 40 40"><circle cx="20" cy="20" r="${r}" /><circle class="p" cx="20" cy="20" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${done?0:c}" transform="rotate(-90 20 20)"/></svg><span class="cvn"><b>${done?1:0}</b> / 1 ×</span>
@@ -1431,7 +1432,7 @@ const todayCanvas=()=>{
       <button class="cvok ${done?'on':''}" data-a="ht" data-id="${h.id}" data-v="${k}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${done?'Выполнено':'Выполнить'}</button></div>
       <div class="cvw">${cells}</div><div class="cvw b">${boxes}</div></div>`};
   return `<div class="cvw0">
-  ${due.length?`<div class="cvsec">Цель на день<small>норма за день</small></div><div class="cvhint">Нажатие по дню: ✓ выполнено → тире пропуск (болел, уехал) → снять</div>${due.map(card).join('')}`:`<p class="empty">${S.habits.length?'На этот день привычек нет':'Привычек пока нет. Добавь первую.'}</p>`}
+  ${due.length?`<div class="cvsec">Цель на день<small>норма за день</small></div><div class="cvhint">Нажатие по дню: ✓ выполнено → ✕ не выполнено → тире пропуск без штрафа (болел, уехал) → снять</div>${due.map(card).join('')}`:`<p class="empty">${S.habits.length?'На этот день привычек нет':'Привычек пока нет. Добавь первую.'}</p>`}
   ${rest.length?`<div class="cvsec">Сегодня отдых<small>по расписанию</small></div>${rest.map(card).join('')}`:''}
   ${showAddH?`<div class="cvadd">${addHabitForm()}<button class="btn ghost sm" data-a="tab" data-v="habits" style="margin-top:10px">Изменить привычки</button></div>`:`<button class="cvaddb" data-a="showadd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить привычку</button>`}
   </div>`};
@@ -1462,7 +1463,7 @@ week(){
   const days=W?weekDays(W):[],t=today(),wa=weekAgg(W);
   const rows=S.habits.map(h=>{
     const r=rangeStats(h,days),f=h.freq||'daily';
-    const cells=days.map(k=>{const done=!!h.days[k],skp=!!(h.skip&&h.skip[k]),cls=done?'on':skp?'sk':(!isDue(h,k)?(f==='alt'?'rest':'off'):'');
+    const cells=days.map(k=>{const done=!!h.days[k],skp=!!(h.skip&&h.skip[k]),cls=done?'on':(h.off&&h.off[k])?'of':skp?'sk':(!isDue(h,k)?(f==='alt'?'rest':'off'):'');
       return `<button class="wc ${cls} ${k===t?'t':''}" ${k>t||k<START_KEY?'disabled':''} data-a="hd" data-id="${h.id}" data-v="${k}" aria-label="${k}"></button>`}).join('');
     const p=r.plan?Math.min(100,r.done/r.plan*100):0;
     return `<div class="wn" style="--hc:${hcol(h)}"><span class="hico sm">${hsvg(hico(h),16)}</span><b>${esc(h.name)}</b></div>${cells.replace(/<button/g,'<button style="--hc:'+hcol(h)+'"')}<span class="wp">${r.plan?Math.round(p)+'%':'—'}</span>`;
@@ -1610,9 +1611,10 @@ const A={
   hdow:d=>{const h=S.habits.find(x=>x.id===d.id),i=+d.v;h.dow=(h.dow||[]).includes(i)?h.dow.filter(x=>x!==i):[...(h.dow||[]),i]},
   hicon:d=>{S.habits.find(x=>x.id===d.id).icon=d.v},
   hcolor:d=>{S.habits.find(x=>x.id===d.id).color=d.v},
-  hd:d=>{const h=S.habits.find(x=>x.id===d.id);h.skip=h.skip||{};const k=d.v;if(h.days[k]){delete h.days[k];h.skip[k]=1}else if(h.skip[k]){delete h.skip[k]}else{h.days[k]=1}},
-  ht:d=>{const h=S.habits.find(x=>x.id===d.id);h.skip=h.skip||{};const k=d.v;if(h.days[k])delete h.days[k];else{delete h.skip[k];h.days[k]=1}},
-  hs:d=>{const h=S.habits.find(x=>x.id===d.id);h.skip=h.skip||{};const k=d.v;if(h.skip[k])delete h.skip[k];else{delete h.days[k];h.skip[k]=1}},
+  hc:d=>{const h=S.habits.find(x=>x.id===d.id);h.skip=h.skip||{};h.off=h.off||{};const k=d.v;if(h.days[k]){delete h.days[k];h.skip[k]=1}else if(h.skip[k]){delete h.skip[k];h.off[k]=1}else if(h.off[k]){delete h.off[k]}else{h.days[k]=1}},
+  hd:d=>{const h=S.habits.find(x=>x.id===d.id);h.skip=h.skip||{};if(h.off)delete h.off[d.v];const k=d.v;if(h.days[k]){delete h.days[k];h.skip[k]=1}else if(h.skip[k]){delete h.skip[k]}else{h.days[k]=1}},
+  ht:d=>{const h=S.habits.find(x=>x.id===d.id);h.skip=h.skip||{};if(h.off)delete h.off[d.v];const k=d.v;if(h.days[k])delete h.days[k];else{delete h.skip[k];h.days[k]=1}},
+  hs:d=>{const h=S.habits.find(x=>x.id===d.id);h.skip=h.skip||{};if(h.off)delete h.off[d.v];const k=d.v;if(h.skip[k])delete h.skip[k];else{delete h.days[k];h.skip[k]=1}},
   dset:d=>{const t=today();tDay=d.v>t?t:d.v<START_KEY?START_KEY:d.v;return 'skip-save'},
   dday:d=>{const t=today(),k=dayKey(),n=+d.v===0?t:iso(addDays(kdate(k),+d.v));tDay=n>t?t:n<START_KEY?START_KEY:n;return 'skip-save'},
   wk:d=>{const cur=mondayOf(today()),lo=iso(addDays(kdate(cur),-7*26)),hi=iso(addDays(kdate(cur),7*8)),m=iso(addDays(kdate(W),7*+d.v));W=m<lo?lo:m>hi?hi:m;return 'skip-save'},
@@ -1672,7 +1674,7 @@ const F={
   setTrk:(fd,d)=>{const t=S.trk.find(x=>x.id===d.id);if(t)t.cur=clamp(t.cur+Math.abs(Math.round(num(fd.v))),0,t.total)},
   addHabit:fd=>{
     const dow=newDow.slice().sort(),f=newFreq==='dow'&&!dow.length?'daily':newFreq,id=uid();
-    S.habits.push({id,name:fd.name.trim(),icon:'check',color:PICK[S.habits.length%PICK.length],days:{},skip:{},freq:f,dow:f==='dow'?dow:[]});
+    S.habits.push({id,name:fd.name.trim(),icon:'check',color:PICK[S.habits.length%PICK.length],days:{},skip:{},off:{},freq:f,dow:f==='dow'?dow:[]});
     editHab=id;newFreq='daily';newDow=[];newHabName='';showAddH=false;}
 };
 document.addEventListener('submit',e=>{
