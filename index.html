@@ -990,6 +990,31 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 /* Цели */
 @media (max-width:600px){nav.tabs button{padding-left:0!important;padding-right:0!important}:root[data-style=apple] nav.tabs button{font-size:9.5px}}
 .hgt{padding:0!important;overflow:hidden}
+.hzT{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.hzT button{border:1px solid var(--stroke);background:var(--glass);color:var(--tx);font:inherit;font-size:16px;font-weight:600;padding:11px 18px;border-radius:11px;cursor:pointer}
+.hzT button.on{background:#f98a1c;border-color:#f98a1c;color:#1a0f05}
+.hzh{margin-bottom:16px}.hzv{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:440px;font-size:18px}.hzv .btn{min-width:46px;font-size:20px;padding:8px 12px}
+.hzh h2{font-size:23px;font-weight:700;margin:16px 0 4px}.hzh p{margin:0;font-size:16px;line-height:1.45;color:var(--tx2)}
+.hzn{font-size:14px!important;color:var(--tx2);margin:10px 0 0!important}
+.hzw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.hzg h2{margin:0 0 12px;font-size:21px;font-weight:700;color:#f98a1c}
+.hzd{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:9px 12px;margin-top:8px;border:1px solid var(--stroke);border-radius:12px;background:transparent;color:var(--tx);font:inherit;font-size:16px;text-align:left}
+button.hzd{cursor:pointer}.hzd.on{background:color-mix(in srgb,#22c55e 16%,transparent);border-color:#22c55e}
+.hzk{flex:none;width:28px;height:28px;border:2px solid var(--tx2);border-radius:9px;display:flex;align-items:center;justify-content:center}.hzd.on .hzk{background:#16a34a;border-color:#16a34a}
+.hzk svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hzt{flex:1;min-width:0;font-weight:600;line-height:1.35}.hzt small{display:block;font-size:14px;font-weight:500;color:var(--tx2)}
+.hzc{display:flex;align-items:center;gap:8px}.hzc b{min-width:24px;text-align:center;font-size:18px}.hzc button{width:42px;height:42px;border:0;border-radius:11px;background:var(--fill);color:var(--tx);font:inherit;font-size:22px;cursor:pointer}.hzc button:disabled{opacity:.3}
+.hzi{padding:13px 0;border-top:1px solid var(--stroke)}.hzg h2+.hzi{border-top:0;padding-top:0}
+.hzl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px;font-weight:600}.hzl b{white-space:nowrap;font-size:18px}.hzl small{font-size:14px;font-weight:500;color:var(--tx2)}
+.hzb{height:10px;border-radius:6px;background:var(--fill);margin-top:9px;overflow:hidden}.hzb i{display:block;height:100%;border-radius:6px;background:#f98a1c}
+.hzi.ok .hzb i{background:#22c55e}.hzi.bad .hzb{background:color-mix(in srgb,#ef4444 28%,transparent)}.hzi.bad .hzb i{background:#ef4444}
+.hzi.ok .hzl b::after{content:' ✓';color:#22c55e}.hzi.bad .hzl b::after{content:' ✕';color:#ef4444}
+.hzx{margin-top:10px}.hzx summary{cursor:pointer;font-size:15px;font-weight:600;color:#f98a1c;padding:6px 0}.hzx label{display:block;margin-top:8px;font-size:15px;font-weight:600}.hzx textarea{width:100%;box-sizing:border-box;margin-top:5px;font:inherit;font-size:16px;font-weight:400}
+.hzp{margin-top:10px;font-size:15px;line-height:1.4;color:var(--tx2)}.hzp b{color:var(--tx)}
+.hzs{margin-top:14px;padding-top:14px;border-top:1px solid var(--stroke);font-size:15px;font-weight:700;color:var(--tx2)}
+.hzm{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-size:16px;font-weight:600}.hzm input,.hzm select{width:112px;flex:none;font-size:16px}
+@media (max-width:1099px){.hzw{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.hzT{gap:6px}.hzT button{flex:1 1 22%;padding:10px 6px;font-size:14.5px}.hzh h2{font-size:21px}}
 .hgt table{width:100%;border-collapse:collapse;table-layout:fixed}
 .hgt th,.hgt td{padding:18px 22px;text-align:left;vertical-align:top;font-size:17px;line-height:1.45;border-top:1px solid var(--stroke)}
 .hgt td{border-left:1px solid var(--stroke);font-weight:500}
@@ -1245,7 +1270,7 @@ function seed(){
       {id:uid(),name:'Бег',icon:'run',color:'#ff375f',freq:'alt',days:{[ago(1)]:1,[ago(3)]:1,[ago(5)]:1}}]
   };
 }
-const KEEP=['font','tasks','w12','fin','ttm','per','tab','theme','style','name','goalPct','reward','habits','trk','_t'];
+const KEEP=['font','tasks','w12','fin','ttm','per','tab','theme','style','name','goalPct','reward','habits','trk','hz','_t'];
 const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','fin','w12','goals'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{},...(!h.cf&&h.color==='#e5484d'&&/^вода/i.test(h.name||'')?{color:'#6366f1',cf:1}:{})}));return r};
 const mk=o=>Object.assign(seed(),norm(o));
 let S;
@@ -1286,7 +1311,7 @@ async function push(noRetry){
   if(pushing){pushAgain=true;return}
   pushing=true;
   try{
-    if(pristine(S)){const r0=await readRemote().catch(()=>null);if(r0&&!pristine(r0)){const tb=S.tab;S=mk(r0);S.tab=tb;if(S.theme!=='dark')S.theme='light';saveLocal();render();syncState='synced';pushing=false;net();return}}
+    if(pristine(S)){const r0=await readRemote().catch(()=>null);if(r0&&!pristine(r0)){const tb=S.tab;{const hz=S.hz;S=mk(r0);if(!S.hz&&hz)S.hz=hz}S.tab=tb;if(S.theme!=='dark')S.theme='light';saveLocal();render();syncState='synced';pushing=false;net();return}}
     if(!S._t)S._t=Date.now();
     const body={message:'Сохранение '+new Date(S._t).toISOString(),content:b64e(JSON.stringify(S))};
     if(remoteSha)body.sha=remoteSha;
@@ -1315,7 +1340,7 @@ async function pull(){
   pullGoals();
   try{
     const r=await readRemote(),rt=(r&&r._t)||0,lt=S._t||0;
-    if(r&&(rt>lt||(pristine(S)&&!pristine(r)))){const tb=S.tab;S=mk(r);S.tab=tb;if(S.theme!=='dark')S.theme='light';saveLocal();render();syncState='synced';lastSync=Date.now()}
+    if(r&&(rt>lt||(pristine(S)&&!pristine(r)))){const tb=S.tab;{const hz=S.hz;S=mk(r);if(!S.hz&&hz)S.hz=hz}S.tab=tb;if(S.theme!=='dark')S.theme='light';saveLocal();render();syncState='synced';lastSync=Date.now()}
     else if(!r||rt<lt){await push(true);return}
     else{syncState='synced';lastSync=Date.now()}
   }catch(e){syncState=failState(e)}
@@ -1654,7 +1679,11 @@ const A={
   fnext:()=>{finM=finShift(finM,1);return 'skip-save'},
   finvdel:d=>{if(finArm!==d.id){finArm=d.id;return 'skip-save'}finO().inv=finO().inv.filter(x=>x.id!==d.id);finArm=null},
   font:d=>{S.font=['inter','manrope'].includes(d.v)?d.v:'nunito'},
-  tab:d=>{S.tab=d.v;anim=true;window.scrollTo({top:0,behavior:'smooth'});return 'skip-save'},
+  hzper:d=>{hzP=d.v;hzD=null;return 'skip-save'},
+  hznav:d=>{const n=hzShift(hzP,hzCur(),+d.v);if(+d.v>0&&hzP==='d'&&n>today())return 'skip-save';hzD=n;return 'skip-save'},
+  hztg:d=>{const t=GO.track.find(x=>x.id===d.id),k=hzCur();if(!t||k>today())return 'skip-save';hzSet(t,k,hzGet(t,k)?0:1)},
+  hzadd:d=>{const t=GO.track.find(x=>x.id===d.id),k=hzCur();if(!t||k>today())return 'skip-save';hzSet(t,k,Math.max(0,hzGet(t,k)+ +d.v))},
+  tab:d=>{if(d.v==='goals')hzP='plan',hzD=null;S.tab=d.v;anim=true;window.scrollTo({top:0,behavior:'smooth'});return 'skip-save'},
   hmonth:d=>{habMonth=d.v;return 'skip-save'},
   nfreq:d=>{newFreq=d.v;return 'skip-save'},
   ndow:d=>{const i=+d.v;newDow=newDow.includes(i)?newDow.filter(x=>x!==i):[...newDow,i]; return 'skip-save'},
@@ -1753,6 +1782,8 @@ document.addEventListener('change',e=>{
   const el=e.target;
   if(el.dataset.hname){const h=S.habits.find(x=>x.id===el.dataset.hname);if(h&&el.value.trim()){h.name=el.value.trim().slice(0,40);save();render()}return}
   if(el.dataset.tf){const t=S.trk.find(x=>x.id===el.dataset.id);if(t){const f=el.dataset.tf;if(f==='name'){if(el.value.trim())t.name=el.value.trim().slice(0,50)}else if(f==='total'){t.total=Math.max(1,Math.round(num(el.value))||1);t.cur=Math.min(t.cur,t.total)}else t.unit=el.value;save();render()}return}
+  if(el.dataset.hzr){const R=hzO().r,x=R[el.dataset.hzr]=R[el.dataset.hzr]||{};x[el.dataset.f2]=el.value.trim();if(!x.w&&!x.c)delete R[el.dataset.hzr];save();return}
+  if(el.dataset.hzm){const [mk,id]=el.dataset.hzm.split('|'),M=hzO().m,x=M[mk]=M[mk]||{};if(el.value==='')delete x[id];else x[id]=num(el.value);if(!Object.keys(x).length)delete M[mk];save();return}
   if(el.dataset.w12){const w=w12O(),k=el.dataset.w12;if(k==='vision')w.vision=el.value;else if(k==='rev')w.rev[w12Sel()]=el.value;else if(k==='start'&&el.value){w.start=el.value;w12W=0}save();if(k==='start')render();return}
   if(el.dataset.w12p){const x=w12O().goals.flatMap(g=>g.tac).find(a=>a.id===el.dataset.w12p);if(x){x.per=clamp(Math.round(num(el.value))||1,1,7);tkSync(x.id);save();render()}return}
   if(el.dataset.w12g){const g=w12O().goals.find(x=>x.id===el.dataset.w12g);if(g&&el.value.trim()){g.name=el.value.trim().slice(0,80);save();render()}return}
@@ -1888,7 +1919,80 @@ const finLab=x=>x.cat==='Другое'&&x.note?x.note:x.cat;
 const finCol=x=>{if(x.cat!=='Другое'||!x.note)return FCOL[x.cat]||'#8e8e93';let h=0;for(const ch of x.note.toLowerCase())h=(h*31+ch.charCodeAt(0))%997;return PICK[8+h%(PICK.length-8)]};
 const byCat=(a)=>{const m={};a.forEach(x=>{const k=finLab(x).toLowerCase(),r=m[k]||(m[k]=[finLab(x),0,finCol(x)]);r[1]+=x.amt});return Object.values(m).sort((p,q)=>q[1]-p[1])};
 const invC=(x,f)=>PICK[f.inv.indexOf(x)%PICK.length];
+/* ---------- Цели: план → день, неделя, месяц, квартал, полгода, год ---------- */
+let hzP='plan',hzD=null;
+const HZT=[['plan','План'],['d','День'],['w','Неделя'],['m','Месяц'],['q','Квартал'],['h','Полгода'],['y','Год']];
+const HZM=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const hzO=()=>{const z=S.hz=S.hz||{};z.d=z.d||{};z.r=z.r||{};z.m=z.m||{};return z};
+const hzSt=()=>(GO&&GO.start)||'2027-01-15';
+const hzCur=()=>hzD||(hzP!=='d'&&today()<hzSt()?hzSt():today());
+const hzHab=t=>t.habit?S.habits.find(h=>h.name.trim().toLowerCase()===t.habit.toLowerCase()):null;
+const hzGet=(t,k)=>{const h=hzHab(t);return h?(h.days[k]?1:0):(((S.hz||{}).d||{})[k]||{})[t.id]||0};
+const hzSet=(t,k,v)=>{const h=hzHab(t);if(h){if(v){h.days[k]=1;if(h.skip)delete h.skip[k];if(h.off)delete h.off[k]}else delete h.days[k];return}const d=hzO().d,x=d[k]=d[k]||{};if(v)x[t.id]=v;else delete x[t.id];if(!Object.keys(x).length)delete d[k]};
+/* границы периода: a..b, ключ и подпись */
+const hzRange=(p,k)=>{const d=kdate(k),y=d.getFullYear(),m=d.getMonth();
+  if(p==='d')return {a:k,b:k,key:k,t:d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})};
+  if(p==='w'){const a=addDays(d,-((d.getDay()+6)%7)),b=addDays(a,6);return {a:iso(a),b:iso(b),key:'w'+iso(a),t:finDay(iso(a))+' – '+finDay(iso(b))}}
+  if(p==='m')return {a:iso(new Date(y,m,1)),b:iso(new Date(y,m+1,0)),key:'m'+y+'-'+pad(m+1),t:HZM[m]+' '+y};
+  if(p==='q'){const q=Math.floor(m/3);return {a:iso(new Date(y,q*3,1)),b:iso(new Date(y,q*3+3,0)),key:'q'+y+'-'+(q+1),t:(q+1)+' квартал '+y}}
+  if(p==='h'){const h=m<6?0:1;return {a:iso(new Date(y,h*6,1)),b:iso(new Date(y,h*6+6,0)),key:'h'+y+'-'+(h+1),t:(h?'Второе':'Первое')+' полугодие '+y}}
+  return {a:y+'-01-01',b:y+'-12-31',key:'y'+y,t:y+' год'}};
+const hzShift=(p,k,n)=>{const R=hzRange(p,k),d=kdate(R.a);if(p==='d')return iso(addDays(d,n));if(p==='w')return iso(addDays(d,7*n));return iso(new Date(d.getFullYear(),d.getMonth()+n*({m:1,q:3,h:6,y:12})[p],1))};
+const hzDays=(a,b)=>{const o=[];for(let d=kdate(a);iso(d)<=b;d=addDays(d,1))o.push(iso(d));return o};
+/* до старта ничего не считается; если весь период до старта, это пробный период с полным планом */
+const hzFrom=R=>R.b<hzSt()?R.a:(R.a<hzSt()?hzSt():R.a);
+const hzPlan=(t,p,R)=>{const a=hzFrom(R),L=hzDays(a,R.b),k=t.k||1;
+  if(t.per==='d')return L.filter(x=>!t.wd||![0,6].includes(kdate(x).getDay())).length;
+  const months=[...new Set(L.map(x=>x.slice(0,7)))];
+  if(t.per==='m')return p==='w'||p==='d'?0:k*months.length;
+  if(p==='d')return 0;
+  if(p==='w')return L.length===7?k:Math.max(1,Math.round(k*L.length/7));
+  return months.reduce((n,m)=>{const c=L.filter(x=>x.startsWith(m)).length,full=new Date(+m.slice(0,4),+m.slice(5),0).getDate();return n+(c===full?k*4:Math.max(1,Math.round(k*c/7)))},0)};
+const hzFact=(t,R)=>hzDays(hzFrom(R),R.b).reduce((n,x)=>n+hzGet(t,x),0);
+/* последний замер не позже конца периода */
+const hzMeas=(m,R)=>{const M=(S.hz||{}).m||{},ks=Object.keys(M).filter(k=>k<=R.b.slice(0,7)&&M[k][m.id]!=null&&M[k][m.id]!=='').sort();return ks.length?{k:ks[ks.length-1],v:M[ks[ks.length-1]][m.id]}:null};
+const hzHit=(m,v,t)=>m.low?v<=t:v>=t;
+const HZQ={d:['Что я сделал сегодня?','Отметь сделанное. Неделя, месяц и квартал посчитаются сами.'],
+ w:['Выполнил ли я план недели?','Смотри в воскресенье. Где красное, ответь: почему не вышло и что меняю.'],
+ m:['Выполнил ли я план месяца?','Смотри в последний день. Разбери красное и запиши замеры внизу.'],
+ q:['Двигаюсь ли я к цели на полгода?','Смотри в конце квартала: сколько сделано и как меняются замеры.'],
+ h:['Дошёл ли я до цели на полгода?','Если нет: почему и что меняю. При необходимости поменяй сам план.'],
+ y:['Дошёл ли я до цели года?','Что сработало, закрепи. Что нет, учти в плане на следующий год.']};
+const hzFix=(R,id)=>{const x=((S.hz||{}).r||{})[R.key+'|'+id]||{};return `<details class="hzx" ${x.w||x.c?'open':''}><summary>Почему не вышло и что меняю</summary><label>Почему не вышло?<textarea rows="2" maxlength="400" data-hzr="${R.key}|${id}" data-f2="w">${esc(x.w||'')}</textarea></label><label>Что меняю?<textarea rows="2" maxlength="400" data-hzr="${R.key}|${id}" data-f2="c">${esc(x.c||'')}</textarea></label></details>`};
+const hzPrev=(p,R,id)=>{const P=hzRange(p,hzShift(p,R.a,-1)),x=((S.hz||{}).r||{})[P.key+'|'+id];return x&&x.c?`<div class="hzp">В прошлый раз решил: <b>${esc(x.c)}</b>. Сработало?</div>`:''};
+const hzRow=(name,val,plan,pct,st,extra,w='из')=>`<div class="hzi ${st}"><div class="hzl"><span>${name}</span><b>${val}<small> ${w} ${plan}</small></b></div><div class="hzb"><i style="width:${clamp(pct,0,100)}%"></i></div>${extra||''}</div>`;
+function hzView(){
+  const p=hzP,k=hzCur(),R=hzRange(p,k),td=today(),done=R.b>=hzSt()&&(td>R.b||(td===R.b&&new Date().getHours()>=18)),fut=R.a>td,T=GO.track,num1=n=>String(n).replace('.',',');
+  const note=R.b<hzSt()?`<p class="hzn">Старт ${finDay(hzSt())}. Сейчас можно попробовать, в план это не пойдёт.</p>`:R.a<hzSt()&&p!=='y'&&p!=='h'?`<p class="hzn">Считается с ${finDay(hzSt())}, поэтому план меньше обычного.</p>`:'';
+  const top=`<section class="card hzh"><div class="hzv"><button class="btn ghost" data-a="hznav" data-v="-1" aria-label="Назад">‹</button><b>${R.t}</b><button class="btn ghost" data-a="hznav" data-v="1" aria-label="Вперёд" ${R.b>=td&&p==='d'?'disabled style="opacity:.3"':''}>›</button></div><h2>${HZQ[p][0]}</h2><p>${HZQ[p][1]}</p>${note}</section>`;
+  const st=ok=>ok?'ok':done?'bad':'';
+  const body=GO.goals.map((g,gi)=>{let h='';
+    if(p==='d'){
+      const W=hzRange('w',k),M=hzRange('m',k);
+      h=T.filter(t=>t.g===gi&&(!t.wd||![0,6].includes(kdate(k).getDay()))&&(t.per!=='m'||k>=iso(addDays(kdate(M.b),-6)))).map(t=>{const v=hzGet(t,k),X=t.per==='m'?M:W,sub=t.per==='d'?'':`${t.per==='m'?'за месяц':'за неделю'} ${hzFact(t,X)} из ${hzPlan(t,t.per,X)}`;
+        const c=t.num?`<div class="hzc"><button data-a="hzadd" data-id="${t.id}" data-v="-1" aria-label="Минус" ${v?'':'disabled'}>−</button><b>${v}</b><button data-a="hzadd" data-id="${t.id}" data-v="1" aria-label="Плюс">+</button></div>`:'';
+        const inner=`<span class="hzk">${v?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</span><span class="hzt">${esc(t.n)}${sub?`<small>${sub}</small>`:''}</span>`;
+        return t.num?`<div class="hzd ${v?'on':''}">${inner}${c}</div>`:`<button class="hzd ${v?'on':''}" data-a="hztg" data-id="${t.id}" aria-pressed="${!!v}">${inner}</button>`}).join('');
+    }else{
+      const ms=GO.meas.filter(m=>m.g===gi);
+      if(p!=='h'&&p!=='y')h=T.filter(t=>t.g===gi).map(t=>{const pl=hzPlan(t,p,R);if(!pl)return '';const f=hzFact(t,R),ok=f>=pl;return hzRow(esc(t.s||t.n),f,pl,f/pl*100,st(ok),(hzPrev(p,R,t.id))+(!ok&&done?hzFix(R,t.id):''))}).join('');
+      if(p==='m'){const mk=R.a.slice(0,7),V=(((S.hz||{}).m||{})[mk])||{};h+=`<div class="hzs">Замеры в конце месяца</div>`+ms.map(m=>m.yn?`<label class="hzm"><span>${esc(m.n)}</span><select data-hzm="${mk}|${m.id}"><option value="">Нет</option><option value="1" ${V[m.id]?'selected':''}>Да</option></select></label>`:`<label class="hzm"><span>${esc(m.n)}${m.u?', '+m.u:''}</span><input type="number" inputmode="decimal" step="any" min="0" data-hzm="${mk}|${m.id}" value="${V[m.id]!=null?V[m.id]:''}" placeholder="—"></label>`).join('')}
+      if(p==='q'||p==='h'||p==='y'){const key=p==='y'||(p==='h'&&R.key.endsWith('-2'))||(p==='q'&&+R.a.slice(5,7)>6)?'y':'h',L=ms.filter(m=>m[key]!=null);
+        if(p==='q'&&L.length)h+=`<div class="hzs">${key==='h'?'Цель на конец июня':'Цель на конец года'}</div>`;
+        h+=L.map(m=>{const x=hzMeas(m,R),tg=m[key],u=m.u?' '+m.u:'',ok=!!x&&hzHit(m,+x.v,tg);
+          const pct=!x?0:ok?100:m.low?tg/x.v*100:x.v/tg*100,show=!x?'—':m.yn?(+x.v?'Да':'Нет'):num1(x.v)+u;
+          return hzRow(esc(m.n),show,m.yn?'«Да»':num1(tg)+u,pct,p==='q'?(ok?'ok':''):st(ok),p==='q'?'':hzPrev(p,R,m.id)+(!ok&&done?hzFix(R,m.id):''),'· цель')}).join('');
+        if(p!=='q')h+=`<p class="hzn">Цифры берутся из замеров на вкладке «Месяц».</p>`}
+    }
+    return `<section class="card hzg"><h2>${esc(g.name)}</h2>${h}</section>`}).join('');
+  return top+(fut&&p==='d'?'<section class="card"><p class="empty" style="margin:0">Этот день ещё не наступил.</p></section>':`<div class="hzw">${body}</div>`);
+}
 views.goals=function(){
+  if(!GO)return hzTable();
+  const tabs=GO.track&&GO.meas?`<div class="hzT">${HZT.map(([v,n])=>`<button class="${hzP===v?'on':''}" data-a="hzper" data-v="${v}" aria-pressed="${hzP===v}">${n}</button>`).join('')}</div>`:'';
+  return tabs+(!tabs||hzP==='plan'?hzTable():hzView());
+};
+const hzTable=function(){
   if(!GO)return `<div class="card"><p class="empty" style="margin:0">${gh?'Загружаю цели из облака…':'Цели хранятся в облаке. Подключите его в настройках, и они появятся здесь.'}</p></div>`;
   const cell=c=>(c||[]).map(x=>`<div>${esc(x)}</div>`).join('');
   return `<div class="hgt card"><table><thead><tr><th></th>${GO.goals.map(g=>`<th scope="col">${esc(g.name)}</th>`).join('')}</tr></thead><tbody>${GO.rows.map((r,i)=>`<tr class="r${i}"><th scope="row">${esc(r)}</th>${GO.goals.map(g=>`<td>${cell(g.cells[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
