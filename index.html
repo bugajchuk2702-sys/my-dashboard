@@ -990,7 +990,7 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 @media (max-width:600px){nav.tabs button{padding-left:0!important;padding-right:0!important}:root[data-style=apple] nav.tabs button{font-size:9.5px}}
 .mgf{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px}
 .mgf .mgc.a{position:relative}
-.mga{position:absolute;fill:none;stroke:#f98a1c;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transform:translate(-50%,-50%) rotate(var(--r));pointer-events:none}
+.mga{position:absolute;stroke-width:2;stroke-linejoin:round;transform:translate(-50%,-50%) rotate(var(--r));pointer-events:none}
 .mga.p1{left:50%;top:-22px;--r:-90deg}.mga.p6{left:50%;top:calc(100% + 22px);--r:90deg}
 .mga.p3{top:50%;left:-22px;--r:180deg}.mga.p4{top:50%;left:calc(100% + 22px);--r:0deg}
 .mga.p0{left:-22px;top:-22px;--r:-135deg}.mga.p2{left:calc(100% + 22px);top:-22px;--r:-45deg}
@@ -1892,7 +1892,7 @@ views.goals=function(){
   const main=`<div class="mgc k"><span><b>${esc(GO.goal)}</b><em>${esc(GO.sub||'')}</em>${GO.note?`<small>${esc(GO.note)}</small>`:''}</span></div>`;
   const nine=(mid,f)=>[0,1,2,3,-1,4,5,6,7].map(i=>i<0?mid:f(i)).join('');
   const blk=a=>`<div class="mgb">${nine(cell(a.name,'a'),i=>cell(a.items[i]||''))}</div>`;
-  const arr=i=>{const d=[0,2,5,7].includes(i),L=d?46:32;return `<svg class="mga p${i}" viewBox="0 0 ${L} 20" width="${L}" height="20" aria-hidden="true"><path d="M3 10H${L-4}M${L-12} 3l8 7-8 7"/></svg>`};
+  const arr=i=>{const d=[0,2,5,7].includes(i),L=d?54:38;return `<svg class="mga p${i}" viewBox="0 0 ${L} 24" width="${L}" height="24" aria-hidden="true"><defs><linearGradient id="mgg${i}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${L}" y2="0"><stop offset="0" stop-color="#f98a1c" stop-opacity=".12"/><stop offset=".6" stop-color="#f98a1c"/><stop offset="1" stop-color="#ffb14d"/></linearGradient></defs><path fill="url(#mgg${i})" stroke="url(#mgg${i})" d="M2 12 L${L-16} 9.2 L${L-19} 3.5 L${L-2} 12 L${L-19} 20.5 L${L-16} 14.8 Z"/></svg>`};
   const full=`<div class="mgf">${nine(`<div class="mgb">${nine(main,i=>`<div class="mgc a"><span>${esc(ar[i].name)}</span>${arr(i)}</div>`)}</div>`,i=>blk(ar[i]))}</div>`;
   const o=goOpen===null?null:ar[goOpen];
   const small=o?`<button class="btn ghost mgback" data-a="goopen" data-v="">‹ Все направления</button>${blk(o)}`
