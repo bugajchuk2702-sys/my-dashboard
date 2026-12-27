@@ -1422,9 +1422,7 @@ stats(){
   const best=S.habits.reduce((a,h)=>Math.max(a,bestStreak(h)),0),gw=goalWeeks();
   const BAD=[[3,'3 дня'],[7,'Неделя'],[14,'2 недели'],[30,'Месяц'],[60,'2 месяца'],[100,'100 дней']];
   const total=S.habits.reduce((a,h)=>a+Object.keys(h.days).length,0);
-  return `<div class="grid"><section class="card c12"><h3>Статистика<small>по месяцам</small></h3>${monthChipsHtml()}${habStatsBody()}</section>
-  <section class="card c12"><h3>Награды<small>лучшая серия: ${best}</small></h3><div class="badges">${BAD.map(([n,l])=>`<div class="bdg ${best>=n?'on':''}">${hsvg('star',22)}<b>${l}</b><small>серия ${n}</small></div>`).join('')}</div>
-    <div class="stats" style="margin-top:14px"><div><b>${total}</b><span class="lbl">всего отметок</span></div><div><b>${gw.streak}</b><span class="lbl">недель с целью подряд</span></div><div><b>${gw.total}</b><span class="lbl">недель с целью всего</span></div></div></section></div>`;
+  return `<div class="grid"><section class="card c12"><h3>Статистика<small>по месяцам</small></h3>${monthChipsHtml()}${habStatsBody()}</section></div>`;
 },
 trk(){
   const T=S.trk||[],doneN=T.filter(t=>t.cur>=t.total).length;
