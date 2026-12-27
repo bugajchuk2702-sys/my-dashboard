@@ -828,6 +828,151 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 .tkst:has(>div:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}
 .tkrad{align-items:stretch;align-self:center}.tkrad label{display:flex}.tkrad span{flex:1;justify-content:center;min-height:38px;box-sizing:border-box}
 :root:root .tkhero .tkst{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:12px}:root:root .tkhero .tkst>div{background:none;border:0;padding:0;border-radius:0;display:flex;align-items:baseline;gap:8px}:root:root .tkhero .tkst b{font-size:22px;line-height:1.2;white-space:nowrap}:root:root .tkhero .tkst small{font-size:14px;margin:0}
+
+/* Канва: тёмная тема */
+:root[data-style=canvas]{--bg1:#141518;--bg2:#141518;--glass:#15181c;--glass-hi:#15181c;--stroke:#2a2d33;--tx:#f2f3f5;--tx2:#8b919c;--fill:#1e2126;--sep:#2a2d33;--segon:#15181c;
+  --sh:0 1px 2px rgba(0,0,0,.25);--blue:#3f73e4;--green:#12b76a;--red:#f04438;--orange:#f79009;--purple:#7a5af8;--teal:#06aed4;--pink:#ee46bc;--accent:#3f73e4;color-scheme:light}
+:root[data-style=canvas] body,:root[data-style=canvas] body[data-tab]{--accent:#3f73e4;background:#141518;font-family:'Inter',-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:-.005em}
+:root[data-style=canvas] .bg{display:none}
+:root[data-style=canvas] .card,:root[data-style=canvas] .hcard,:root[data-style=canvas] .trk,:root[data-style=canvas] .reward,:root[data-style=canvas] .hedit,:root[data-style=canvas] .bdg{background:#15181c;border:1px solid #2a2d33;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.25);-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-style=canvas] .hcard.done,:root[data-style=canvas] .trk.fin{background:color-mix(in srgb,var(--hc,#3f73e4) 7%,#15181c)}
+:root[data-style=canvas] .card h3{font-weight:600;font-size:15px;letter-spacing:-.01em;color:#f2f3f5}
+:root[data-style=canvas] h1,:root[data-style=canvas] #hello{font-weight:700;letter-spacing:-.03em}
+:root[data-style=canvas] .glass{background:#15181c;box-shadow:0 1px 2px rgba(0,0,0,.25);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #2a2d33}
+:root[data-style=canvas] .icon-btn,:root[data-style=canvas] .pill{border-radius:10px}
+:root[data-style=canvas] .btn{border-radius:10px;background:var(--accent);color:#fff;font-weight:600;box-shadow:none}
+:root[data-style=canvas] .btn.ghost{background:#1e2126;color:#f2f3f5}
+:root[data-style=canvas] .btn.danger{background:#3a1f1f;color:#f87171}
+:root[data-style=canvas] input:not([type=range]),:root[data-style=canvas] select,:root[data-style=canvas] textarea{border-radius:10px;background:#15181c;box-shadow:inset 0 0 0 1px #33373e;color:#f2f3f5}
+:root[data-style=canvas] input:focus,:root[data-style=canvas] select:focus,:root[data-style=canvas] textarea:focus{box-shadow:inset 0 0 0 1px #3f73e4,0 0 0 3px rgba(63,115,228,.14)}
+:root[data-style=canvas] .seg{border-radius:11px;background:#1e2126}
+:root[data-style=canvas] .seg button{border-radius:8px;font-weight:500;color:#8b919c}
+:root[data-style=canvas] .seg button.on,:root[data-style=canvas] .seg .on{background:#15181c;color:#f2f3f5;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+:root[data-style=canvas] .tkvs button.on{background:#15181c;color:#f2f3f5;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+:root[data-style=canvas] .tkvs{background:#1e2126}
+:root[data-style=canvas] .hico{border-radius:12px}
+:root[data-style=canvas] .sheet{border-radius:12px;background:#15181c;border:1px solid #2a2d33;box-shadow:0 20px 60px rgba(0,0,0,.6);-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-style=canvas] .sheet-bg{background:rgba(0,0,0,.6)}
+:root[data-style=canvas] .colpick button.on{box-shadow:0 0 0 3px #15181c,0 0 0 5px #f2f3f5}
+:root[data-style=canvas] #tabs{background:#15181c;border:1px solid #2a2d33;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.4);-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-style=canvas] #tabs button{border-radius:10px;color:#8b919c;font-weight:500}
+:root[data-style=canvas] #tabs button.on{background:#1e2126;color:#f2f3f5}
+:root[data-style=canvas] .ttk>div,:root[data-style=canvas] .tkst>div{background:#1a1d22;border:1px solid #23272d;border-radius:12px}
+:root[data-style=canvas] .bar{background:#23272d}
+:root[data-style=canvas] .tk2,:root[data-style=canvas] .tkq,:root[data-style=canvas] .tkstrip .tkdy,:root[data-style=canvas] .tkhero{border-color:#2a2d33}
+:root[data-style=canvas] .tkhero{background:linear-gradient(135deg,#1b2233,#15181c 65%)!important}
+:root[data-style=canvas] .tkdy{background:#15181c}
+:root[data-style=canvas] .tkdy.on,:root[data-style=canvas] .tkdy.on{background:#3f73e4;color:#fff;box-shadow:0 6px 16px -6px rgba(63,115,228,.6)}
+:root[data-style=canvas] body[data-tab=w12] .tkdy.now,:root[data-style=canvas] body[data-tab=tk] .tkdy.now{border-color:#3f73e4}
+:root[data-style=canvas] body[data-tab=w12] .w12w .btn:not(.ghost),:root[data-style=canvas] .tkgo,:root[data-style=canvas] body[data-tab=w12] .w12steps b{background:#3f73e4;color:#fff}
+:root[data-style=canvas] .tkgo svg{stroke:#fff}
+:root[data-style=canvas] .tkrad input:checked+span{background:#2b3140;color:#fff}
+:root[data-style=canvas] .tkvs button.on{color:#f2f3f5}
+@media (min-width:901px){
+  :root[data-style=canvas] body{padding-left:248px}
+  :root[data-style=canvas] #tabs{left:0;top:0;transform:none;width:248px;height:100vh;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px;padding:26px 14px;border:0;border-right:1px solid #2a2d33;border-radius:0;box-shadow:none}
+  :root[data-style=canvas] #tabs button{flex-direction:row;justify-content:flex-start;gap:12px;padding:12px 14px;font-size:15px;font-weight:500}
+  :root[data-style=canvas] #tabs button svg{width:22px;height:22px}
+  :root[data-style=canvas] .wrap{padding-top:calc(max(14px,env(safe-area-inset-top)) + 22px)}
+}
+
+:root[data-style=canvas] .tkq,:root[data-style=canvas] .tk2,:root[data-style=canvas] .tkok,:root[data-style=canvas] .tkcol,:root[data-style=canvas] .tkdl .tk2{background:#15181c;border:1px solid #2a2d33;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+:root[data-style=canvas] .tkq input,:root[data-style=canvas] .tkq select{background:transparent;box-shadow:none}
+:root[data-style=canvas] .tkqi{border-bottom-color:#2a2d33}
+:root[data-style=canvas] .tkpill{background:#1e2126;color:#d1d5db}:root[data-style=canvas] .tkrad{background:#1e2126}
+:root[data-style=canvas] .tkhero{border:1px solid #26334f!important}
+:root[data-style=canvas] .tkp{background:#1b2233;color:#3f73e4}:root[data-style=canvas] .tki{background:#1e2126}
+:root[data-style=canvas] .tkgl{color:#8b919c}
+:root[data-style=canvas] .tkc{border-color:#3a3f47}
+:root[data-style=canvas] .tk2.done .tkc{background:#12b76a;border-color:#12b76a}
+
+:root[data-style=canvas] body{font-size:14px}
+:root[data-style=canvas] #date{font-size:11px;font-weight:500;letter-spacing:.06em}
+:root[data-style=canvas] h1,:root[data-style=canvas] #hello{font-size:clamp(24px,3vw,30px);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+:root[data-style=canvas] header{margin-bottom:16px}
+:root[data-style=canvas] .big{font-size:28px;font-weight:600;letter-spacing:-.025em}:root[data-style=canvas] .hero .big{font-size:32px}:root[data-style=canvas] .big.sm{font-size:22px}
+:root[data-style=canvas] .trkp{font-size:22px;font-weight:600}
+:root[data-style=canvas] .tkh1{font-size:24px;font-weight:600}
+:root[data-style=canvas] b,:root[data-style=canvas] strong{font-weight:600}
+:root[data-style=canvas] .card{padding:18px 20px;border-radius:16px}
+:root[data-style=canvas] .card h3{font-size:13px;font-weight:500;color:#8b919c;letter-spacing:0;margin-bottom:10px}
+:root[data-style=canvas] .card h3 small{font-size:12px}
+:root[data-style=canvas] .seg button,:root[data-style=canvas] .tkvs button{font-size:13px;padding-top:7px;padding-bottom:7px}
+:root[data-style=canvas] .btn{font-size:13px;font-weight:500}
+:root[data-style=canvas] input:not([type=range]),:root[data-style=canvas] select,:root[data-style=canvas] textarea{font-size:14px}
+@media (min-width:901px){
+  :root[data-style=canvas] body{zoom:.92}
+  :root[data-style=canvas] .wrap{max-width:1500px}
+  :root[data-style=canvas] #tabs{width:232px;height:calc(100vh / .92)}:root[data-style=canvas] body{padding-left:232px}
+  :root[data-style=canvas] #tabs button{font-size:14px;padding:10px 14px;gap:12px}:root[data-style=canvas] #tabs button svg{width:20px;height:20px}
+}
+@media (max-width:900px){:root[data-style=canvas] .card{padding:16px}}
+
+:root[data-style=canvas] #tabs::before{content:"Дашборд";display:none}
+@media (min-width:901px){
+ :root[data-style=canvas] #tabs::before{display:block;font-size:18px;font-weight:700;letter-spacing:-.02em;color:#f2f3f5;padding:4px 10px 22px 44px;background:linear-gradient(160deg,#5b8af0,#3f73e4) no-repeat 10px 2px/26px 26px}
+}
+
+:root[data-style=canvas]{--tx2:#9aa0aa;--tx:#f2f3f5}
+:root[data-style=canvas] body{font-size:16px;zoom:1!important}
+:root[data-style=canvas] #date{font-size:13px;font-weight:600}
+:root[data-style=canvas] h1,:root[data-style=canvas] #hello{font-size:clamp(28px,3.4vw,36px);font-weight:700;letter-spacing:-.025em}
+:root[data-style=canvas] .big{font-size:36px;font-weight:700}:root[data-style=canvas] .hero .big{font-size:40px}:root[data-style=canvas] .big.sm{font-size:28px}
+:root[data-style=canvas] .trkp{font-size:28px;font-weight:700}:root[data-style=canvas] .tkh1{font-size:30px;font-weight:700}
+:root[data-style=canvas] .card{padding:22px 24px}
+:root[data-style=canvas] .card h3{font-size:17px;font-weight:600;color:#e5e7eb;margin-bottom:12px}
+:root[data-style=canvas] .card h3 small{font-size:14px}
+:root[data-style=canvas] small,:root[data-style=canvas] .lbl{font-size:14px}
+:root[data-style=canvas] .seg button,:root[data-style=canvas] .tkvs button{font-size:15px;padding:10px 16px}
+:root[data-style=canvas] .btn{font-size:15px;font-weight:600;padding:12px 20px}
+:root[data-style=canvas] input:not([type=range]),:root[data-style=canvas] select,:root[data-style=canvas] textarea{font-size:16px;padding:12px 14px}
+:root[data-style=canvas] b,:root[data-style=canvas] strong{font-weight:650}
+@media (min-width:901px){
+  :root[data-style=canvas] body{padding-left:272px}
+  :root[data-style=canvas] #tabs{width:272px;height:100vh}
+  :root[data-style=canvas] #tabs button{font-size:17px;padding:14px 16px;gap:14px}:root[data-style=canvas] #tabs button svg{width:25px;height:25px}
+  :root[data-style=canvas] #tabs::before{font-size:21px}
+}
+@media (max-width:900px){:root[data-style=canvas] .card{padding:18px}}
+@media (max-width:600px){:root[data-style=canvas] nav.tabs button{font-size:10.5px;padding:8px 1px 6px}:root[data-style=canvas] nav.tabs button span{font-size:10.5px}
+ :root[data-style=canvas] .seg button,:root[data-style=canvas] .tkvs button{padding:9px 6px;font-size:14px}:root[data-style=canvas] .seg{max-width:100%}:root[data-style=canvas] .btn{padding:11px 16px}:root[data-style=canvas] .big{font-size:32px}}
+
+:root[data-style=canvas] .ttk>div b,:root[data-style=canvas] .tkst b,:root[data-style=canvas] .stats b{font-size:clamp(30px,2.9vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums;display:block;margin-bottom:4px}
+:root[data-style=canvas] .ttk>div,:root[data-style=canvas] .tkst>div{padding:16px 18px}
+:root[data-style=canvas] .ttk{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+:root[data-style=canvas] .big{font-size:clamp(36px,3.6vw,52px)}:root[data-style=canvas] .hero .big{font-size:clamp(40px,4vw,58px)}:root[data-style=canvas] .big.sm{font-size:clamp(30px,2.8vw,40px)}
+:root[data-style=canvas] .trkp{font-size:clamp(30px,2.8vw,40px)}
+:root[data-style=canvas] .tkh1{font-size:clamp(30px,3vw,40px)}
+:root[data-style=canvas] .ring span,:root[data-style=canvas] .dm b{font-size:26px;font-weight:700}
+:root[data-style=canvas] .ftx .inc,:root[data-style=canvas] .ftx .exp,:root[data-style=canvas] .ftx>span:last-child{font-size:20px;font-weight:700}
+:root[data-style=canvas] .tkdy b{font-size:22px;font-weight:700}
+
+:root[data-style=canvas] *{font-variant-numeric:normal!important;font-feature-settings:normal}
+:root[data-style=canvas] .ttk>div b,:root[data-style=canvas] .tkst b,:root[data-style=canvas] .stats b,:root[data-style=canvas] .big,:root[data-style=canvas] .trkp,:root[data-style=canvas] .tkh1,:root[data-style=canvas] .ring span,:root[data-style=canvas] .dm b,:root[data-style=canvas] .tkdy b{letter-spacing:-.04em;font-weight:700}
+:root[data-style=canvas] .ftx .inc,:root[data-style=canvas] .ftx .exp{letter-spacing:-.02em}
+
+:root[data-style=canvas] body{font-family:'Nunito','Inter',"Segoe UI",Roboto,system-ui,sans-serif}
+:root[data-style=canvas][data-font=manrope] body{font-family:'Manrope','Inter',"Segoe UI",Roboto,system-ui,sans-serif}
+:root[data-style=canvas][data-font=inter] body{font-family:'Inter',"Segoe UI",Roboto,system-ui,sans-serif}
+:root[data-style=canvas][data-font=nunito] .ttk>div b,:root[data-style=canvas][data-font=nunito] .tkst b,:root[data-style=canvas][data-font=nunito] .stats b,:root[data-style=canvas][data-font=nunito] .big,:root[data-style=canvas][data-font=nunito] .trkp,:root[data-style=canvas][data-font=nunito] .tkh1,:root[data-style=canvas][data-font=nunito] h1{letter-spacing:-.02em}
+
+:root[data-style=canvas] .tkdy.on,:root[data-style=canvas] .tkdy.on b,:root[data-style=canvas] .tkdy.on small,:root[data-style=canvas] .tkdy.on em{color:#fff}
+:root[data-style=canvas] .tkdy.on small,:root[data-style=canvas] .tkdy.on em{opacity:.9}
+:root[data-style=canvas] .tkdy small{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#8b919c}
+:root[data-style=canvas] .tkdy.on i{background:#fff!important}
+
+:root[data-style=canvas][data-font=nunito] body,:root[data-style=canvas][data-font=nunito] body[data-tab]{font-family:'Nunito','Inter',"Segoe UI",Roboto,system-ui,sans-serif}
+:root[data-style=canvas][data-font=manrope] body,:root[data-style=canvas][data-font=manrope] body[data-tab]{font-family:'Manrope','Inter',"Segoe UI",Roboto,system-ui,sans-serif}
+@media (max-width:600px){:root[data-style=canvas] .tkst b{font-size:24px}:root[data-style=canvas] .tkst small{font-size:12px;line-height:1.3}:root[data-style=canvas] .tkst>div{padding:12px}}
+
+
+:root[data-style=canvas] .seg .on,:root[data-style=canvas] .seg button.on,:root[data-style=canvas] .tkvs button.on{background:#2b3140;color:#fff;box-shadow:none}
+:root[data-style=canvas] .tkdy.on{background:#3f73e4}
+:root[data-style=canvas] .colpick button.on{box-shadow:0 0 0 3px #141518,0 0 0 5px #f2f3f5}
+:root[data-style=canvas] .btn.danger{color:#f87171}
+:root[data-style=canvas] .tkhero{background:#15181c!important}
+:root[data-style=canvas] .card,:root[data-style=canvas] .tk2,:root[data-style=canvas] .tkq,:root[data-style=canvas] .hcard,:root[data-style=canvas] .trk{box-shadow:none}
+:root[data-style=canvas] meta{}
 </style>
 </head>
 <body data-tab="personal">
@@ -1255,9 +1400,9 @@ function sheetHtml(){
   if(!sheet)return '';
   return `<div class="sheet-bg" data-a="closebg"><div class="sheet" role="dialog" aria-label="Настройки"><h2>Настройки <button class="icon-btn" data-a="close" aria-label="Закрыть">✕</button></h2>
   <div class="set"><span>Ваше имя</span><input data-bind="name" value="${esc(S.name)}" placeholder="Необязательно" style="width:190px"></div>
-  <div class="set"><span>Стиль</span><div class="seg">${[['apple','Apple'],['hero','Hero'],['pro','Pro'],['scope','Scope']].map(([k,n])=>`<button class="${(S.style||'apple')===k?'on':''}" data-a="style" data-v="${k}">${n}</button>`).join('')}</div></div>
-  ${S.style==='scope'?`<div class="set"><span>Шрифт</span><div class="seg">${[['nunito','Круглый'],['manrope','Мягкий'],['inter','Строгий']].map(([k,n])=>`<button class="${(['inter','manrope'].includes(S.font)?S.font:'nunito')===k?'on':''}" data-a="font" data-v="${k}">${n}</button>`).join('')}</div></div>`:''}
-  ${S.style==='hero'||S.style==='pro'||S.style==='scope'?'':`<div class="set"><span>Тема</span><div class="seg">${[['light','Светлая'],['dark','Тёмная']].map(([k,n])=>`<button class="${S.theme===k?'on':''}" data-a="theme" data-v="${k}">${n}</button>`).join('')}</div></div>`}
+  <div class="set"><span>Стиль</span><div class="seg">${[['apple','Apple'],['hero','Hero'],['pro','Pro'],['scope','Scope'],['canvas','Канва']].map(([k,n])=>`<button class="${(S.style||'apple')===k?'on':''}" data-a="style" data-v="${k}">${n}</button>`).join('')}</div></div>
+  ${(S.style==='scope'||S.style==='canvas')?`<div class="set"><span>Шрифт</span><div class="seg">${[['nunito','Круглый'],['manrope','Мягкий'],['inter','Строгий']].map(([k,n])=>`<button class="${(['inter','manrope'].includes(S.font)?S.font:'nunito')===k?'on':''}" data-a="font" data-v="${k}">${n}</button>`).join('')}</div></div>`:''}
+  ${S.style==='hero'||S.style==='pro'||S.style==='scope'||S.style==='canvas'?'':`<div class="set"><span>Тема</span><div class="seg">${[['light','Светлая'],['dark','Тёмная']].map(([k,n])=>`<button class="${S.theme===k?'on':''}" data-a="theme" data-v="${k}">${n}</button>`).join('')}</div></div>`}
   ${cloudBlock()}
   <h3 style="margin:16px 0 8px;font-size:15px">Резервная копия</h3>
   <textarea id="bk" style="min-height:90px;font-size:12px;font-family:ui-monospace,Menlo,monospace" placeholder="Здесь появится копия данных. Чтобы восстановить — вставьте сюда ранее сохранённый текст.">${bkText?esc(bkText):''}</textarea>
@@ -1269,15 +1414,15 @@ function head(){
   const h=new Date().getHours();
   const g=h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';
   const tn=(TABS.find(x=>x.id===(S.tab==='period'||S.tab==='stats'?'today':S.tab))||{}).name;
-  $('#hello').textContent=S.style==='scope'&&tn?tn:(S.name?`${g}, ${S.name}`:g);
+  $('#hello').textContent=(S.style==='scope'||S.style==='canvas')&&tn?tn:(S.name?`${g}, ${S.name}`:g);
   $('#date').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
 }
 function render(){
   if(!views[S.tab])S.tab='today';
   document.body.dataset.tab=S.tab==='period'?(S.per==='month'?'month':'week'):S.tab;
-  const st=['hero','pro','scope'].includes(S.style)?S.style:'apple',hero=st==='hero',dk=st==='hero'||st==='pro';
+  const st=['hero','pro','scope','canvas'].includes(S.style)?S.style:'apple',hero=st==='hero',dk=st==='hero'||st==='pro'||st==='canvas';
   document.documentElement.dataset.theme=dk?'dark':st==='scope'?'light':S.theme;document.documentElement.dataset.style=st;document.documentElement.dataset.font=['inter','manrope'].includes(S.font)?S.font:'nunito';
-  const tc=document.getElementById('tc');if(tc)tc.setAttribute('content',hero?'#0b1220':st==='pro'?'#000000':st==='scope'?'#f4f6fa':S.theme==='dark'?'#141517':'#eef2fb');
+  const tc=document.getElementById('tc');if(tc)tc.setAttribute('content',hero?'#0b1220':st==='pro'?'#000000':st==='scope'?'#f4f6fa':st==='canvas'?'#141518':S.theme==='dark'?'#141517':'#eef2fb');
   const oldS=document.querySelector('.hscroll'),keepS=oldS&&renderedMonth===habMonth?oldS.scrollLeft:null;
   const v=$('#view');
   v.innerHTML=views[S.tab]();
@@ -1353,7 +1498,7 @@ const A={
   close:()=>{sheet=false;return 'skip-save'},
   closebg:(d,el,e)=>{if(e.target!==el)return 'skip';sheet=false;return 'skip-save'},
   theme:d=>{S.theme=d.v;return 'skip-save'},
-  style:d=>{S.style=['hero','pro','scope'].includes(d.v)?d.v:'apple';document.body.classList.add('swap');setTimeout(()=>document.body.classList.remove('swap'),700)},
+  style:d=>{S.style=['hero','pro','scope','canvas'].includes(d.v)?d.v:'apple';document.body.classList.add('swap');setTimeout(()=>document.body.classList.remove('swap'),700)},
   bkmake:()=>{bkText=JSON.stringify(S);sheetMsg='Копия создана. Скопируйте её или скачайте файл.';return 'skip-save'},
   bkcopy:()=>{
     const t=$('#bk');if(!t.value){bkText=JSON.stringify(S);sheetMsg='Копия создана — нажмите «Копировать» ещё раз.';return 'skip-save'}
@@ -1544,7 +1689,7 @@ const FCOL={'Еда':'#f47230','Жильё':'#0a84ff','Транспорт':'#30b
 const FMIN='2026-12';let finM=today().slice(0,7)<FMIN?FMIN:today().slice(0,7),finArm=null,finType='inc';
 const finO=()=>{const f=S.fin=S.fin||{};f.cur='$';f.tx=f.tx||[];f.cush=f.cush||{cur:0,months:6};f.inv=f.inv||[];
   ['inc','exp'].forEach(k=>{if(f[k]){Object.keys(f[k]).forEach(m=>{if(f[k][m]>0)f.tx.push({id:uid(),date:m+'-01',type:k,amt:f[k][m],cat:'Другое',note:'Ранее введённая сумма'})});delete f[k]}});return f};
-const finMoney=n=>S.style==='scope'?(n<0?'−':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US'):(n<0?'−':'')+Math.round(Math.abs(n)).toLocaleString('ru-RU').replace(/ /g,' ')+' $';
+const finMoney=n=>(S.style==='scope'||S.style==='canvas')?(n<0?'−':'')+'$'+Math.round(Math.abs(n)).toLocaleString('en-US'):(n<0?'−':'')+Math.round(Math.abs(n)).toLocaleString('ru-RU').replace(/ /g,' ')+' $';
 const finMN=k=>{const [y,m]=k.split('-');return ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'][+m-1]+' '+y};
 const finShift=(k,d)=>{const [y,m]=k.split('-').map(Number),x=new Date(y,m-1+d,1);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')};
 const finDay=d=>{const [y,m,dd]=d.split('-').map(Number);return dd+' '+['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'][m-1]};
