@@ -1050,7 +1050,8 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 @media (max-width:600px){:root[data-style=canvas] body[data-tab=trk] .grid>.card.c12>.btn,.cvaddb{max-width:none}}
 .cvh{padding:18px;gap:14px}
 .cvt b{font-size:19px}.cvt small{font-size:15px}
-.cvdot{width:12px;height:12px;margin-top:7px}
+.cvdot{width:40px;height:40px;margin-top:0;align-self:center;border-radius:9px;background:color-mix(in srgb,var(--hc) 18%,transparent);color:var(--hc);display:flex;align-items:center;justify-content:center}
+.cvdot svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cvi{width:40px;height:40px}.cvi svg{width:20px;height:20px}
 .cvr{width:54px;height:54px}.cvn{font-size:16px}.cvn b{font-size:19px}
 .cvm{width:42px;height:42px;font-size:22px}
@@ -1432,13 +1433,26 @@ const todayCanvas=()=>{
     const cells=week7.map(x=>`<span class="cvwl">${wdn(x)}</span>`).join(''),
       boxes=week7.map(x=>`<button class="cvc ${h.days[x]?'on':''} ${of(x)?'of':''} ${sk(x)||miss(x)?'miss':''} ${x===k?'sel':''}" ${x<START_KEY?'disabled':''} data-a="hc" data-id="${h.id}" data-v="${x}" aria-label="${x}">${h.days[x]?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':of(x)?'<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>':(sk(x)||miss(x))?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>':''}</button>`).join('');
     return `<div class="cvh ${d?'':'rest'}" style="--hc:${col}">
-      <div class="cvhh"><i class="cvdot"></i><div class="cvt"><b>${esc(h.name)}</b><small>${d?streakLabel(h)+' · '+freqLabel(h):'сегодня отдых'}</small></div><button class="cvi" data-a="tab" data-v="habits" aria-label="Изменить"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button></div>
+      <div class="cvhh"><i class="cvdot">${hIcon(h.name)}</i><div class="cvt"><b>${esc(h.name)}</b><small>${d?streakLabel(h)+' · '+freqLabel(h):'сегодня отдых'}</small></div><button class="cvi" data-a="tab" data-v="habits" aria-label="Изменить"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button></div>
       <div class="cvw">${cells}</div><div class="cvw b">${boxes}</div></div>`};
   return `<div class="cvw0">
   ${showAddH?`<div class="cvadd">${addHabitForm()}<button class="btn ghost sm" data-a="tab" data-v="habits" style="margin-top:10px">Изменить привычки</button></div>`:''}
   ${due.length?`${due.map(card).join('')}`:`<p class="empty">${S.habits.length?'На этот день привычек нет':'Привычек пока нет. Добавь первую.'}</p>`}
   ${rest.length?`<div class="cvsec">Сегодня отдых<small>по расписанию</small></div>${rest.map(card).join('')}`:''}
   </div>`};
+const HICON=[
+[/анки|карточ|anki|слов/i,'<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v10"/>'],
+[/чтен|книг|read/i,'<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5z"/><path d="M12 6v13"/>'],
+[/дневн|запис|журнал|заметк/i,'<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M9 9h6M9 13h6"/>'],
+[/бул|сахар|сладк|фастфуд|еда|питан|диет/i,'<circle cx="12" cy="12" r="8"/><path d="M6.3 6.3l11.4 11.4"/>'],
+[/финск|язык|англ|немец|испан|lang/i,'<path d="M4 5h9M8.5 3v2M6 5c.5 4 3 7 6 8M12 5c-.5 4-3 7-7 9"/><path d="M12 20l4-9 4 9M13.5 17h5"/>'],
+[/вод|пить|пей|water/i,'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'],
+[/зарядк|спорт|трен|бег|фитнес|упражн|gym/i,'<path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/>'],
+[/сон|спат|встат|подъем|подъём/i,'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>'],
+[/медит|дыхан|йог/i,'<circle cx="12" cy="6" r="2"/><path d="M12 9v4M7 20l5-7 5 7M5 12l7 1 7-1"/>'],
+[/код|прогр|работ|проект/i,'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>']
+];
+const hIcon=n=>{const m=HICON.find(x=>x[0].test(n||''));return `<svg viewBox="0 0 24 24">${m?m[1]:'<circle cx="12" cy="12" r="7"/><path d="M9 12l2 2 4-4"/>'}</svg>`};
 const views={
 period(){return S.per==='month'?views.month():views.week()},
 today(){
