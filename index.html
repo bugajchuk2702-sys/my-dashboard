@@ -1030,6 +1030,38 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 :root[data-style=canvas] .trkf .btn{height:34px;padding:0 14px;border-radius:8px;font-size:13px;font-weight:600}
 :root[data-style=canvas] .trkf .btn.ghost{background:#1e2126;border:1px solid #33373e;color:#f2f3f5}
 :root[data-style=canvas] body[data-tab=trk] .grid>.card.c12>.btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:360px;height:44px;margin-top:14px;border-radius:10px;font-size:14px}
+
+/* Канва: крупнее для удобного чтения */
+:root[data-style=canvas] body,:root[data-style=canvas] body[data-tab]{font-size:17px}
+:root[data-style=canvas] h1,:root[data-style=canvas] #hello{font-size:30px}
+:root[data-style=canvas] .trkgrid{grid-template-columns:repeat(auto-fill,minmax(min(460px,100%),1fr));gap:16px}
+:root[data-style=canvas] .trk{padding:18px}
+:root[data-style=canvas] .trk .hico{width:44px;height:44px;border-radius:10px}
+:root[data-style=canvas] .trk .grow b{font-size:19px}
+:root[data-style=canvas] .trk .grow small{font-size:15px}
+:root[data-style=canvas] .trkp{font-size:22px!important}
+:root[data-style=canvas] .trk .bar{height:8px}
+:root[data-style=canvas] .trkf{gap:10px;margin-top:14px}
+:root[data-style=canvas] .trkf input{height:44px;font-size:17px}
+:root[data-style=canvas] .trkf .btn{height:44px;padding:0 18px;font-size:16px}
+:root[data-style=canvas] body[data-tab=trk] .grid>.card.c12>h3,:root[data-style=canvas] .cvsec{font-size:18px}
+:root[data-style=canvas] body[data-tab=trk] .grid>.card.c12>h3 small,:root[data-style=canvas] .cvsec small{font-size:14px}
+:root[data-style=canvas] body[data-tab=trk] .grid>.card.c12>.btn,.cvaddb{height:52px;font-size:17px;max-width:420px}
+@media (max-width:600px){:root[data-style=canvas] body[data-tab=trk] .grid>.card.c12>.btn,.cvaddb{max-width:none}}
+.cvh{padding:18px;gap:14px}
+.cvt b{font-size:19px}.cvt small{font-size:15px}
+.cvdot{width:12px;height:12px;margin-top:7px}
+.cvi{width:40px;height:40px}.cvi svg{width:20px;height:20px}
+.cvr{width:54px;height:54px}.cvn{font-size:16px}.cvn b{font-size:19px}
+.cvm{width:42px;height:42px;font-size:22px}
+.cvok{height:42px;padding:0 18px;font-size:16px}.cvok svg{width:18px;height:18px}
+.cvw{font-size:14px}.cvc{max-height:42px}
+.cvd small{font-size:14px}.cvd b{font-size:19px}.cvd{padding:8px 0 9px}
+.cvprog{font-size:16px}.cvprog em{font-size:15px}.cvbar{height:8px}
+.cvn2{font-size:26px;width:34px;height:44px}
+.cvw0{grid-template-columns:repeat(auto-fill,minmax(460px,1fr))}
+@media (max-width:900px){.cvw0{display:flex}}
+@media (max-width:600px){:root[data-style=canvas] .trkf .btn.ghost{flex:1 1 0;padding:0 6px;font-size:15px;white-space:nowrap}:root[data-style=canvas] .trkf input{flex:1 1 45%!important}:root[data-style=canvas] .trkf>.btn:not(.ghost){flex:1 1 40%}}
 </style>
 </head>
 <body data-tab="personal">
