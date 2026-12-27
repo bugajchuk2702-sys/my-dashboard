@@ -1252,7 +1252,7 @@ const mk=o=>Object.assign(seed(),norm(o));
 let S;
 try{const r=localStorage.getItem(KEY);S=r?mk(JSON.parse(r)):seed()}catch(e){S=seed()}
 if(S.theme!=='dark')S.theme='light';
-S.tab='today';
+S.tab='goals';
 /* ---------- сохранение: устройство + облако (приватный репозиторий GitHub) ---------- */
 const GKEY='my-dashboard-gh',GPATH='dashboard-data.json',GAPI=window.GH_API||'https://api.github.com';
 let gh=null;try{gh=JSON.parse(localStorage.getItem(GKEY)||'null')}catch(e){}
