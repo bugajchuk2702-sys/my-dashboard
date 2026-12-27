@@ -1236,7 +1236,7 @@ function seed(){
   };
 }
 const KEEP=['font','tasks','w12','fin','ttm','per','tab','theme','style','name','goalPct','reward','habits','trk','_t'];
-const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','fin','w12','tk','goals'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{}}));return r};
+const norm=o=>{const r={};KEEP.forEach(k=>{if(o&&o[k]!==undefined)r[k]=o[k]});if(r.tab==='week'||r.tab==='month'){r.per=r.tab;r.tab='period'}if(r.per!=='month')r.per='week';if(!['today','period','stats','habits','trk','fin','w12','tk','goals'].includes(r.tab))r.tab='today';if(r.trk)r.trk=r.trk.map(t=>({...t,total:+t.total||1,cur:Math.max(0,+t.cur||0)}));if(r.habits)r.habits=r.habits.map(h=>({...h,days:h.days||{},skip:h.skip||{},...(!h.cf&&h.color==='#e5484d'&&/^вода/i.test(h.name||'')?{color:'#6366f1',cf:1}:{})}));return r};
 const mk=o=>Object.assign(seed(),norm(o));
 let S;
 try{const r=localStorage.getItem(KEY);S=r?mk(JSON.parse(r)):seed()}catch(e){S=seed()}
