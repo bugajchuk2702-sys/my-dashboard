@@ -1432,7 +1432,7 @@ const todayCanvas=()=>{
       <button class="cvok ${done?'on':''}" data-a="ht" data-id="${h.id}" data-v="${k}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${done?'Выполнено':'Выполнить'}</button></div>
       <div class="cvw">${cells}</div><div class="cvw b">${boxes}</div></div>`};
   return `<div class="cvw0">
-  ${due.length?`<div class="cvsec">Цель на день<small>норма за день</small></div>${due.map(card).join('')}`:`<p class="empty">${S.habits.length?'На этот день привычек нет':'Привычек пока нет. Добавь первую.'}</p>`}
+  ${due.length?`${due.map(card).join('')}`:`<p class="empty">${S.habits.length?'На этот день привычек нет':'Привычек пока нет. Добавь первую.'}</p>`}
   ${rest.length?`<div class="cvsec">Сегодня отдых<small>по расписанию</small></div>${rest.map(card).join('')}`:''}
   ${showAddH?`<div class="cvadd">${addHabitForm()}<button class="btn ghost sm" data-a="tab" data-v="habits" style="margin-top:10px">Изменить привычки</button></div>`:`<button class="cvaddb" data-a="showadd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить привычку</button>`}
   </div>`};
