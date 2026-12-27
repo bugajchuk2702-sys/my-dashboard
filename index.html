@@ -1004,10 +1004,10 @@ button.hzd{cursor:pointer}.hzd.on{background:color-mix(in srgb,#22c55e 16%,trans
 .hzk{flex:none;width:28px;height:28px;border:2px solid var(--tx2);border-radius:9px;display:flex;align-items:center;justify-content:center}.hzd.on .hzk{background:#16a34a;border-color:#16a34a}
 .hzk svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .hzt{flex:1;min-width:0;font-weight:600;line-height:1.35}.hzt small{display:block;font-size:14px;font-weight:500;color:var(--tx2)}
-.hzc{display:flex;align-items:center;gap:8px}.hzc b{min-width:24px;text-align:center;font-size:18px}.hzc button{width:42px;height:42px;border:0;border-radius:11px;background:var(--fill);color:var(--tx);font:inherit;font-size:22px;cursor:pointer}.hzc button:disabled{opacity:.3}
+.hzc{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:10px}.hzc b{min-width:24px;text-align:center;font-size:18px}.hzc button{width:42px;height:42px;border:0;border-radius:11px;background:var(--fill);color:var(--tx);font:inherit;font-size:22px;cursor:pointer}.hzc button:disabled{opacity:.3}
 .hzi{padding:13px 0;border-top:1px solid var(--stroke)}.hzg h2+.hzi{border-top:0;padding-top:0}
 .hzl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:16px;font-weight:600}.hzl b{white-space:nowrap;font-size:18px}.hzl small{font-size:14px;font-weight:500;color:var(--tx2)}
-.hzb{height:10px;border-radius:6px;background:var(--fill);margin-top:9px;overflow:hidden}.hzb i{display:block;height:100%;border-radius:6px;background:#f98a1c}
+.hzb{height:10px;border-radius:6px;background:var(--fill);margin-top:9px;overflow:hidden}.hzb i{display:block;height:100%;border-radius:6px;background:var(--c)}
 .hzi.ok .hzb i{background:#22c55e}.hzi.bad .hzb{background:color-mix(in srgb,#ef4444 28%,transparent)}.hzi.bad .hzb i{background:#ef4444}
 .hzi.ok .hzl b::after{content:' ✓';color:#22c55e}.hzi.bad .hzl b::after{content:' ✕';color:#ef4444}
 .hzx{margin-top:10px}.hzx summary{cursor:pointer;font-size:15px;font-weight:600;color:#f98a1c;padding:6px 0}.hzx label{display:block;margin-top:8px;font-size:15px;font-weight:600}.hzx textarea{width:100%;box-sizing:border-box;margin-top:5px;font:inherit;font-size:16px;font-weight:400}
@@ -1689,7 +1689,7 @@ const A={
   hzper:d=>{hzP=d.v;hzD=null;return 'skip-save'},
   hznav:d=>{const n=hzShift(hzP,hzCur(),+d.v);if(+d.v>0&&hzP==='d'&&n>today())return 'skip-save';hzD=n;return 'skip-save'},
   hztg:d=>{const t=GO.track.find(x=>x.id===d.id),k=hzCur();if(!t||k>today())return 'skip-save';hzSet(t,k,hzGet(t,k)?0:1)},
-  hzadd:d=>{const t=GO.track.find(x=>x.id===d.id),k=hzCur();if(!t||k>today())return 'skip-save';hzSet(t,k,Math.max(0,hzGet(t,k)+ +d.v))},
+  hzadd:d=>{const t=GO.track.find(x=>x.id===d.id);if(!t)return 'skip-save';hzBump(t,hzRange(hzP,hzCur()),+d.v)},
   tab:d=>{if(d.v==='goals')hzP='plan',hzD=null;S.tab=d.v;anim=true;window.scrollTo({top:0,behavior:'smooth'});return 'skip-save'},
   hmonth:d=>{habMonth=d.v;return 'skip-save'},
   nfreq:d=>{newFreq=d.v;return 'skip-save'},
@@ -1932,7 +1932,7 @@ const HZT=[['plan','План'],['d','День'],['w','Неделя'],['m','Ме�
 const HZM=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const hzO=()=>{const z=S.hz=S.hz||{};z.d=z.d||{};z.r=z.r||{};z.m=z.m||{};return z};
 const hzSt=()=>(GO&&GO.start)||'2027-01-15';
-const hzCur=()=>hzD||(hzP!=='d'&&today()<hzSt()?hzSt():today());
+const hzCur=()=>hzD||((hzP==='h'||hzP==='y')&&today()<hzSt()?hzSt():today());
 const hzHab=t=>t.habit?S.habits.find(h=>h.name.trim().toLowerCase()===t.habit.toLowerCase()):null;
 const hzGet=(t,k)=>{const h=hzHab(t);return h?(h.days[k]?1:0):(((S.hz||{}).d||{})[k]||{})[t.id]||0};
 const hzSet=(t,k,v)=>{const h=hzHab(t);if(h){if(v){h.days[k]=1;if(h.skip)delete h.skip[k];if(h.off)delete h.off[k]}else delete h.days[k];return}const d=hzO().d,x=d[k]=d[k]||{};if(v)x[t.id]=v;else delete x[t.id];if(!Object.keys(x).length)delete d[k]};
@@ -1948,20 +1948,18 @@ const hzShift=(p,k,n)=>{const R=hzRange(p,k),d=kdate(R.a);if(p==='d')return iso(
 const hzDays=(a,b)=>{const o=[];for(let d=kdate(a);iso(d)<=b;d=addDays(d,1))o.push(iso(d));return o};
 /* до старта ничего не считается; если весь период до старта, это пробный период с полным планом */
 const hzFrom=R=>R.b<hzSt()?R.a:(R.a<hzSt()?hzSt():R.a);
-const hzPlan=(t,p,R)=>{const a=hzFrom(R),L=hzDays(a,R.b),k=t.k||1;
-  if(t.per==='d')return L.filter(x=>!t.wd||![0,6].includes(kdate(x).getDay())).length;
-  const months=[...new Set(L.map(x=>x.slice(0,7)))];
-  if(t.per==='m')return p==='w'||p==='d'?0:k*months.length;
-  if(p==='d')return 0;
-  if(p==='w')return L.length===7?k:Math.max(1,Math.round(k*L.length/7));
-  return months.reduce((n,m)=>{const c=L.filter(x=>x.startsWith(m)).length,full=new Date(+m.slice(0,4),+m.slice(5),0).getDate();return n+(c===full?k*4:Math.max(1,Math.round(k*c/7)))},0)};
+/* цифры берутся прямо из строки «Плана»; больше дней, чем в месяце, требовать нельзя */
+const hzPlan=(t,p,R)=>{const n=(t.p||{})[p]||0;return t.per==='d'&&n?Math.min(n,hzDays(R.a,R.b).length):n};
+/* отметка за неделю или месяц ложится на сегодня, а в прошедшем периоде на его последний день */
+const hzBump=(t,R,n)=>{const td=today();if(R.a>td)return;if(n>0){const k=R.b<td?R.b:td;hzSet(t,k,hzGet(t,k)+1);return}
+  const L=hzDays(hzFrom(R),R.b).filter(x=>hzGet(t,x)>0);if(L.length){const k=L[L.length-1];hzSet(t,k,hzGet(t,k)-1)}};
 const hzFact=(t,R)=>hzDays(hzFrom(R),R.b).reduce((n,x)=>n+hzGet(t,x),0);
 /* последний замер не позже конца периода */
 const hzMeas=(m,R)=>{const M=(S.hz||{}).m||{},ks=Object.keys(M).filter(k=>k<=R.b.slice(0,7)&&M[k][m.id]!=null&&M[k][m.id]!=='').sort();return ks.length?{k:ks[ks.length-1],v:M[ks[ks.length-1]][m.id]}:null};
 const hzHit=(m,v,t)=>m.low?v<=t:v>=t;
-const HZQ={d:['Что я сделал сегодня?','Отметь сделанное. Неделя, месяц и квартал посчитаются сами.'],
- w:['Выполнил ли я план недели?','Смотри в воскресенье. Где красное, ответь: почему не вышло и что меняю.'],
- m:['Выполнил ли я план месяца?','Смотри в последний день. Разбери красное и запиши замеры внизу.'],
+const HZQ={d:['Что я сделал сегодня?','Отметь сделанное за день.'],
+ w:['Выполнил ли я план недели?','Сделал — нажми «+». В воскресенье посмотри: где красное, ответь, почему не вышло и что меняю.'],
+ m:['Выполнил ли я план месяца?','Складывается из недель сам. В последний день разбери красное и запиши замеры.'],
  q:['Двигаюсь ли я к цели на полгода?','Смотри в конце квартала: сколько сделано и как меняются замеры.'],
  h:['Дошёл ли я до цели на полгода?','Если нет: почему и что меняю. При необходимости поменяй сам план.'],
  y:['Дошёл ли я до цели года?','Что сработало, закрепи. Что нет, учти в плане на следующий год.']};
@@ -1969,20 +1967,16 @@ const hzFix=(R,id)=>{const x=((S.hz||{}).r||{})[R.key+'|'+id]||{};return `<detai
 const hzPrev=(p,R,id)=>{const P=hzRange(p,hzShift(p,R.a,-1)),x=((S.hz||{}).r||{})[P.key+'|'+id];return x&&x.c?`<div class="hzp">В прошлый раз решил: <b>${esc(x.c)}</b>. Сработало?</div>`:''};
 const hzRow=(name,val,plan,pct,st,extra,w='из')=>`<div class="hzi ${st}"><div class="hzl"><span>${name}</span><b>${val}<small> ${w} ${plan}</small></b></div><div class="hzb"><i style="width:${clamp(pct,0,100)}%"></i></div>${extra||''}</div>`;
 function hzView(){
-  const p=hzP,k=hzCur(),R=hzRange(p,k),td=today(),done=R.b>=hzSt()&&(td>R.b||(td===R.b&&new Date().getHours()>=18)),fut=R.a>td,T=GO.track,num1=n=>String(n).replace('.',',');
-  const note=R.b<hzSt()?`<p class="hzn">Старт ${finDay(hzSt())}. Сейчас можно попробовать, в план это не пойдёт.</p>`:R.a<hzSt()&&p!=='y'&&p!=='h'?`<p class="hzn">Считается с ${finDay(hzSt())}, поэтому план меньше обычного.</p>`:'';
+  const p=hzP,k=hzCur(),R=hzRange(p,k),td=today(),done=R.a>=hzSt()&&(td>R.b||(td===R.b&&new Date().getHours()>=18)),fut=R.a>td,T=GO.track,num1=n=>String(n).replace('.',',');
+  const note=R.b<hzSt()?`<p class="hzn">Старт ${finDay(hzSt())}. Сейчас можно попробовать, в план это не пойдёт.</p>`:R.a<hzSt()&&p!=='y'&&p!=='h'?`<p class="hzn">Старт ${finDay(hzSt())}, период неполный, поэтому красного здесь не будет.</p>`:'';
   const top=`<section class="card hzh"><div class="hzv"><button class="btn ghost" data-a="hznav" data-v="-1" aria-label="Назад">‹</button><b>${R.t}</b><button class="btn ghost" data-a="hznav" data-v="1" aria-label="Вперёд" ${R.b>=td&&p==='d'?'disabled style="opacity:.3"':''}>›</button></div><h2>${HZQ[p][0]}</h2><p>${HZQ[p][1]}</p>${note}</section>`;
   const st=ok=>ok?'ok':done?'bad':'';
   const body=GO.goals.map((g,gi)=>{let h='';
     if(p==='d'){
-      const W=hzRange('w',k),M=hzRange('m',k);
-      h=T.filter(t=>t.g===gi&&(!t.wd||![0,6].includes(kdate(k).getDay()))&&(t.per!=='m'||k>=iso(addDays(kdate(M.b),-6)))).map(t=>{const v=hzGet(t,k),X=t.per==='m'?M:W,sub=t.per==='d'?'':`${t.per==='m'?'за месяц':'за неделю'} ${hzFact(t,X)} из ${hzPlan(t,t.per,X)}`;
-        const c=t.num?`<div class="hzc"><button data-a="hzadd" data-id="${t.id}" data-v="-1" aria-label="Минус" ${v?'':'disabled'}>−</button><b>${v}</b><button data-a="hzadd" data-id="${t.id}" data-v="1" aria-label="Плюс">+</button></div>`:'';
-        const inner=`<span class="hzk">${v?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</span><span class="hzt">${esc(t.n)}${sub?`<small>${sub}</small>`:''}</span>`;
-        return t.num?`<div class="hzd ${v?'on':''}">${inner}${c}</div>`:`<button class="hzd ${v?'on':''}" data-a="hztg" data-id="${t.id}" aria-pressed="${!!v}">${inner}</button>`}).join('');
+      h=T.filter(t=>t.g===gi&&t.per==='d'&&(!t.wd||![0,6].includes(kdate(k).getDay()))).map(t=>{const v=hzGet(t,k);return `<button class="hzd ${v?'on':''}" data-a="hztg" data-id="${t.id}" aria-pressed="${!!v}"><span class="hzk">${v?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</span><span class="hzt">${esc(t.n)}</span></button>`}).join('');
     }else{
       const ms=GO.meas.filter(m=>m.g===gi);
-      if(p!=='h'&&p!=='y')h=T.filter(t=>t.g===gi).map(t=>{const pl=hzPlan(t,p,R);if(!pl)return '';const f=hzFact(t,R),ok=f>=pl;return hzRow(esc(t.s||t.n),f,pl,f/pl*100,st(ok),(hzPrev(p,R,t.id))+(!ok&&done?hzFix(R,t.id):''))}).join('');
+      if(p!=='h'&&p!=='y')h=T.filter(t=>t.g===gi).map(t=>{const pl=hzPlan(t,p,R);if(!pl)return '';const f=hzFact(t,R),ok=f>=pl;return hzRow(esc(t.s||t.n),f,pl,f/pl*100,st(ok),(t.per===p&&!fut?`<div class="hzc"><button data-a="hzadd" data-id="${t.id}" data-v="-1" aria-label="Минус" ${f?'':'disabled'}>−</button><button data-a="hzadd" data-id="${t.id}" data-v="1" aria-label="Плюс">+</button></div>`:'')+hzPrev(p,R,t.id)+(!ok&&done?hzFix(R,t.id):''))}).join('');
       if(p==='m'){const mk=R.a.slice(0,7),V=(((S.hz||{}).m||{})[mk])||{};h+=`<div class="hzs">Замеры в конце месяца</div>`+ms.map(m=>m.yn?`<label class="hzm"><span>${esc(m.n)}</span><select data-hzm="${mk}|${m.id}"><option value="">Нет</option><option value="1" ${V[m.id]?'selected':''}>Да</option></select></label>`:`<label class="hzm"><span>${esc(m.n)}${m.u?', '+m.u:''}</span><input type="number" inputmode="decimal" step="any" min="0" data-hzm="${mk}|${m.id}" value="${V[m.id]!=null?V[m.id]:''}" placeholder="—"></label>`).join('')}
       if(p==='q'||p==='h'||p==='y'){const key=p==='y'||(p==='h'&&R.key.endsWith('-2'))||(p==='q'&&+R.a.slice(5,7)>6)?'y':'h',L=ms.filter(m=>m[key]!=null);
         if(p==='q'&&L.length)h+=`<div class="hzs">${key==='h'?'Цель на конец июня':'Цель на конец года'}</div>`;
