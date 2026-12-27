@@ -69,7 +69,8 @@ h1{margin:2px 0 0;font-size:clamp(30px,5vw,44px);font-weight:700;letter-spacing:
 .icon-btn:hover{background:var(--glass-hi)}
 
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.fin3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}.fcol{display:flex;flex-direction:column;gap:16px;min-width:0}.fin3 .card{grid-column:auto}@media (max-width:1100px){.fin3{grid-template-columns:repeat(2,minmax(0,1fr))}.fcol{display:contents}}@media (max-width:640px){.fin3{grid-template-columns:minmax(0,1fr);gap:12px}}
+.fin3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}.fcat .finch{flex-direction:column;align-items:stretch;gap:14px}.fcat .dnt{align-self:center}.fcat .finleg{flex:none}.fcat .finleg div{white-space:nowrap}.fcat .finleg b{padding-left:12px}.fcat .lbl{margin-top:16px!important}.fcat .lbl:first-of-type{margin-top:4px!important}
+.fcol{display:flex;flex-direction:column;gap:16px;min-width:0}.fin3 .card{grid-column:auto}@media (max-width:1100px){.fin3{grid-template-columns:repeat(2,minmax(0,1fr))}.fcol{display:contents}}@media (max-width:640px){.fin3{grid-template-columns:minmax(0,1fr);gap:12px}}
 .c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
 @media (max-width:1000px){.c3{grid-column:span 6}.c4,.c5{grid-column:span 6}.c7,.c8{grid-column:span 12}}
 @media (max-width:640px){.hero .big{font-size:30px}.hero{gap:10px}.stats{gap:16px}.ring{transform:scale(.85);transform-origin:right center}.grid{gap:12px}.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 12}.c3.half{grid-column:span 6}}
@@ -1870,7 +1871,7 @@ views.fin=function(){
     <form class="hadd" data-f="addTx"><div class="row2" style="width:100%"><input type="number" name="amt" min="0" step="any" inputmode="decimal" placeholder="Сумма, $" required style="flex:1 1 auto;min-width:0"><select name="cat">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div>
       <div class="row2" style="width:100%"><input name="note" placeholder="Заметка (необязательно)" maxlength="60" autocomplete="off" style="flex:1 1 auto;min-width:0"><input type="date" name="date" value="${dd}" required></div><button class="btn">${finType==='inc'?'Добавить доход':'Добавить расход'}</button></form></section>
 </div><div class="fcol">
-  ${ce.length||ci.length||sav?`<section class="card c4"><h3>По категориям<small>${finMN(finM)}</small></h3>
+  ${ce.length||ci.length||sav?`<section class="card c4 fcat"><h3>По категориям<small>${finMN(finM)}</small></h3>
     ${ce.length?`<div class="lbl" style="margin:4px 0 6px">Расходы</div><div class="finch">${donut(ce.map(([k,v,c])=>({v,c})),150,finMoney(exp),'расходы')}<div class="finleg">${leg(ce,tot)}</div></div>`:''}
     ${ci.length?`<div class="lbl" style="margin:10px 0 6px">Доходы</div><div class="finch">${donut(ci.map(([k,v,c])=>({v,c})),150,finMoney(inc),'доходы')}<div class="finleg">${leg(ci,inc||1)}</div></div>`:''}${sav?`<div class="lbl" style="margin:10px 0 6px">Накопления</div>${sav}`:''}</section>`:''}
   <section class="card c4"><h3>Операции<small>${mt.length?mt.length+' за месяц':''}</small></h3>${op||'<p class="empty">В этом месяце пока нет операций. Доходы и траты можно добавлять в течение месяца, итоги посчитаются сами.</p>'}</section>
