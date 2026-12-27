@@ -1063,6 +1063,7 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 @media (max-width:900px){.cvw0{display:flex}}
 @media (max-width:600px){:root[data-style=canvas] .trkf .btn.ghost{flex:1 1 0;padding:0 6px;font-size:15px;white-space:nowrap}:root[data-style=canvas] .trkf input{flex:1 1 45%!important}:root[data-style=canvas] .trkf>.btn:not(.ghost){flex:1 1 40%}}
 .cvc.miss{border-color:#6b2d2d;background:rgba(239,68,68,.08)}.cvc.miss svg{stroke:#ef4444;stroke-width:2.6}
+.cvc.sk{border-color:#4b5563;background:#262a31}.cvc.sk svg{stroke:#9aa0aa;stroke-width:2.6}.cvhint{font-size:14px;color:#8b919c;margin-top:-6px}
 </style>
 </head>
 <body data-tab="personal">
@@ -1406,9 +1407,9 @@ const todayCanvas=()=>{
   const dayCell=d=>{const n=S.habits.filter(h=>isDue(h,d)||h.days[d]).length,m=S.habits.filter(h=>h.days[d]).length;return `<button class="cvd ${d===k?'on':''}" data-a="dset" data-v="${d}"><small>${wdn(d)}</small><b>${+d.slice(8)}</b><i class="${n&&m===n?'ok':''}"></i></button>`};
   const week7=[...Array(7).keys()].map(i=>iso(addDays(end,i-6)));
   const card=({h,due:d})=>{
-    const done=!!h.days[k],col=hcol(h),r=15,c=2*Math.PI*r,miss=x=>x<t&&x>=START_KEY&&!h.days[x]&&isDue(h,x);
+    const done=!!h.days[k],col=hcol(h),r=15,c=2*Math.PI*r,sk=x=>!!(h.skip&&h.skip[x]),miss=x=>x<t&&x>=START_KEY&&!h.days[x]&&!sk(x)&&isDue(h,x);
     const cells=week7.map(x=>`<span class="cvwl">${wdn(x)}</span>`).join(''),
-      boxes=week7.map(x=>`<button class="cvc ${h.days[x]?'on':''} ${miss(x)?'miss':''} ${x===k?'sel':''}" ${x<START_KEY?'disabled':''} data-a="ht" data-id="${h.id}" data-v="${x}" aria-label="${x}">${h.days[x]?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':miss(x)?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>':''}</button>`).join('');
+      boxes=week7.map(x=>`<button class="cvc ${h.days[x]?'on':''} ${sk(x)?'sk':''} ${miss(x)?'miss':''} ${x===k?'sel':''}" ${x<START_KEY?'disabled':''} data-a="hd" data-id="${h.id}" data-v="${x}" aria-label="${x}">${h.days[x]?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':sk(x)?'<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>':miss(x)?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>':''}</button>`).join('');
     return `<div class="cvh ${d?'':'rest'}" style="--hc:${col}">
       <div class="cvhh"><i class="cvdot"></i><div class="cvt"><b>${esc(h.name)}</b><small>${d?streakLabel(h)+' · '+freqLabel(h):'сегодня отдых'}</small></div><button class="cvi" data-a="tab" data-v="habits" aria-label="Изменить"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button></div>
       <div class="cvhr"><svg class="cvr" viewBox="0 0 40 40"><circle cx="20" cy="20" r="${r}" /><circle class="p" cx="20" cy="20" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${done?0:c}" transform="rotate(-90 20 20)"/></svg><span class="cvn"><b>${done?1:0}</b> / 1 ×</span>
@@ -1419,7 +1420,7 @@ const todayCanvas=()=>{
   ${showAddH?`<div class="cvadd">${addHabitForm()}<button class="btn ghost sm" data-a="tab" data-v="habits" style="margin-top:10px">Изменить привычки</button></div>`:`<button class="cvaddb" data-a="showadd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить привычку</button>`}
   <div class="cvstrip"><button class="cvn2" data-a="dday" data-v="-1" ${k<=START_KEY?'disabled':''} aria-label="Назад">‹</button><div class="cvds">${strip.map(dayCell).join('')}</div><button class="cvn2" data-a="dday" data-v="1" ${isT?'disabled':''} aria-label="Вперёд">›</button></div>
   <div class="cvprog"><span>Выполнено ${dn} из ${due.length}</span><div class="cvbar"><i style="width:${pct}%"></i></div><em>${pct}%</em></div>
-  ${due.length?`<div class="cvsec">Цель на день<small>норма за день</small></div>${due.map(card).join('')}`:`<p class="empty">${S.habits.length?'На этот день привычек нет':'Привычек пока нет. Добавь первую.'}</p>`}
+  ${due.length?`<div class="cvsec">Цель на день<small>норма за день</small></div><div class="cvhint">Нажатие по дню: ✓ выполнено → тире пропуск (болел, уехал) → снять</div>${due.map(card).join('')}`:`<p class="empty">${S.habits.length?'На этот день привычек нет':'Привычек пока нет. Добавь первую.'}</p>`}
   ${rest.length?`<div class="cvsec">Сегодня отдых<small>по расписанию</small></div>${rest.map(card).join('')}`:''}
   </div>`};
 const views={
