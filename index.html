@@ -1435,7 +1435,7 @@ const todayCanvas=()=>{
       <div class="cvhh"><i class="cvdot"></i><div class="cvt"><b>${esc(h.name)}</b><small>${d?streakLabel(h)+' · '+freqLabel(h):'сегодня отдых'}</small></div><button class="cvi" data-a="tab" data-v="habits" aria-label="Изменить"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button></div>
       <div class="cvhr"><svg class="cvr" viewBox="0 0 40 40"><circle cx="20" cy="20" r="${r}" /><circle class="p" cx="20" cy="20" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${done?0:c}" transform="rotate(-90 20 20)"/></svg><span class="cvn"><b>${done?1:0}</b> / 1 ×</span>
       <button class="cvm" data-a="ht" data-id="${h.id}" data-v="${k}" ${done?'':'disabled'} aria-label="Минус">−</button><button class="cvm" data-a="ht" data-id="${h.id}" data-v="${k}" ${done?'disabled':''} aria-label="Плюс">+</button>
-      <button class="cvok ${done?'on':''}" data-a="ht" data-id="${h.id}" data-v="${k}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${done?'Выполнено':'Выполнить'}</button></div>
+      </div>
       <div class="cvw">${cells}</div><div class="cvw b">${boxes}</div></div>`};
   return `<div class="cvw0">
   ${showAddH?`<div class="cvadd">${addHabitForm()}<button class="btn ghost sm" data-a="tab" data-v="habits" style="margin-top:10px">Изменить привычки</button></div>`:''}
