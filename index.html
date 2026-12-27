@@ -1068,8 +1068,10 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 .cvtop{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:10px}
 @media (min-width:900px){#wk:has(.cvtop){display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 28px;align-items:center;margin-bottom:18px}#wk:has(.cvtop)>.persw{grid-area:1/1}.cvtop{display:contents}.cvtop .cvprog{grid-area:2/1;padding:0}.cvtop .cvstrip{grid-area:1/2/3/3;justify-self:end;width:100%;max-width:700px}}
 .hr .c.of,.wc.of{display:grid;place-items:center;background:rgba(150,155,165,.18);box-shadow:inset 0 0 0 1.5px rgba(150,155,165,.4)}.hr .c.of::after,.wc.of::after{content:"–";color:#9aa0aa;font-size:14px;font-weight:700;line-height:1}
-.cvhd{display:flex;align-items:center;align-self:start;gap:12px;flex-wrap:wrap}
-.cvaddt{display:inline-flex;align-items:center;gap:8px;padding:0 18px;height:47px;border:0;border-radius:11px;background:#3f73e4;color:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
+.cvhd{display:flex;align-items:stretch;align-self:start;gap:12px;flex-wrap:nowrap}
+.cvhd>.persw{margin:0}
+@media (max-width:600px){.cvhd{flex-wrap:wrap}}
+.cvaddt{display:inline-flex;align-items:center;gap:8px;padding:0 18px;height:auto;align-self:stretch;margin:0;border:0;border-radius:11px;background:#3f73e4;color:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
 .cvaddt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 @media (min-width:900px){#wk:has(.cvtop)>.cvhd{grid-area:1/1}}
 </style>
