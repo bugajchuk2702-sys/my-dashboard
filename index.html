@@ -1018,7 +1018,8 @@ button.hzd{cursor:pointer}.hzd.on{background:color-mix(in srgb,#22c55e 16%,trans
 .hgt table{width:100%;border-collapse:collapse;table-layout:fixed}
 .hgt th,.hgt td{padding:18px 22px;text-align:left;vertical-align:top;font-size:17px;line-height:1.45;border-top:1px solid var(--stroke)}
 .hgt td{border-left:1px solid var(--stroke);font-weight:500}
-.hgt thead th{border-top:0;background:#f98a1c;color:#1a0f05;font-size:21px;font-weight:700}
+.hgt thead th{border-top:0;padding:10px 8px}
+.hgt thead span{display:block;padding:13px 14px;border-radius:12px;background:#f98a1c;color:#1a0f05;font-size:21px;font-weight:700;line-height:1.25}
 .hgt tr>:first-child{width:170px}
 .hgt tbody th{color:var(--tx2);font-weight:600}
 .hgt td div+div,.hgr div div+div{margin-top:4px}
@@ -1994,7 +1995,7 @@ views.goals=function(){
 const hzTable=function(){
   if(!GO)return `<div class="card"><p class="empty" style="margin:0">${gh?'Загружаю цели из облака…':'Цели хранятся в облаке. Подключите его в настройках, и они появятся здесь.'}</p></div>`;
   const cell=c=>(c||[]).map(x=>`<div>${esc(x)}</div>`).join('');
-  return `<div class="hgt card"><table><thead><tr><th></th>${GO.goals.map(g=>`<th scope="col">${esc(g.name)}</th>`).join('')}</tr></thead><tbody>${GO.rows.map((r,i)=>`<tr class="r${i}"><th scope="row">${esc(r)}</th>${GO.goals.map(g=>`<td>${cell(g.cells[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  return `<div class="hgt card"><table><thead><tr><th></th>${GO.goals.map(g=>`<th scope="col"><span>${esc(g.name)}</span></th>`).join('')}</tr></thead><tbody>${GO.rows.map((r,i)=>`<tr class="r${i}"><th scope="row">${esc(r)}</th>${GO.goals.map(g=>`<td>${cell(g.cells[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   <div class="hgm">${GO.goals.map(g=>`<section class="card"><h2>${esc(g.name)}</h2>${GO.rows.map((r,i)=>`<div class="hgr r${i}"><b>${esc(r)}</b><div>${cell(g.cells[i])}</div></div>`).join('')}</section>`).join('')}</div>`;
 };
 views.fin=function(){
