@@ -1687,7 +1687,7 @@ const A={
   finvdel:d=>{if(finArm!==d.id){finArm=d.id;return 'skip-save'}finO().inv=finO().inv.filter(x=>x.id!==d.id);finArm=null},
   font:d=>{S.font=['inter','manrope'].includes(d.v)?d.v:'nunito'},
   hzper:d=>{hzP=d.v;hzD=null;return 'skip-save'},
-  hznav:d=>{const n=hzShift(hzP,hzCur(),+d.v);if(hzRange(hzP,n).b<hzSt())return 'skip-save';if(+d.v>0&&hzP==='d'&&n>today())return 'skip-save';hzD=n;return 'skip-save'},
+  hznav:d=>{const n=hzShift(hzP,hzCur(),+d.v);if(hzRange(hzP,n).b<hzSt()||hzRange(hzP,n).a>hzEn())return 'skip-save';if(+d.v>0&&hzP==='d'&&n>today())return 'skip-save';hzD=n;return 'skip-save'},
   hztg:d=>{const t=GO.track.find(x=>x.id===d.id),k=hzCur();if(!t||k>today())return 'skip-save';hzSet(t,k,hzGet(t,k)?0:1)},
   hzadd:d=>{const t=GO.track.find(x=>x.id===d.id);if(!t)return 'skip-save';hzBump(t,hzRange(hzP,hzCur()),+d.v)},
   tab:d=>{if(d.v==='goals')hzP='plan',hzD=null;S.tab=d.v;anim=true;window.scrollTo({top:0,behavior:'smooth'});return 'skip-save'},
@@ -1932,7 +1932,8 @@ const HZT=[['plan','План'],['d','День'],['w','Неделя'],['m','Ме�
 const HZM=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const hzO=()=>{const z=S.hz=S.hz||{};z.d=z.d||{};z.r=z.r||{};z.m=z.m||{};return z};
 const hzSt=()=>(GO&&GO.start)||'2027-01-15';
-const hzCur=()=>{const k=hzD||today();return k<hzSt()?hzSt():k};
+const hzEn=()=>(GO&&GO.end)||'2027-12-31';
+const hzCur=()=>{const k=hzD||today();return k<hzSt()?hzSt():k>hzEn()?hzEn():k};
 const hzHab=t=>t.habit?S.habits.find(h=>h.name.trim().toLowerCase()===t.habit.toLowerCase()):null;
 const hzGet=(t,k)=>{const h=hzHab(t);return h?(h.days[k]?1:0):(((S.hz||{}).d||{})[k]||{})[t.id]||0};
 const hzSet=(t,k,v)=>{const h=hzHab(t);if(h){if(v){h.days[k]=1;if(h.skip)delete h.skip[k];if(h.off)delete h.off[k]}else delete h.days[k];return}const d=hzO().d,x=d[k]=d[k]||{};if(v)x[t.id]=v;else delete x[t.id];if(!Object.keys(x).length)delete d[k]};
@@ -1970,11 +1971,11 @@ function hzView(){
   const p=hzP,k=hzCur(),R=hzRange(p,k),td=today(),done=R.a>=hzSt()&&(td>R.b||(td===R.b&&new Date().getHours()>=18)),fut=hzFrom(R)>td,T=GO.track,num1=n=>String(n).replace('.',',');
   const wait=td<hzSt(),first=hzRange(p,hzShift(p,R.a,-1)).b<hzSt();
   const note=wait?`<p class="hzn">Старт 15 января. Отмечать можно будет с этого дня.</p>`.replace('15 января',kdate(hzSt()).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})):R.a<hzSt()&&p!=='y'&&p!=='h'?`<p class="hzn">Старт ${finDay(hzSt())}, период неполный, поэтому красного здесь не будет.</p>`:'';
-  const top=`<section class="card hzh"><div class="hzv"><button class="btn ghost" data-a="hznav" data-v="-1" aria-label="Назад" ${first?'disabled style="opacity:.3"':''}>‹</button><b>${p==='w'&&R.a<hzSt()?finDay(hzSt())+' – '+finDay(R.b):R.t}</b><button class="btn ghost" data-a="hznav" data-v="1" aria-label="Вперёд" ${R.b>=td&&p==='d'?'disabled style="opacity:.3"':''}>›</button></div><h2>${HZQ[p][0]}</h2><p>${HZQ[p][1]}</p>${note}</section>`;
+  const top=`<section class="card hzh"><div class="hzv"><button class="btn ghost" data-a="hznav" data-v="-1" aria-label="Назад" ${first?'disabled style="opacity:.3"':''}>‹</button><b>${p==='w'&&R.a<hzSt()?finDay(hzSt())+' – '+finDay(R.b):R.t}</b><button class="btn ghost" data-a="hznav" data-v="1" aria-label="Вперёд" ${(R.b>=td&&p==='d')||hzRange(p,hzShift(p,R.a,1)).a>hzEn()?'disabled style="opacity:.3"':''}>›</button></div><h2>${HZQ[p][0]}</h2><p>${HZQ[p][1]}</p>${note}</section>`;
   const st=ok=>ok?'ok':done?'bad':'';
   const body=GO.goals.map((g,gi)=>{let h='';
     if(p==='d'){
-      h=T.filter(t=>t.g===gi&&t.per==='d'&&(!t.wd||![0,6].includes(kdate(k).getDay()))).map(t=>{const v=hzGet(t,k);return `<button class="hzd ${v?'on':''}" data-a="hztg" data-id="${t.id}" aria-pressed="${!!v}" ${fut?'disabled':''}><span class="hzk">${v?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</span><span class="hzt">${esc(t.n)}</span></button>`}).join('');
+      h=T.filter(t=>t.g===gi&&t.per==='d').map(t=>{const v=hzGet(t,k);return `<button class="hzd ${v?'on':''}" data-a="hztg" data-id="${t.id}" aria-pressed="${!!v}" ${fut?'disabled':''}><span class="hzk">${v?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</span><span class="hzt">${esc(t.n)}</span></button>`}).join('');
     }else{
       const ms=GO.meas.filter(m=>m.g===gi);
       if(p!=='h'&&p!=='y')h=T.filter(t=>t.g===gi).map(t=>{const pl=hzPlan(t,p,R);if(!pl)return '';const f=hzFact(t,R),ok=f>=pl;return hzRow(esc(t.s||t.n),f,pl,f/pl*100,st(ok),(t.per===p&&!fut?`<div class="hzc"><button data-a="hzadd" data-id="${t.id}" data-v="-1" aria-label="Минус" ${f?'':'disabled'}>−</button><button data-a="hzadd" data-id="${t.id}" data-v="1" aria-label="Плюс">+</button></div>`:'')+hzPrev(p,R,t.id)+(!ok&&done?hzFix(R,t.id):''))}).join('');
