@@ -1014,6 +1014,17 @@ button.hzd{cursor:pointer}button.hzd:disabled{cursor:default}.hzd.on{background:
 .hzp{margin-top:10px;font-size:15px;line-height:1.4;color:var(--tx2)}.hzp b{color:var(--tx)}
 .hzs{margin-top:14px;padding-top:14px;border-top:1px solid var(--stroke);font-size:15px;font-weight:700;color:var(--tx2)}
 .hzm{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-size:16px;font-weight:600}.hzm input,.hzm select{width:112px;flex:none;font-size:16px}
+.hzS{overflow-x:auto;padding:0 0 12px!important}
+.hzS table{border-collapse:separate;border-spacing:0}
+.hzS th,.hzS td{padding:6px;text-align:center;font-size:15px;white-space:nowrap}
+.hzS thead th{padding:16px 6px 8px;font-weight:600;color:var(--tx)}
+.hzS tr>:first-child{position:sticky;left:0;z-index:1;width:250px;min-width:250px;padding-left:22px;text-align:left;background:var(--hzbg);font-size:16px;font-weight:600;white-space:normal;line-height:1.3}
+:root{--hzbg:#fff}:root[data-theme=dark]{--hzbg:#15181c}
+.hzS th.g{padding-top:16px;font-size:19px;font-weight:700;color:color-mix(in srgb,var(--c) 68%,var(--hcx))}
+.hzS small{font-size:14px;font-weight:500;color:var(--tx2)}
+.hzS td b{display:block;min-width:62px;padding:10px 0;border-radius:10px;background:var(--fill);font-size:18px;font-weight:700;color:var(--tx)}
+.hzS td b.ok{background:#15803d;color:#fff}.hzS td b.bad{background:#b91c1c;color:#fff}
+@media (max-width:600px){.hzS tr>:first-child{width:132px;min-width:132px;padding-left:14px;font-size:15px}.hzS td b{min-width:54px}}
 @media (max-width:1099px){.hzw{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.hzT{gap:6px}.hzT button{flex:1 1 22%;padding:10px 6px;font-size:14.5px}.hzh h2{font-size:21px}}
 .hgt table{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -1928,7 +1939,7 @@ const byCat=(a)=>{const m={};a.forEach(x=>{const k=finLab(x).toLowerCase(),r=m[k
 const invC=(x,f)=>PICK[f.inv.indexOf(x)%PICK.length];
 /* ---------- Цели: план → день, неделя, месяц, квартал, полгода, год ---------- */
 let hzP='plan',hzD=null;
-const HZT=[['plan','План'],['d','День'],['w','Неделя'],['m','Месяц'],['q','Квартал'],['h','Полгода'],['y','Год']];
+const HZT=[['plan','План'],['d','День'],['w','Неделя'],['m','Месяц'],['q','Квартал'],['h','Полгода'],['y','Год'],['st','Статистика']];
 const HZM=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const hzO=()=>{const z=S.hz=S.hz||{};z.d=z.d||{};z.r=z.r||{};z.m=z.m||{};return z};
 const hzSt=()=>(GO&&GO.start)||'2027-01-15';
@@ -1990,10 +2001,19 @@ function hzView(){
     return `<section class="card hzg" style="--c:${HZC[gi%3]}"><h2>${esc(g.name)}</h2>${h}</section>`}).join('');
   return top+`<div class="hzw">${body}</div>`;
 }
+/* Статистика: действия из «Недели» по неделям */
+function hzStat(){
+  const td=today();
+  if(td<hzSt())return `<section class="card"><p class="empty" style="margin:0">Таблица начнёт заполняться с ${kdate(hzSt()).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}.</p></section>`;
+  const W=[],last=td>hzEn()?hzEn():td;for(let R=hzRange('w',hzSt());R.a<=last;R=hzRange('w',iso(addDays(kdate(R.a),7))))W.push(R);
+  const eve=new Date().getHours()>=18;
+  setTimeout(()=>{const e=document.querySelector('.hzS');if(e)e.scrollLeft=e.scrollWidth},0);
+  return `<section class="card hzS"><table><thead><tr><th></th>${W.map(R=>`<th scope="col">${finDay(hzFrom(R))}</th>`).join('')}</tr></thead>${GO.goals.map((g,gi)=>`<tbody style="--c:${HZC[gi%3]}"><tr><th class="g" scope="rowgroup"><span>${esc(g.name)}</span></th><td colspan="${W.length}"></td></tr>${GO.track.filter(t=>t.g===gi&&(t.p||{}).w).map(t=>`<tr><th scope="row"><span>${esc(t.s||t.n)} <small>(${t.p.w})</small></span></th>${W.map(R=>{const f=hzFact(t,R),ok=f>=t.p.w,bad=!ok&&R.a>=hzSt()&&(td>R.b||(td===R.b&&eve));return `<td><b class="${ok?'ok':bad?'bad':''}">${f}</b></td>`}).join('')}</tr>`).join('')}</tbody>`).join('')}</table></section>`;
+}
 views.goals=function(){
   if(!GO)return hzTable();
   const tabs=GO.track&&GO.meas?`<div class="hzT">${HZT.map(([v,n])=>`<button class="${hzP===v?'on':''}" data-a="hzper" data-v="${v}" aria-pressed="${hzP===v}">${n}</button>`).join('')}</div>`:'';
-  return tabs+(!tabs||hzP==='plan'?hzTable():hzView());
+  return tabs+(!tabs||hzP==='plan'?hzTable():hzP==='st'?hzStat():hzView());
 };
 const HZC=['#22c55e','#2fb1c9','#f98a1c'];
 const hzTable=function(){
