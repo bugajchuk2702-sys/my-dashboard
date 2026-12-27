@@ -987,25 +987,24 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 :root[data-style=canvas] h1,:root[data-style=canvas] #hello{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .cvw0{display:flex;flex-direction:column;gap:12px}
 .tka.w12pm,.tka.w12pm .tki{display:flex!important}.tka.w12pm .tki{width:42px;height:42px;font-size:22px;color:var(--tx)}
-/* Сетка целей */
+/* Цели */
 @media (max-width:600px){nav.tabs button{padding-left:0!important;padding-right:0!important}:root[data-style=apple] nav.tabs button{font-size:9.5px}}
-.mgf{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px}
-.mgf .mgc.a{position:relative}
-.mga{position:absolute;fill:none;stroke:#f98a1c;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transform:translate(-50%,-50%) rotate(var(--r));pointer-events:none}
-.mga.p1{left:50%;top:-22px;--r:-90deg}.mga.p6{left:50%;top:calc(100% + 22px);--r:90deg}
-.mga.p3{top:50%;left:-22px;--r:180deg}.mga.p4{top:50%;left:calc(100% + 22px);--r:0deg}
-.mga.p0{left:-22px;top:-22px;--r:-135deg}.mga.p2{left:calc(100% + 22px);top:-22px;--r:-45deg}
-.mga.p5{left:-22px;top:calc(100% + 22px);--r:135deg}.mga.p7{left:calc(100% + 22px);top:calc(100% + 22px);--r:45deg}
-.mgb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-.mgc{min-height:96px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;border:1px solid var(--stroke);border-radius:10px;background:var(--glass);color:var(--tx);font-family:inherit;font-size:15px;font-weight:500;line-height:1.3}
-.mgc span{min-width:0;max-width:100%;overflow-wrap:break-word;hyphens:manual}
-.mgc.a{border-color:#f98a1c;background:#f98a1c;color:#1a0f05;font-weight:700}
-.mgc.k{position:relative;z-index:1;border-color:#fff;background:#fff;color:#0b0c0e;padding:2px;box-shadow:0 0 0 4px #fff,0 0 0 7px #141518}
-.mgc.k b,.mgc.k em,.mgc.k small{display:block;font-style:normal;line-height:1.2;letter-spacing:-.01em}.mgc.k b{font-size:1.5em;font-weight:800}.mgc.k em{font-size:1.04em;font-weight:800;color:#c2410c}.mgc.k small{font-size:.95em;font-weight:600;color:#0b0c0e}
-button.mgc{cursor:pointer}
-.mgs .mgb{gap:8px}.mgs .mgc{min-height:112px;font-size:15px}.mgback{margin-bottom:12px}
-@media (max-width:400px){.mgs .mgc.k em{font-size:14px;letter-spacing:-.03em}}
-@media (min-width:1250px){.mgf{display:grid}.mgs{display:none}.mgf .mgc{font-size:clamp(13px,.98vw,16px)}}
+.hgt{padding:0!important;overflow:hidden}
+.hgt table{width:100%;border-collapse:collapse;table-layout:fixed}
+.hgt th,.hgt td{padding:18px 22px;text-align:left;vertical-align:top;font-size:17px;line-height:1.45;border-top:1px solid var(--stroke)}
+.hgt td{border-left:1px solid var(--stroke);font-weight:500}
+.hgt thead th{border-top:0;background:#f98a1c;color:#1a0f05;font-size:21px;font-weight:700}
+.hgt tr>:first-child{width:170px}
+.hgt tbody th{color:var(--tx2);font-weight:600}
+.hgt td div+div,.hgr div div+div{margin-top:4px}
+.hgt .r2 th,.hgt .r2 td{background:color-mix(in srgb,#f98a1c 16%,transparent);color:var(--tx);font-weight:700}
+.hgm{display:none;flex-direction:column;gap:14px}
+.hgm .card{padding:0!important;overflow:hidden}
+.hgm h2{margin:0;padding:14px 18px;background:#f98a1c;color:#1a0f05;font-size:21px;font-weight:700}
+.hgr{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:13px 18px;border-top:1px solid var(--stroke);font-size:16px;line-height:1.4}
+.hgr>b{color:var(--tx2);font-weight:600}.hgr>div{font-weight:500}
+.hgr.r2{background:color-mix(in srgb,#f98a1c 16%,transparent)}.hgr.r2>b{color:var(--tx)}.hgr.r2>div{font-weight:700}
+@media (max-width:899px){.hgt{display:none}.hgm{display:flex}}
 @media (min-width:900px){.cvw0{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px;align-items:start}.cvw0>.cvaddb,.cvw0>.cvadd,.cvw0>.cvstrip,.cvw0>.cvprog,.cvw0>.cvsec,.cvw0>.cvhint,.cvw0>.empty{grid-column:1/-1}.cvaddb{max-width:360px}}
 .cvaddb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;border:0;border-radius:10px;background:#3f73e4;color:#fff;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer}
 .cvaddb svg,.cvi svg,.cvok svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1302,12 +1301,12 @@ async function push(noRetry){
 }
 const SEEDN='Вода с утра|Зарядка|Чтение 20 минут|Бег';
 const pristine=o=>!!o&&!(o.tasks&&o.tasks.length)&&!(o.fin&&((o.fin.tx||[]).length||(o.fin.inv||[]).length||(o.fin.cush&&o.fin.cush.cur)))&&!(o.w12&&(o.w12.goals||[]).length)&&!(o.trk&&o.trk.length)&&(o.habits||[]).map(h=>h.name).join('|')===SEEDN;
-/* сетка целей: отдельный файл в приватном репозитории, в коде её нет */
-const GOKEY='my-dashboard-goals';let GO=null,goOpen=null;
-try{GO=JSON.parse(localStorage.getItem(GOKEY)||'null')}catch(e){}
+/* таблица целей: отдельный файл в приватном репозитории, в коде её нет */
+const GOKEY='my-dashboard-goals';let GO=null;const goOk=o=>!!(o&&Array.isArray(o.rows)&&Array.isArray(o.goals));
+try{GO=JSON.parse(localStorage.getItem(GOKEY)||'null');if(!goOk(GO))GO=null}catch(e){}
 async function pullGoals(){
   try{const j=await ghApi('GET','/contents/goals.json'),t=b64d(j.content);
-    if(t!==JSON.stringify(GO)){const o=JSON.parse(t);if(!o||!Array.isArray(o.areas))return;const same=JSON.stringify(o)===JSON.stringify(GO);GO=o;try{localStorage.setItem(GOKEY,JSON.stringify(o))}catch(e){}if(!same&&S.tab==='goals')render()}
+    if(t!==JSON.stringify(GO)){const o=JSON.parse(t);if(!goOk(o))return;const same=JSON.stringify(o)===JSON.stringify(GO);GO=o;try{localStorage.setItem(GOKEY,JSON.stringify(o))}catch(e){}if(!same&&S.tab==='goals')render()}
   }catch(e){}
 }
 async function pull(){
@@ -1655,8 +1654,7 @@ const A={
   fnext:()=>{finM=finShift(finM,1);return 'skip-save'},
   finvdel:d=>{if(finArm!==d.id){finArm=d.id;return 'skip-save'}finO().inv=finO().inv.filter(x=>x.id!==d.id);finArm=null},
   font:d=>{S.font=['inter','manrope'].includes(d.v)?d.v:'nunito'},
-  goopen:d=>{goOpen=d.v===''?null:+d.v;return 'skip-save'},
-  tab:d=>{S.tab=d.v;goOpen=null;anim=true;window.scrollTo({top:0,behavior:'smooth'});return 'skip-save'},
+  tab:d=>{S.tab=d.v;anim=true;window.scrollTo({top:0,behavior:'smooth'});return 'skip-save'},
   hmonth:d=>{habMonth=d.v;return 'skip-save'},
   nfreq:d=>{newFreq=d.v;return 'skip-save'},
   ndow:d=>{const i=+d.v;newDow=newDow.includes(i)?newDow.filter(x=>x!==i):[...newDow,i]; return 'skip-save'},
@@ -1891,17 +1889,10 @@ const finCol=x=>{if(x.cat!=='Другое'||!x.note)return FCOL[x.cat]||'#8e8e93
 const byCat=(a)=>{const m={};a.forEach(x=>{const k=finLab(x).toLowerCase(),r=m[k]||(m[k]=[finLab(x),0,finCol(x)]);r[1]+=x.amt});return Object.values(m).sort((p,q)=>q[1]-p[1])};
 const invC=(x,f)=>PICK[f.inv.indexOf(x)%PICK.length];
 views.goals=function(){
-  if(!GO)return `<div class="card"><p class="empty" style="margin:0">${gh?'Загружаю сетку целей из облака…':'Сетка целей хранится в облаке. Подключите его в настройках, и она появится здесь.'}</p></div>`;
-  const ar=GO.areas,cell=(t,k)=>`<div class="mgc ${k||''}"><span>${esc(t)}</span></div>`;
-  const main=`<div class="mgc k"><span><b>${esc(GO.goal)}</b><em>${esc(GO.sub||'')}</em>${GO.note?`<small>${esc(GO.note)}</small>`:''}</span></div>`;
-  const nine=(mid,f)=>[0,1,2,3,-1,4,5,6,7].map(i=>i<0?mid:f(i)).join('');
-  const blk=a=>`<div class="mgb">${nine(cell(a.name,'a'),i=>cell(a.items[i]||''))}</div>`;
-  const arr=i=>{const L=[0,2,5,7].includes(i)?44:32;return `<svg class="mga p${i}" viewBox="0 0 ${L} 12" width="${L}" height="12" aria-hidden="true"><path d="M2 6H${L-2}M${L-7} 1.5L${L-2} 6L${L-7} 10.5"/></svg>`};
-  const full=`<div class="mgf">${nine(`<div class="mgb">${nine(main,i=>`<div class="mgc a"><span>${esc(ar[i].name)}</span>${arr(i)}</div>`)}</div>`,i=>blk(ar[i]))}</div>`;
-  const o=goOpen===null?null:ar[goOpen];
-  const small=o?`<button class="btn ghost mgback" data-a="goopen" data-v="">‹ Все направления</button>${blk(o)}`
-    :`<div class="mgb">${nine(main,i=>`<button class="mgc a" data-a="goopen" data-v="${i}"><span>${esc(ar[i].name)}</span></button>`)}</div>`;
-  return full+`<div class="mgs">${small}</div>`;
+  if(!GO)return `<div class="card"><p class="empty" style="margin:0">${gh?'Загружаю цели из облака…':'Цели хранятся в облаке. Подключите его в настройках, и они появятся здесь.'}</p></div>`;
+  const cell=c=>(c||[]).map(x=>`<div>${esc(x)}</div>`).join('');
+  return `<div class="hgt card"><table><thead><tr><th></th>${GO.goals.map(g=>`<th scope="col">${esc(g.name)}</th>`).join('')}</tr></thead><tbody>${GO.rows.map((r,i)=>`<tr class="r${i}"><th scope="row">${esc(r)}</th>${GO.goals.map(g=>`<td>${cell(g.cells[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <div class="hgm">${GO.goals.map(g=>`<section class="card"><h2>${esc(g.name)}</h2>${GO.rows.map((r,i)=>`<div class="hgr r${i}"><b>${esc(r)}</b><div>${cell(g.cells[i])}</div></div>`).join('')}</section>`).join('')}</div>`;
 };
 views.fin=function(){
   const f=finO(),mt=f.tx.filter(x=>x.date.slice(0,7)===finM),I=mt.filter(x=>x.type==='inc'),E=mt.filter(x=>x.type==='exp');
