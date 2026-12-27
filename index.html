@@ -1830,7 +1830,7 @@ const W12DAY=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],W12BT=['Стра
 const W12BC={'Стратегический':'#ff6b00','Буферный':'#ff9f0a','Личный':'#30b0c7'};
 let w12W=0,w12Arm=null;
 const w12Mon=d=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()-((x.getDay()+6)%7));return iso(x)};
-const w12O=()=>{const w=S.w12=S.w12||{};if(!w.start)w.start=w12Mon(today());if(!w.fix27){w.fix27=1;w.start='2027-01-01'}w.vision=w.vision||'';w.goals=w.goals||[];w.blocks=w.blocks||{};w.rev=w.rev||{};w.hist=w.hist||[];return w};
+const w12O=()=>{const w=S.w12=S.w12||{};if(!w.start)w.start=w12Mon(today());if(!w.fix15){w.fix27=1;w.fix15=1;w.start='2027-01-15'}w.vision=w.vision||'';w.goals=w.goals||[];w.blocks=w.blocks||{};w.rev=w.rev||{};w.hist=w.hist||[];return w};
 const w12Cur=()=>Math.floor((new Date(today()+'T00:00:00')-new Date(w12O().start+'T00:00:00'))/(7*864e5))+1;
 const w12Sel=()=>w12W||clamp(w12Cur(),1,12);
 const w12Dm=d=>pad(d.getDate())+'.'+pad(d.getMonth()+1);
@@ -1844,13 +1844,13 @@ const w12Set=(d,k)=>{const x=w12O().goals.flatMap(g=>g.tac).find(t=>t.id===d.t);
 const w12Pg=i=>PICK[i*5%PICK.length];
 views.w12=function(){
   const w=w12O(),cur=w12Cur(),sel=w12Sel(),sc=w12Sc(sel),tot=w12Tot(),weeks=[...Array(12).keys()].map(i=>i+1),has=w.goals.some(g=>g.tac.length);
-  const left=Math.max(0,(13-cur)*7-((new Date(today()+'T00:00:00').getDay()+6)%7));
+  const left=Math.max(0,Math.round((addDays(w.start+'T00:00:00',84)-new Date(today()+'T00:00:00'))/864e5)),till=Math.round((new Date(w.start+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5);
   const status=cur<1?'скоро старт':cur>13?'цикл завершён':cur===13?'неделя 13 · отдых':`неделя ${cur} из 12`;
   const arm=k=>w12Arm===k?'Точно?':'✕';
   const sw=`<div class="tkvs"><button class="${w12Tab==='week'?'on':''}" data-a="w12tab" data-v="week">Неделя</button><button class="${w12Tab==='plan'?'on':''}" data-a="w12tab" data-v="plan">План</button><button class="${w12Tab==='table'?'on':''}" data-a="w12tab" data-v="table">Таблица</button></div>`;
   const strip=`<div class="tkstrip w12s">${weeks.map(n=>{const s=n<=cur?w12Sc(n):{pct:null};return `<button class="tkdy${n===sel?' on':''}${n===cur?' now':''}" data-a="w12wk" data-v="${n}"><small>нед.</small><b>${n}</b><i style="background:${n===sel?'#fff':w12Col(s.pct)}"></i><em>${s.pct===null?'·':s.pct+'%'}</em></button>`}).join('')}</div>`;
   const hero=`<section class="card c12 tkhero"><div class="tkht"><div><div class="tkh1">Неделя ${sel}</div><div class="tkh2">${w12Rng(sel)} · ${status}</div></div>${donut([{v:sc.pct||0,c:w12Col(sc.pct)},{v:100-(sc.pct||0),c:'transparent'}],84,sc.pct===null?'—':sc.pct+'%','')}</div>
-    <div class="tkst"><div><b style="color:${w12Col(sc.pct)}">${sc.pct===null?'—':sc.pct+'%'}</b><small>${sc.p?`эта неделя · ${sc.d} из ${sc.p}`:'эта неделя'}</small></div><div><b style="color:${w12Col(tot.pct)}">${tot.pct===null?'—':tot.pct+'%'}</b><small>весь цикл · цель 85%</small></div><div><b>${cur>12?0:left} дн.</b><small>до конца цикла</small></div></div></section>`;
+    <div class="tkst"><div><b style="color:${w12Col(sc.pct)}">${sc.pct===null?'—':sc.pct+'%'}</b><small>${sc.p?`эта неделя · ${sc.d} из ${sc.p}`:'эта неделя'}</small></div><div><b style="color:${w12Col(tot.pct)}">${tot.pct===null?'—':tot.pct+'%'}</b><small>весь цикл · цель 85%</small></div><div><b>${till>0?till:cur>12?0:left} дн.</b><small>${till>0?'до старта':'до конца цикла'}</small></div></div></section>`;
   const head=sw+strip+hero;
   if(w12Tab==='plan'){
     const gs=w.goals.map((g,gi)=>`<section class="card c6 w12gc" style="--gc:${w12Pg(gi)}"><div class="w12gh"><span class="w12num">${gi+1}</span><input class="w12gn" data-w12g="${g.id}" value="${esc(g.name)}" maxlength="80" aria-label="Название цели"><button class="tki${w12Arm==='g'+g.id?' arm':''}" data-a="w12del" data-k="g" data-id="${g.id}">${arm('g'+g.id)}</button></div>
