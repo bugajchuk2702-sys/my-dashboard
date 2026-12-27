@@ -978,7 +978,7 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 :root[data-style=canvas] body,:root[data-style=canvas] body[data-tab]{font-size:14px;font-family:'Inter',-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;letter-spacing:0}
 :root[data-style=canvas] h1,:root[data-style=canvas] #hello{font-size:22px;font-weight:700;letter-spacing:-.01em}
 .cvw0{display:flex;flex-direction:column;gap:12px}
-@media (min-width:900px){.cvw0{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px;align-items:start}.cvw0>.cvaddb,.cvw0>.cvadd,.cvw0>.cvstrip,.cvw0>.cvprog,.cvw0>.cvsec,.cvw0>.empty{grid-column:1/-1}.cvaddb{max-width:360px}.cvstrip{max-width:760px}.cvprog{max-width:760px}}
+@media (min-width:900px){.cvw0{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px;align-items:start}.cvw0>.cvaddb,.cvw0>.cvadd,.cvw0>.cvstrip,.cvw0>.cvprog,.cvw0>.cvsec,.cvw0>.cvhint,.cvw0>.empty{grid-column:1/-1}.cvaddb{max-width:360px}}
 .cvaddb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;border:0;border-radius:10px;background:#3f73e4;color:#fff;font:600 14px inherit;cursor:pointer}
 .cvaddb svg,.cvi svg,.cvok svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cvadd{background:#15181c;border:1px solid #2a2d33;border-radius:12px;padding:14px}
@@ -1064,6 +1064,9 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 @media (max-width:600px){:root[data-style=canvas] .trkf .btn.ghost{flex:1 1 0;padding:0 6px;font-size:15px;white-space:nowrap}:root[data-style=canvas] .trkf input{flex:1 1 45%!important}:root[data-style=canvas] .trkf>.btn:not(.ghost){flex:1 1 40%}}
 .cvc.miss{border-color:#6b2d2d;background:rgba(239,68,68,.08)}.cvc.miss svg{stroke:#ef4444;stroke-width:2.6}
 .cvc.sk{border-color:#4b5563;background:#262a31}.cvc.sk svg{stroke:#9aa0aa;stroke-width:2.6}.cvhint{font-size:14px;color:#8b919c;margin-top:-6px}
+#wk:has(.cvtop){display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.cvtop{flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:10px}
+@media (min-width:900px){.cvtop{max-width:760px}}
 </style>
 </head>
 <body data-tab="personal">
@@ -1398,6 +1401,17 @@ const freqLabel=h=>{const f=h.freq||'daily';return f==='daily'?'каждый д�
 
 const addHabitForm=()=>`<form class="hadd" data-f="addHabit"><input name="name" data-bind="newHab" placeholder="Новая привычка" autocomplete="off" maxlength="40" value="${esc(newHabName)}" required><div class="seg">${FREQS.map(([k,n])=>`<button type="button" class="${newFreq===k?'on':''}" data-a="nfreq" data-v="${k}">${n}</button>`).join('')}</div>${newFreq==='dow'?`<div class="wds">${WD.map((n,i)=>`<button type="button" class="${newDow.includes(i)?'on':''}" data-a="ndow" data-v="${i}">${n}</button>`).join('')}</div>`:''}<button class="btn">Добавить</button></form>`;
 
+const cvTop=()=>{
+  const t=today(),k=dayKey(),isT=k===t;
+  const list=S.habits.map(h=>({h,due:isDue(h,k)||!!h.days[k]})),due=list.filter(x=>x.due);
+  const dn=due.filter(x=>x.h.days[k]).length,pct=due.length?Math.round(dn/due.length*100):0;
+  const wdn=d=>['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][kdate(d).getDay()];
+  const end=kdate(t),strip=[...Array(7).keys()].map(i=>iso(addDays(end,i-6))).filter(d=>d>=START_KEY);
+  const dayCell=d=>{const n=S.habits.filter(h=>isDue(h,d)||h.days[d]).length,m=S.habits.filter(h=>h.days[d]).length;return `<button class="cvd ${d===k?'on':''}" data-a="dset" data-v="${d}"><small>${wdn(d)}</small><b>${+d.slice(8)}</b><i class="${n&&m===n?'ok':''}"></i></button>`};
+  return `<div class="cvtop">
+  <div class="cvstrip"><button class="cvn2" data-a="dday" data-v="-1" ${k<=START_KEY?'disabled':''} aria-label="Назад">‹</button><div class="cvds">${strip.map(dayCell).join('')}</div><button class="cvn2" data-a="dday" data-v="1" ${isT?'disabled':''} aria-label="Вперёд">›</button></div>
+  <div class="cvprog"><span>Выполнено ${dn} из ${due.length}</span><div class="cvbar"><i style="width:${pct}%"></i></div><em>${pct}%</em></div>
+</div>`};
 const todayCanvas=()=>{
   const t=today(),k=dayKey(),isT=k===t;
   const list=S.habits.map(h=>({h,due:isDue(h,k)||!!h.days[k]})),due=list.filter(x=>x.due),rest=list.filter(x=>!x.due);
@@ -1418,8 +1432,6 @@ const todayCanvas=()=>{
       <div class="cvw">${cells}</div><div class="cvw b">${boxes}</div></div>`};
   return `<div class="cvw0">
   ${showAddH?`<div class="cvadd">${addHabitForm()}<button class="btn ghost sm" data-a="tab" data-v="habits" style="margin-top:10px">Изменить привычки</button></div>`:`<button class="cvaddb" data-a="showadd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Добавить привычку</button>`}
-  <div class="cvstrip"><button class="cvn2" data-a="dday" data-v="-1" ${k<=START_KEY?'disabled':''} aria-label="Назад">‹</button><div class="cvds">${strip.map(dayCell).join('')}</div><button class="cvn2" data-a="dday" data-v="1" ${isT?'disabled':''} aria-label="Вперёд">›</button></div>
-  <div class="cvprog"><span>Выполнено ${dn} из ${due.length}</span><div class="cvbar"><i style="width:${pct}%"></i></div><em>${pct}%</em></div>
   ${due.length?`<div class="cvsec">Цель на день<small>норма за день</small></div><div class="cvhint">Нажатие по дню: ✓ выполнено → тире пропуск (болел, уехал) → снять</div>${due.map(card).join('')}`:`<p class="empty">${S.habits.length?'На этот день привычек нет':'Привычек пока нет. Добавь первую.'}</p>`}
   ${rest.length?`<div class="cvsec">Сегодня отдых<small>по расписанию</small></div>${rest.map(card).join('')}`:''}
   </div>`};
@@ -1546,7 +1558,7 @@ function render(){
   if(!anim)v.querySelectorAll('.card').forEach(c=>c.style.animation='none');
   anim=false;
   $('#tabs').innerHTML=TABS.map(t=>`<button class="${S.tab===t.id||(t.id==='today'&&(S.tab==='period'||S.tab==='stats'))?'on':''}" data-a="tab" data-v="${t.id}" aria-label="${t.name}"><svg viewBox="0 0 24 24">${t.ic}</svg><span class="nl">${t.name}</span><span class="ns">${t.s||t.name}</span></button>`).join('');
-  $('#wk').innerHTML=S.tab==='today'||S.tab==='period'||S.tab==='stats'?`<div class="seg persw"><button class="${S.tab==='today'?'on':''}" data-a="per" data-v="day">Сегодня</button><button class="${S.tab==='period'&&S.per!=='month'?'on':''}" data-a="per" data-v="week">Неделя</button><button class="${S.tab==='period'&&S.per==='month'?'on':''}" data-a="per" data-v="month">Месяц</button><button class="${S.tab==='stats'?'on':''}" data-a="per" data-v="stats">Статистика</button></div>`+(S.tab==='period'&&S.per!=='month'?weekBar():''):'';
+  $('#wk').innerHTML=S.tab==='today'||S.tab==='period'||S.tab==='stats'?`<div class="seg persw"><button class="${S.tab==='today'?'on':''}" data-a="per" data-v="day">Сегодня</button><button class="${S.tab==='period'&&S.per!=='month'?'on':''}" data-a="per" data-v="week">Неделя</button><button class="${S.tab==='period'&&S.per==='month'?'on':''}" data-a="per" data-v="month">Месяц</button><button class="${S.tab==='stats'?'on':''}" data-a="per" data-v="stats">Статистика</button></div>`+(S.style==='canvas'&&S.tab==='today'?cvTop():'')+(S.tab==='period'&&S.per!=='month'?weekBar():''):'';
   $('#sheet').innerHTML=sheetHtml();
   const hs=document.querySelector('.hscroll');
   if(hs){if(keepS!==null)hs.scrollLeft=keepS;else{const t=today();hs.scrollLeft=habMonth===t.slice(0,7)?Math.max(0,(+t.slice(8)-8)*28):0}renderedMonth=habMonth}
