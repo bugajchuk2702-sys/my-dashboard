@@ -988,7 +988,13 @@ nav.tabs button.on svg{animation:aPop .4s cubic-bezier(.2,.8,.2,1)}
 .cvw0{display:flex;flex-direction:column;gap:12px}
 /* Сетка целей */
 @media (max-width:600px){nav.tabs button{padding-left:0!important;padding-right:0!important}:root[data-style=apple] nav.tabs button{font-size:9.5px}}
-.mgf{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mgf{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px}
+.mgf .mgc.a{position:relative}
+.mga{position:absolute;fill:none;stroke:#f98a1c;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transform:translate(-50%,-50%) rotate(var(--r));pointer-events:none}
+.mga.p1{left:50%;top:-22px;--r:-90deg}.mga.p6{left:50%;top:calc(100% + 22px);--r:90deg}
+.mga.p3{top:50%;left:-22px;--r:180deg}.mga.p4{top:50%;left:calc(100% + 22px);--r:0deg}
+.mga.p0{left:-22px;top:-22px;--r:-135deg}.mga.p2{left:calc(100% + 22px);top:-22px;--r:-45deg}
+.mga.p5{left:-22px;top:calc(100% + 22px);--r:135deg}.mga.p7{left:calc(100% + 22px);top:calc(100% + 22px);--r:45deg}
 .mgb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .mgc{min-height:96px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;border:1px solid var(--stroke);border-radius:10px;background:var(--glass);color:var(--tx);font-family:inherit;font-size:15px;font-weight:500;line-height:1.3}
 .mgc span{min-width:0;max-width:100%;overflow-wrap:break-word;hyphens:manual}
@@ -1886,7 +1892,8 @@ views.goals=function(){
   const main=`<div class="mgc k"><span><b>${esc(GO.goal)}</b><em>${esc(GO.sub||'')}</em>${GO.note?`<small>${esc(GO.note)}</small>`:''}</span></div>`;
   const nine=(mid,f)=>[0,1,2,3,-1,4,5,6,7].map(i=>i<0?mid:f(i)).join('');
   const blk=a=>`<div class="mgb">${nine(cell(a.name,'a'),i=>cell(a.items[i]||''))}</div>`;
-  const full=`<div class="mgf">${nine(`<div class="mgb">${nine(main,i=>cell(ar[i].name,'a'))}</div>`,i=>blk(ar[i]))}</div>`;
+  const arr=i=>{const d=[0,2,5,7].includes(i),L=d?46:32;return `<svg class="mga p${i}" viewBox="0 0 ${L} 20" width="${L}" height="20" aria-hidden="true"><path d="M3 10H${L-4}M${L-12} 3l8 7-8 7"/></svg>`};
+  const full=`<div class="mgf">${nine(`<div class="mgb">${nine(main,i=>`<div class="mgc a"><span>${esc(ar[i].name)}</span>${arr(i)}</div>`)}</div>`,i=>blk(ar[i]))}</div>`;
   const o=goOpen===null?null:ar[goOpen];
   const small=o?`<button class="btn ghost mgback" data-a="goopen" data-v="">‹ Все направления</button>${blk(o)}`
     :`<div class="mgb">${nine(main,i=>`<button class="mgc a" data-a="goopen" data-v="${i}"><span>${esc(ar[i].name)}</span></button>`)}</div>`;
