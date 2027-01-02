@@ -1148,6 +1148,7 @@ button.hzd{cursor:pointer}button.hzd:disabled{cursor:default}.hzd.on{background:
 .cvaddt{display:inline-flex;align-items:center;gap:8px;padding:0 18px;height:41px;align-self:center;margin:0;border:0;border-radius:8px;background:#3f73e4;color:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer}
 .cvaddt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 @media (min-width:900px){#wk:has(.cvtop)>.cvhd{grid-area:1/1}}
+.fin3 .fcat{justify-content:flex-start!important}.fin3 .fcat .cblk{margin-top:0!important;margin-bottom:0!important;flex:0 0 auto!important}
 </style>
 </head>
 <body data-tab="personal">
@@ -2040,36 +2041,30 @@ const hzTable=function(){
   <div class="hgm">${GO.goals.map((g,j)=>`<section class="card" style="--c:${HZC[j%3]}"><h2>${esc(g.name)}</h2>${GO.rows.map((r,i)=>`<div class="hgr r${i}"><b>${esc(r)}</b><div>${cell(g.cells[i])}</div></div>`).join('')}</section>`).join('')}</div>`;
 };
 views.fin=function(){
-  const f=finO(),mt=f.tx.filter(x=>x.date.slice(0,7)===finM),I=mt.filter(x=>x.type==='inc'),E=mt.filter(x=>x.type==='exp');
-  const inc=I.reduce((s,x)=>s+x.amt,0),exp=E.reduce((s,x)=>s+x.amt,0),bal=inc-exp,sr=inc>0?Math.round(bal/inc*100):null;
-  const em={};f.tx.filter(x=>x.type==='exp').forEach(x=>{const k=x.date.slice(0,7);em[k]=(em[k]||0)+x.amt});
-  const ks=Object.keys(em).sort(),base=exp>0?exp:(em[ks[ks.length-1]]||0);
-  const goal=f.cush.goal||0,cp=goal>0?clamp(f.cush.cur/goal*100,0,100):0,left=base>0?f.cush.cur/base:0;
+  const f=finO(),mt=f.tx.filter(x=>x.date.slice(0,7)===finM),I=mt.filter(x=>x.type==='inc');
+  const inc=I.reduce((s,x)=>s+x.amt,0);
+  const goal=f.cush.goal||0,cp=goal>0?clamp(f.cush.cur/goal*100,0,100):0;
   const invT=f.inv.reduce((s,x)=>s+x.amt,0),mx=Math.max(1,...f.inv.map(x=>x.amt));
-  const cats=finType==='inc'?FINC:FEXP,dd=finM===today().slice(0,7)?today():finM+'-01';
-  const ci=byCat(I),ce=byCat(E),tot=exp||1;
+  const cats=FINC,dd=finM===today().slice(0,7)?today():finM+'-01';
+  const ci=byCat(I);
   const catBlk=(t,sum,arr,den)=>`<div class="cblk"><div class="chd"><span>${t}</span><b>${finMoney(sum)}</b></div><div class="cbar">${arr.map(([k,v,c])=>`<i style="flex:${v};background:${c}"></i>`).join('')}</div><div class="crows">${arr.map(([k,v,c])=>`<div><i style="background:${c}"></i>${esc(k)}<b>${finMoney(v)} · ${Math.round(v/den*100)}%</b></div>`).join('')}</div></div>`;
   const leg=(arr,sum)=>arr.map(([k,v,c])=>`<div><i style="background:${c}"></i>${esc(k)}<b>${finMoney(v)} · ${Math.round(v/sum*100)}%</b></div>`).join('');
-  const op=mt.slice().sort((p,q)=>q.date.localeCompare(p.date)||0).map(x=>`<div class="ftx"><i style="background:${finCol(x)}"></i><div class="grow"><b>${esc(finLab(x))}</b><small>${finDay(x.date)}${x.note&&finLab(x)!==x.note?' · '+esc(x.note):''}</small></div><span class="${x.type}">${x.type==='inc'?'+':'−'}${finMoney(x.amt).replace('−','')}</span><button class="btn ghost sm" data-a="txdel" data-id="${x.id}">${finArm===x.id?'Точно?':'✕'}</button></div>`).join('');
-  const sav=inc>0||exp>0?`<div class="finch">${donut([{v:Math.min(exp,inc||exp),c:'#f47230'},{v:Math.max(0,bal),c:'#23a04b'}],112,sr===null?'—':Math.max(0,sr)+'%','откладываю')}<div class="finleg"><div><i style="background:#f47230"></i>Расходы<b>${finMoney(exp)}</b></div><div><i style="background:#23a04b"></i>Осталось<b>${finMoney(Math.max(0,bal))}</b></div>${bal<0?`<div style="color:#e5484d">Перерасход<b>${finMoney(-bal)}</b></div>`:''}</div></div>`:'';
+  const op=I.slice().sort((p,q)=>q.date.localeCompare(p.date)||0).map(x=>`<div class="ftx"><i style="background:${finCol(x)}"></i><div class="grow"><b>${esc(finLab(x))}</b><small>${finDay(x.date)}${x.note&&finLab(x)!==x.note?' · '+esc(x.note):''}</small></div><span class="${x.type}">${x.type==='inc'?'+':'−'}${finMoney(x.amt).replace('−','')}</span><button class="btn ghost sm" data-a="txdel" data-id="${x.id}">${finArm===x.id?'Точно?':'✕'}</button></div>`).join('');
   return `<div class="fin3">
   <section class="card c4"><div class="finnav"><button class="btn ghost sm" data-a="fprev" aria-label="Назад" ${finM<=FMIN?'disabled style="opacity:.3"':''}>‹</button><b>${finMN(finM)}</b><button class="btn ghost sm" data-a="fnext" aria-label="Вперёд">›</button></div>
-    <div class="ttk fcl"><div style="--c:#22c55e"><small>Доход</small><b>${finMoney(inc)}</b><em>${I.length} ${rus(I.length,'поступление','поступления','поступлений')}</em></div><div style="--c:#f97316"><small>Расходы</small><b>${finMoney(exp)}</b><em>${E.length} ${rus(E.length,'трата','траты','трат')}</em></div><div style="--c:${bal<0?'#ef4444':'#3b82f6'}"><small>Осталось</small><b>${finMoney(bal)}</b><em>${sr===null?'доход не указан':`откладываю ${sr}%`}</em></div></div>
+    <div class="ttk fcl"><div style="--c:#22c55e"><small>Доход</small><b>${finMoney(inc)}</b><em>${I.length} ${rus(I.length,'поступление','поступления','поступлений')}</em></div></div>
 </section>
-  ${ce.length||ci.length||sav?`<section class="card c4 fcat"><h3>По категориям<small>${finMN(finM)}</small></h3>
-    ${ci.length?catBlk('Доходы',inc,ci,inc||1):''}
-    ${ce.length?catBlk('Расходы',exp,ce,tot):''}
-    ${inc>0||exp>0?`<div class="cblk"><div class="chd"><span>Накопления</span><b style="color:${bal<0?'#e5484d':'inherit'}">${sr===null?'—':Math.max(0,sr)+'%'}</b></div><div class="cbar"><i style="flex:${Math.max(0,Math.min(exp,inc||exp))||0};background:#f47230"></i><i style="flex:${Math.max(0,bal)||0};background:#23a04b"></i></div><div class="crows"><div><i style="background:#f47230"></i>Расходы<b>${finMoney(exp)}</b></div><div><i style="background:#23a04b"></i>Осталось<b>${finMoney(Math.max(0,bal))}</b></div>${bal<0?`<div style="color:#e5484d">Перерасход<b>${finMoney(-bal)}</b></div>`:''}</div></div>`:''}</section>`:''}
+  ${ci.length?`<section class="card c4 fcat"><h3>По категориям<small>${finMN(finM)}</small></h3>
+    ${catBlk('Доходы',inc,ci,inc||1)}</section>`:''}
   <section class="card c4"><h3>Подушка безопасности<small>${goal?finMoney(goal):''}</small></h3>
-    <div class="ttk fcl"><div style="--c:#14b8a6"><small>Сейчас</small><b>${finMoney(f.cush.cur)}</b><em>${base>0?`хватит на ${left.toFixed(1).replace('.',',')} мес. расходов`:'добавь расходы, посчитаю запас'}</em></div><div style="--c:#a855f7"><small>Цель</small><b>${goal?finMoney(goal):'не задана'}</b><em>${goal?(f.cush.cur>=goal?'достигнута':`не хватает ${finMoney(goal-f.cush.cur)}`):'укажи ниже'}</em></div></div>
+    <div class="ttk fcl"><div style="--c:#14b8a6"><small>Сейчас</small><b>${finMoney(f.cush.cur)}</b><em>накоплено</em></div><div style="--c:#a855f7"><small>Цель</small><b>${goal?finMoney(goal):'не задана'}</b><em>${goal?(f.cush.cur>=goal?'достигнута':`не хватает ${finMoney(goal-f.cush.cur)}`):'укажи ниже'}</em></div></div>
     <div data-bar class="fcbar">${bar(cp,'#14b8a6')}</div><div class="ttsplab"><span>${Math.round(cp)}%</span><span></span></div>
     <div class="finop"><input type="number" inputmode="decimal" min="0" step="any" placeholder="Сумма, $" data-opin="cush"><button class="btn sm" data-a="finop" data-t="cush" data-s="1">Пополнить</button><button class="btn ghost sm" data-a="finop" data-t="cush" data-s="-1">Снять</button></div>
     <div class="finrow"><label>Цель подушки, $<input type="number" inputmode="decimal" min="0" step="any" data-fin="goal" value="${goal||''}" placeholder="Например 12000"></label></div></section>
   <section class="card c4"><h3>Новая операция</h3>
-    <div class="seg fintype"><button class="${finType==='inc'?'on':''}" data-a="ftype" data-v="inc">Доход</button><button class="${finType==='exp'?'on':''}" data-a="ftype" data-v="exp">Расход</button></div>
     <form class="hadd" data-f="addTx"><div class="row2" style="width:100%"><input type="number" name="amt" min="0" step="any" inputmode="decimal" placeholder="Сумма, $" required style="flex:1 1 auto;min-width:0"><select name="cat">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div>
-      <div class="row2" style="width:100%"><input name="note" placeholder="Заметка (необязательно)" maxlength="60" autocomplete="off" style="flex:1 1 auto;min-width:0"><input type="date" name="date" value="${dd}" required></div><button class="btn">${finType==='inc'?'Добавить доход':'Добавить расход'}</button></form></section>
-  <section class="card c4"><h3>Операции<small>${mt.length?mt.length+' за месяц':''}</small></h3>${op||'<p class="empty">В этом месяце пока нет операций. Доходы и траты можно добавлять в течение месяца, итоги посчитаются сами.</p>'}</section>
+      <div class="row2" style="width:100%"><input name="note" placeholder="Заметка (необязательно)" maxlength="60" autocomplete="off" style="flex:1 1 auto;min-width:0"><input type="date" name="date" value="${dd}" required></div><button class="btn">Добавить доход</button></form></section>
+  <section class="card c4"><h3>Операции<small>${I.length?I.length+' за месяц':''}</small></h3>${op||'<p class="empty">В этом месяце пока нет операций. Добавляй доходы в течение месяца, итог посчитается сам.</p>'}</section>
   <section class="card c4"><h3>Инвестиции<small>${invT?finMoney(invT):''}</small></h3>
     ${invT?`<div class="finch">${donut(f.inv.filter(x=>x.amt>0).map(x=>({v:x.amt,c:invC(x,f)})),150,finMoney(invT),'всего')}<div class="finleg">${f.inv.filter(x=>x.amt>0).map(x=>`<div><i style="background:${invC(x,f)}"></i>${esc(x.name)}<b>${Math.round(x.amt/invT*100)}%</b></div>`).join('')}</div></div>`:''}
     ${f.inv.length?f.inv.map(x=>`<div class="finv"><div class="finvh"><b>${esc(x.name)}</b><span>${finMoney(x.amt)}</span></div><div data-bar>${bar(x.amt/mx*100,invC(x,f))}</div><div class="finop"><input type="number" inputmode="decimal" min="0" step="any" placeholder="Сумма, $" data-opin="${x.id}"><button class="btn sm" data-a="finop" data-t="${x.id}" data-s="1">Пополнить</button><button class="btn ghost sm" data-a="finop" data-t="${x.id}" data-s="-1">Снять</button><button class="btn ghost sm" data-a="finvdel" data-id="${x.id}">${finArm===x.id?'Точно?':'✕'}</button></div></div>`).join(''):'<p class="empty">Добавь, куда вложены деньги: акции, крипта, депозит. Потом можно пополнять и снимать.</p>'}
