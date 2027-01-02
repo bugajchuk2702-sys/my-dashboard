@@ -350,7 +350,7 @@ nav.tabs button.on{background:var(--fill);color:var(--accent)}
 .hlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:10px}
 .dnav{display:flex;align-items:center;gap:8px}
 .dnav b{font-size:15px;font-weight:620;text-transform:capitalize;min-width:0;text-align:center;flex:0 1 auto;padding:0 4px}
-.wg{display:grid;grid-template-columns:minmax(90px,1.5fr) repeat(7,minmax(0,1fr)) 46px;align-items:center;gap:10px 4px}
+.wg{display:grid;grid-template-columns:minmax(90px,1.5fr) repeat(var(--n,7),minmax(0,1fr)) 46px;align-items:center;gap:10px 4px}
 .wh{text-align:center;font-size:12px;color:var(--tx2);font-weight:600;text-transform:uppercase}
 .wh small{display:block;font-size:11px;font-weight:500;margin-top:1px}
 .wh.t{color:var(--accent)}
@@ -365,7 +365,7 @@ nav.tabs button.on{background:var(--fill);color:var(--accent)}
 .wc:disabled{opacity:.2;cursor:default}
 .wc.sk{display:grid;place-items:center;background:rgba(255,69,58,.14);box-shadow:inset 0 0 0 1.5px rgba(255,69,58,.35)}
 .wc.sk::after{content:'✕';color:var(--red);font-size:13px;font-weight:700;line-height:1}
-@media (max-width:640px){.wg{grid-template-columns:minmax(0,72px) repeat(7,minmax(0,1fr)) 34px;gap:10px 3px}.wp{font-size:11px}.wn b{font-size:12px}.wn .hico{display:none}}
+@media (max-width:640px){.wg{grid-template-columns:minmax(0,72px) repeat(var(--n,7),minmax(0,1fr)) 34px;gap:10px 3px}.wp{font-size:11px}.wn b{font-size:12px}.wn .hico{display:none}}
 .goalrow .grow{flex:1 1 220px;min-width:0}
 .goalrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .gbar{position:relative}
@@ -1454,8 +1454,8 @@ const UNITS=['стр.','глав.','%','мин.','ч','км','шт.','уроко
 const tpct=t=>t.total?Math.min(100,t.cur/t.total*100):0;
 const dayKey=()=>{const t=today();return tDay&&tDay<=t&&tDay>=S0()?tDay:t};
 function weekLabel(mon){
-  const a=kdate(mon),b=addDays(a,6),mo=d=>d.toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
-  return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${mo(b)}`:`${a.getDate()} ${mo(a)} – ${b.getDate()} ${mo(b)}`;
+  const wd=weekDays(mon).filter(inY),a=kdate(wd[0]||mon),b=kdate(wd[wd.length-1]||mon),mo=d=>d.toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
+  return +a===+b?`${a.getDate()} ${mo(a)}`:a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${mo(b)}`:`${a.getDate()} ${mo(a)} – ${b.getDate()} ${mo(b)}`;
 }
 function weekBar(){
   const cur=mondayOf(today()),lo=mondayOf(yBeg()),hi0=iso(addDays(kdate(cur),7*8)),hiY=mondayOf(habY+'-12-31'),hi=hi0<hiY?hi0:hiY,now=W===cur&&habY===curY();
@@ -1569,7 +1569,7 @@ today(){
   </div>`;
 },
 week(){
-  const days=W?weekDays(W):[],t=today(),wa=weekAgg(W);
+  const days=W?weekDays(W).filter(inY):[],t=today(),wa=weekAgg(W);
   const rows=S.habits.map(h=>{
     const r=rangeStats(h,days),f=h.freq||'daily';
     const cells=days.map(k=>{const done=!!h.days[k],skp=!!(h.skip&&h.skip[k]),cls=!inY(k)?'off':done?'on':(h.off&&h.off[k])?'of':skp?'sk':(!isDue(h,k)?(f==='alt'?'rest':'off'):'');
@@ -1580,7 +1580,7 @@ week(){
   return `<div class="grid">
   <section class="card c12"><div class="hero"><div><div class="lbl">Неделя · ${weekLabel(W)}</div><div class="big">${Math.round(wa.pct)}%</div>
     <div class="stats"><div><b>${wa.done}</b><span class="lbl">выполнено</span></div><div><b>${wa.plan}</b><span class="lbl">по плану</span></div><div><b class="${wa.skip?'down':''}">${wa.skip}</b><span class="lbl">пропусков</span></div></div></div>${ring(wa.pct,128)}</div></section>
-  <section class="card c12"><h3>Отметки недели<small>нажми на день</small></h3>${S.habits.length?`<div class="wg"><span></span>${days.map((k,i)=>`<span class="wh ${k===t?'t':''}">${WD[i]}<small>${+k.slice(8)}</small></span>`).join('')}<span></span>${rows}</div><p class="lbl" style="margin:10px 0 0;font-size:12px">Нажатие по дню: ✓ выполнено → ✕ пропуск → снять отметку</p>`:'<p class="empty">Добавьте привычки во вкладке «Привычки».</p>'}</section>
+  <section class="card c12"><h3>Отметки недели<small>нажми на день</small></h3>${S.habits.length?`<div class="wg" style="--n:${days.length}"><span></span>${days.map(k=>`<span class="wh ${k===t?'t':''}">${WD[wdMon(kdate(k))]}<small>${+k.slice(8)}</small></span>`).join('')}<span></span>${rows}</div><p class="lbl" style="margin:10px 0 0;font-size:12px">Нажатие по дню: ✓ выполнено → ✕ пропуск → снять отметку</p>`:'<p class="empty">Добавьте привычки во вкладке «Привычки».</p>'}</section>
   </div>`;
 },
 month(){
