@@ -1076,7 +1076,7 @@ button.hzd{cursor:pointer}button.hzd:disabled{cursor:default}.hzd.on{background:
 .cvm{width:32px;height:32px;border:1px solid #33373e;border-radius:8px;background:transparent;color:#d1d5db;font-size:18px;cursor:pointer}.cvm:disabled{opacity:.35}
 .cvok{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border:1px solid #33373e;border-radius:8px;background:#1e2126;color:#f2f3f5;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer}
 .cvok.on{background:var(--hc);border-color:var(--hc);color:#fff}
-.cvw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:11px;color:#8b919c;margin-bottom:-6px}
+.cvw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:11px;color:#8b919c;margin-bottom:-6px}
 .cvw.b{margin:0}
 .cvc{aspect-ratio:1;max-height:34px;width:100%;border:1px solid #3a3f47;border-radius:7px;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
 .cvc.sel{border-color:#6ea0ff;box-shadow:0 0 0 2px rgba(110,160,255,.3)}
@@ -1506,11 +1506,11 @@ const todayCanvas=()=>{
   const end=addDays(kdate(t),0),strip=[...Array(7).keys()].map(i=>iso(addDays(end,i-6))).filter(d=>d>=START_KEY);
   const wdn=d=>['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][kdate(d).getDay()];
   const dayCell=d=>{const n=S.habits.filter(h=>isDue(h,d)||h.days[d]).length,m=S.habits.filter(h=>h.days[d]).length;return `<button class="cvd ${d===k?'on':''}" data-a="dset" data-v="${d}"><small>${wdn(d)}</small><b>${+d.slice(8)}</b><i class="${n&&m===n?'ok':''}"></i></button>`};
-  const week7=[...Array(7).keys()].map(i=>iso(addDays(end,i-6)));
+  const d3=iso(addDays(end,-2)),from3=kdate(k<d3?k:d3),days3=[0,1,2].map(i=>iso(addDays(from3,i)));
   const card=({h,due:d})=>{
     const done=!!h.days[k],col=hcol(h),r=15,c=2*Math.PI*r,sk=x=>!!(h.skip&&h.skip[x]),of=x=>!!(h.off&&h.off[x]&&!h.days[x]),miss=x=>x<t&&x>=START_KEY&&!h.days[x]&&!of(x)&&isDue(h,x);
-    const cells=week7.map(x=>`<span class="cvwl">${wdn(x)}</span>`).join(''),
-      boxes=week7.map(x=>`<button class="cvc ${h.days[x]?'on':''} ${of(x)?'of':''} ${sk(x)||miss(x)?'miss':''} ${x===k?'sel':''}" ${x<START_KEY?'disabled':''} data-a="hc" data-id="${h.id}" data-v="${x}" aria-label="${x}">${h.days[x]?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':of(x)?'<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>':(sk(x)||miss(x))?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>':''}</button>`).join('');
+    const cells=days3.map(x=>`<span class="cvwl">${wdn(x)}</span>`).join(''),
+      boxes=days3.map(x=>`<button class="cvc ${h.days[x]?'on':''} ${of(x)?'of':''} ${sk(x)||miss(x)?'miss':''} ${x===k?'sel':''}" ${x<START_KEY?'disabled':''} data-a="hc" data-id="${h.id}" data-v="${x}" aria-label="${x}">${h.days[x]?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':of(x)?'<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>':(sk(x)||miss(x))?'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>':''}</button>`).join('');
     return `<div class="cvh ${d?'':'rest'}" style="--hc:${col}">
       <div class="cvhh"><i class="cvdot">${hIcon(h.name)}</i><div class="cvt"><b>${esc(h.name)}</b><small>${d?streakLabel(h)+' · '+freqLabel(h):'сегодня отдых'}</small></div><button class="cvi" data-a="tab" data-v="habits" aria-label="Изменить"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg></button></div>
       <div class="cvw">${cells}</div><div class="cvw b">${boxes}</div></div>`};
